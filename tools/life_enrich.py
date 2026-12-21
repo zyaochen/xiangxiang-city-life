@@ -10,8 +10,14 @@
 from __future__ import annotations
 
 from life_enrich_gold import gold_enrichment
+from life_estates_buildings import buildings_gold
+from life_estates_occupations import occupations_gold
+from life_estates_recipes import recipes_gold
 
 GOLD = gold_enrichment()
+GOLD.update(buildings_gold())
+GOLD.update(occupations_gold())
+GOLD.update(recipes_gold())
 
 POEM_BY_CATEGORY = {
     "安全守护": (
