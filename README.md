@@ -5,7 +5,7 @@
 - **在线电子书（推荐收藏在手机 / iPad 随时翻阅）**：<https://zyaochen.github.io/xiangxiang-city-life/>
 - **想想的城市生活游乐场（社区地图 · 职业猜人 · 小小商店找零 · 彩虹餐盘 · 食谱月历 · A4 打印）**：<https://zyaochen.github.io/xiangxiang-city-life/playground/>
 - **从总览开始翻阅**：[`book/README.md`](book/README.md) ｜ **结构化数据**：[`data/life.json`](data/life.json) ｜ **图片署名清单**：[`CREDITS.md`](CREDITS.md)
-- **姐妹馆**：🌿 [想想的自然万物大百科](https://zyaochen.github.io/xiangxiang-encyclopedia/) ｜ 🎠 [想想的 3–6 岁成长手账](https://zyaochen.github.io/xiangxiang-3to6/) ｜ 🌍 [想想的世界地图](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🎨 [想想的名画古典乐](https://zyaochen.github.io/xiangxiang-art-music/)
+- **姐妹馆**：🌿 [想想的自然万物大百科](https://zyaochen.github.io/xiangxiang-encyclopedia/) ｜ 🎠 [想想的 3–6 岁成长手账](https://zyaochen.github.io/xiangxiang-3to6/) ｜ 🌍 [想想的世界地图](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🎨 [名画古典乐手作馆](https://zyaochen.github.io/xiangxiang-art-music/) ｜ 🏮 [中国文化时间长河馆](https://zyaochen.github.io/xiangxiang-culture-time/)
 
 ![想想的城市运转与生活社会馆全景路线](book/assets/svg/00-city-life-overview.svg)
 
