@@ -1,5 +1,7 @@
 # 想想的城市运转与生活社会馆
 
+[![六馆首页](https://img.shields.io/badge/🏠-六馆首页-f5d8b5?style=flat-square)](https://zyaochen.github.io/xiangxiang/)
+
 > 献给**想想妈妈**和**想想**的 3–6 岁城市社会与社区公民启蒙绘本馆：**12 座社区建筑实拍 WebP**（消防局 / 医院 / 图书馆 / 地铁 / 派出所 / 邮局 / 菜市场 / 公园 / 学校 / 加油站 / 火车站 / 银行） + **36 位亲切职业叔叔阿姨**（消防员 / 医生 / 警察 / 教师 / 司机 / 邮递员 / 环卫工人 / 农民 / 建筑工人...） + **24 道周末 3 步免开火亲子食谱** + **30 张「城市小为什么」好奇心问答卡**，配备护眼零广告的 **[想想的城市生活 PWA 游乐场](https://zyaochen.github.io/xiangxiang-city-life/playground/)**（社区地图 · 职业闪卡 · 小小商店找零 · 彩虹餐盘 · 食谱月历 · A4 打印中心）。
 
 - **在线电子书（推荐收藏在手机 / iPad 随时翻阅）**：<https://zyaochen.github.io/xiangxiang-city-life/>
