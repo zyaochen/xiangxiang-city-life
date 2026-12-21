@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+from life_enrich import template_enrichment
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 BOOK_DIR = ROOT / "book"
@@ -105,9 +107,130 @@ CHAPTER_SPEC = [
 ]
 
 
-def render_building(b: dict, m: dict) -> str:
+def _qa_block(qa: dict) -> str:
+    opts = qa.get("options") or []
+    if len(opts) != 3:
+        return ""
+    ans_idx = qa.get("answer", 0)
+    letters = ["A", "B", "C"]
+    lines = [f'\n??? tip "亲子小问答：{qa.get("q", "")}"']
+    options_str = " ｜ ".join(f"{letters[i]}. {o}" for i, o in enumerate(opts))
+    lines.append(f"    选项：{options_str}\n")
+    correct = opts[ans_idx]
+    lines.append(
+        f"    **答案**：**{letters[ans_idx]}. {correct}** — {qa.get('explain', '')}"
+    )
+    return "\n".join(lines)
+
+
+def _chapter_index_table(items: list[dict], kind: str) -> str:
+    if not items:
+        return ""
+    if kind == "building":
+        rows = [
+            f"## 本卷速查表（共 {len(items)} 座）\n",
+            "| 编号 | 名称 | 类别 |",
+            "|---|---|---|",
+        ]
+        for b in items:
+            rows.append(f"| {b['code']} | **{b['name']}** | {b['category']} |")
+    elif kind == "occupation":
+        rows = [
+            f"## 本卷速查表（共 {len(items)} 位）\n",
+            "| 编号 | 名称 | 类别 | 工作场所 |",
+            "|---|---|---|---|",
+        ]
+        for o in items:
+            rows.append(
+                f"| {o['code']} | {o['emoji']} **{o['name']}** | {o['category']} | {o['building_id']} |"
+            )
+    else:
+        rows = [
+            f"## 本卷速查表（共 {len(items)} 道）\n",
+            "| 编号 | 名称 | 食材 |",
+            "|---|---|---|",
+        ]
+        for r in items:
+            rows.append(
+                f"| {r['code']} | **{r['name']}** | {'、'.join(r['ingredients'][:4])}... |"
+            )
+    return "\n".join(rows) + "\n\n---\n"
+
+
+def _chapter_tail(items: list[dict], kind: str) -> str:
+    if not items:
+        return ""
+    a, b = (items + items)[0], (items + items)[1] if len(items) > 1 else items[0]
+    if kind == "building":
+        qa1 = {
+            "q": f"如果你在「{a['name']}」需要帮助，应该对里面穿什么制服的工作人员说「请帮帮我」？",
+            "options": ["扫地的清洁工", "穿制服的岗位工作人员", "送外卖的骑手"],
+            "answer": 1,
+            "explain": f"答对啦！在「{a['name']}」里，穿制服的工作人员是最可靠的帮手。",
+        }
+        qa2 = {
+            "q": f"「{b['name']}」里最温柔的一句问候是什么？",
+            "options": ["大声嚷嚷", "说「您好，谢谢您」", "喊爸爸妈妈名字"],
+            "answer": 1,
+            "explain": f"答对啦！在「{b['name']}」里保持礼貌的问候是 3-6 岁孩子最好的礼物。",
+        }
+    elif kind == "occupation":
+        qa1 = {
+            "q": f"在路上遇到{a['emoji']}「{a['name']}」该如何打招呼？",
+            "options": ["躲到妈妈身后", "挥手说「您好，谢谢」", "大叫「喂」"],
+            "answer": 1,
+            "explain": f"答对啦！向{a['name']}微笑并说「谢谢」是孩子的温柔礼物。",
+        }
+        qa2 = {
+            "q": f"「{b['name']}」最有代表性的工具是什么？",
+            "options": [b["emoji"], "📚", "🍉"],
+            "answer": 0,
+            "explain": f"答对啦！{b['emoji']} 是「{b['name']}」最显著的标志。",
+        }
+    else:
+        qa1 = {
+            "q": f"做《{a['name']}》时，3-6 岁孩子能独立完成哪一步？",
+            "options": ["开火煮 5 分钟", "切菜与控制火候", "洗、撕、摆盘"],
+            "answer": 2,
+            "explain": "答对啦！3-6 岁孩子只参与洗 / 撕 / 摆盘的零火工序，刀与火由成人完成。",
+        }
+        qa2 = {
+            "q": f"《{b['name']}》的食材里，哪个颜色最鲜艳？",
+            "options": [b["ingredients"][0], "白色", "灰色"],
+            "answer": 0,
+            "explain": f"答对啦！《{b['name']}》里 {b['ingredients'][0]} 是最上镜的颜色。",
+        }
+    return (
+        "---\n\n"
+        "## 🌙 章末睡前 3 分钟\n\n"
+        + _qa_block(qa1).replace('??? tip "亲子小问答', '??? tip "章末亲子问答 1')
+        + "\n\n"
+        + _qa_block(qa2).replace('??? tip "亲子小问答', '??? tip "章末亲子问答 2')
+        + "\n\n### 安静读 1 分钟\n\n"
+        "合上书，爸爸妈妈与孩子各自闭上眼睛 20 秒——回想今天最打动的一张画面，"
+        "用 1 句话告诉对方「为什么它被记住了」。"
+    )
+
+
+def render_building(
+    b: dict, m: dict, buildings_by_id: dict[str, dict] | None = None
+) -> str:
     author = m.get("author", "Wikimedia Commons")
     lic = m.get("license", "Open License")
+    en = template_enrichment(b, "building")
+    mag_lines = "\n".join(f"  - {x}" for x in en.get("magnifier_3", []))
+    looks = en.get("lookalikes") or []
+    if looks and buildings_by_id:
+        names = [
+            buildings_by_id.get(x, {}).get("name", x)
+            for x in looks
+            if x in buildings_by_id
+        ]
+        looks_str = (
+            "、".join(f"《{n}》" for n in names) if names else "（本卷内对照待补全）"
+        )
+    else:
+        looks_str = "（本卷内对照待补全）"
     return f"""## {b["code"]} · {b["name"]}
 
 <div class="enc-card">
@@ -117,18 +240,39 @@ def render_building(b: dict, m: dict) -> str:
 
 ![{b["name"]}](assets/photos/{b["id"]}.webp)
 
+> **🌏 城市氛围**：{en["habitat"]}
+> **📜 时代背景**：{en["era_background"]}
+
 - **👶 3 岁指着看**：{b["age3"]}
 - **🤔 4 岁为什么**：{b["age4"]}
 - **🔬 5–6 岁小科学家**：{b["age5"]}
 - **✨ 哇！冷知识**：{b["fun_fact"]}
+- **🔍 放大镜 3 个特征**：
+{mag_lines}
+- **🎵 古诗古话**：{en["poem_or_song"]}
+- **🎨 亲子手工**：{en["hands_on"]}
+- **👀 同类场所对照**：{looks_str}
+- **📚 姐妹馆互链**：{en["sister_link"]}
 - **🏠 亲子互动**：{b["interaction"]}
 - **🌱 小区里的小提醒**：{b["neighborhood_cue"]}
+- **🛡️ 安全与城市文明**：{en["safety_tip"]}
 - *图源：{author}（{lic}）*
 </div>
+{_qa_block(en.get("parent_qa", {}))}
 """
 
 
-def render_occupation(o: dict) -> str:
+def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
+    en = template_enrichment(o, "occupation")
+    mag_lines = "\n".join(f"  - {x}" for x in en.get("magnifier_3", []))
+    looks = en.get("lookalikes") or []
+    if looks and occ_by_id:
+        names = [occ_by_id.get(x, {}).get("name", x) for x in looks if x in occ_by_id]
+        looks_str = (
+            "、".join(f"《{n}》" for n in names) if names else "（本卷内对照待补全）"
+        )
+    else:
+        looks_str = "（本卷内对照待补全）"
     return f"""## {o["code"]} · {o["name"]}（{o["emoji"]}）
 
 <div class="enc-card">
@@ -137,18 +281,40 @@ def render_occupation(o: dict) -> str:
   <span class="enc-pill enc-pill-warm">📍 {o["building_id"]}</span>
 </div>
 
+> **🌏 工作现场**：{en["habitat"]}
+> **📜 时代背景**：{en["era_background"]}
+
 - **👶 3 岁指着看**：{o["age3"]}
 - **🤔 4 岁为什么**：{o["age4"]}
 - **🔬 5–6 岁小科学家**：{o["age5"]}
 - **✨ 哇！冷知识**：{o["fun_fact"]}
+- **🔍 放大镜 3 个特征**：
+{mag_lines}
+- **🎵 古诗古话**：{en["poem_or_song"]}
+- **🎨 亲子手工**：{en["hands_on"]}
+- **👀 同业对照**：{looks_str}
+- **📚 姐妹馆互链**：{en["sister_link"]}
 - **🌱 亲子互动**：{o["interaction"]}
+- **🛡️ 礼貌与文明**：{en["safety_tip"]}
 </div>
+{_qa_block(en.get("parent_qa", {}))}
 """
 
 
-def render_recipe(r: dict) -> str:
+def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
+    en = template_enrichment(r, "recipe")
     ingredients = "、".join(r["ingredients"])
-    "".join(f"<li>{s}</li>" for s in r["steps"])
+    mag_lines = "\n".join(f"  - {x}" for x in en.get("magnifier_3", []))
+    looks = en.get("lookalikes") or []
+    if looks and recipes_by_id:
+        names = [
+            recipes_by_id.get(x, {}).get("name", x) for x in looks if x in recipes_by_id
+        ]
+        looks_str = (
+            "、".join(f"《{n}》" for n in names) if names else "（本卷内对照待补全）"
+        )
+    else:
+        looks_str = "（本卷内对照待补全）"
     return f"""## {r["code"]} · {r["name"]}（{r["age_label"]}）
 
 <div class="enc-card">
@@ -157,13 +323,24 @@ def render_recipe(r: dict) -> str:
   <span class="enc-pill enc-pill-warm">🥕 {r["age_label"]}+</span>
 </div>
 
+> **🌏 餐桌温情**：{en["habitat"]}
+> **📜 食育小史**：{en["era_background"]}
+
 **食材**：{ingredients}
 
 1. {r["steps"][0]}
 2. {r["steps"][1]}
 3. {r["steps"][2]}
 
+- **🔍 放大镜 3 个特征**：
+{mag_lines}
+- **🎵 古诗古话**：{en["poem_or_song"]}
+- **🎨 亲子动作**：{en["hands_on"]}
+- **👀 同款食谱对照**：{looks_str}
+- **📚 姐妹馆互链**：{en["sister_link"]}
+- **🛡️ 安全与卫生**：{en["safety_tip"]}
 </div>
+{_qa_block(en.get("parent_qa", {}))}
 """
 
 
@@ -354,24 +531,64 @@ def render_outputs() -> dict[Path, str]:
     # 03-04 city buildings chapters
     safety_buildings = [b for b in buildings if b["category"] == "安全守护"]
     life_buildings = [b for b in buildings if b["category"] != "安全守护"]
+    buildings_by_id = {b["id"]: b for b in buildings}
+    occ_by_id = {o["id"]: o for o in occupations}
 
     outputs[BOOK_DIR / "03-city-buildings.md"] = (
         "# LIFE-03｜城市建筑馆｜消防局 · 医院 · 图书馆：12 座守护者的家\n\n"
         f"![12 座社区建筑](assets/svg/00-city-life-overview.svg)\n\n"
         f"> 本章收录 **{len(safety_buildings)} 座安全守护建筑**，教我们遇火、遇病、遇坏叔叔怎么冷静应对！\n\n"
+        + _chapter_index_table(safety_buildings, "building")
         + "\n".join(
-            render_building(b, manifest.get(f"building:{b['id']}", {}))
+            render_building(b, manifest.get(f"building:{b['id']}", {}), buildings_by_id)
             for b in safety_buildings
         )
+        + _chapter_tail(safety_buildings, "building")
     )
     outputs[BOOK_DIR / "04-city-buildings-2.md"] = (
         "# LIFE-04｜城市建筑馆｜邮局 · 菜市场 · 公园 · 学校 · 加油站 · 火车站 · 银行：12 座生活伙伴\n\n"
         f"![12 座社区建筑](assets/svg/00-city-life-overview.svg)\n\n"
         f"> 本章收录 **{len(life_buildings)} 座生活伙伴建筑**（邮局/菜市场/公园/学校/加油站/火车站/银行），让孩子懂得城市里每一个角落都需要专业人士的温柔付出！\n\n"
+        + _chapter_index_table(life_buildings, "building")
         + "\n".join(
-            render_building(b, manifest.get(f"building:{b['id']}", {}))
+            render_building(b, manifest.get(f"building:{b['id']}", {}), buildings_by_id)
             for b in life_buildings
         )
+        + _chapter_tail(life_buildings, "building")
+    )
+
+    # 05-07 occupation chapters
+    safety_occs = [o for o in occupations if o["category"] == "安全守护"]
+    culture_life_occs = [
+        o for o in occupations if o["category"] in ("文化成长", "生活便利")
+    ]
+    transport_occs = [
+        o for o in occupations if o["category"] in ("交通出行", "自然休憩")
+    ]
+
+    outputs[BOOK_DIR / "05-heroes.md"] = (
+        "# LIFE-05｜职业人物馆｜安全守护：消防员 · 医生 · 护士 · 警察...\n\n"
+        f"![城市安静的守护者](assets/svg/02-city-heroes.svg)\n\n"
+        f"> 本章收录 **{len(safety_occs)} 位安全守护专业叔叔阿姨**，他们夜以继日守护着我们的社区！\n\n"
+        + _chapter_index_table(safety_occs, "occupation")
+        + "\n".join(render_occupation(o, occ_by_id) for o in safety_occs)
+        + _chapter_tail(safety_occs, "occupation")
+    )
+    outputs[BOOK_DIR / "06-heroes-2.md"] = (
+        "# LIFE-06｜职业人物馆｜文化成长与生活便利：老师 · 农民 · 图书管理员 · 厨师 · 理发师...\n\n"
+        f"![城市安静的守护者](assets/svg/02-city-heroes.svg)\n\n"
+        f"> 本章收录 **{len(culture_life_occs)} 位文化与生活工作者**，他们是孩子日常旅程中最温柔的陪伴者！\n\n"
+        + _chapter_index_table(culture_life_occs, "occupation")
+        + "\n".join(render_occupation(o, occ_by_id) for o in culture_life_occs)
+        + _chapter_tail(culture_life_occs, "occupation")
+    )
+    outputs[BOOK_DIR / "07-heroes-3.md"] = (
+        "# LIFE-07｜职业人物馆｜交通出行 & 自然休憩：司机 · 邮递员 · 快递员 · 保洁员 · 园丁...\n\n"
+        f"![3 种城市车马](assets/svg/03-three-transport.svg)\n\n"
+        f"> 本章收录 **{len(transport_occs)} 位城市车马与自然守望员**，他们把我们连在一起！\n\n"
+        + _chapter_index_table(transport_occs, "occupation")
+        + "\n".join(render_occupation(o, occ_by_id) for o in transport_occs)
+        + _chapter_tail(transport_occs, "occupation")
     )
 
     # 05-07 occupation chapters
