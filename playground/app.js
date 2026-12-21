@@ -1,0 +1,793 @@
+/* 想想的城市运转与生活社会馆 v1.0 · 零广告离线 PWA 交互引擎 */
+(function () {
+  "use strict";
+
+  const DATA = window.LIFE_DATA;
+  if (!DATA || !Array.isArray(DATA.buildings)) return;
+
+  const BUILDINGS = DATA.buildings;
+  const OCCUPATIONS = DATA.occupations;
+  const RECIPES = DATA.recipes;
+  const QUIZ = DATA.quiz;
+  const SVG_ASSETS = DATA.svgAssets || [];
+  const B_BY_ID = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]));
+  const O_BY_ID = Object.fromEntries(OCCUPATIONS.map((o) => [o.id, o]));
+
+  const CACHE_NAME = "xiangxiang-city-life-v1";
+  const PROFILE_KEY = "xiangxiang_city_life_profile_v1";
+  const IDB_NAME = "xiangxiang_city_life_photos_v1";
+  const IDB_STORE = "community_photos";
+
+  function loadProfile() {
+    const base = {
+      version: "1.0",
+      age_band: "age3",
+      night_mode: false,
+      theme_mode: "day",
+      font_size: "md",
+      sfx_enabled: true,
+      visited_buildings: {},
+      favorite_heroes: {},
+      quiz_score: { correct: 0, total: 0 },
+      rainbow_done: {},
+      recipe_done: {},
+      shop_score: { correct: 0, total: 0 },
+    };
+    try {
+      const raw = localStorage.getItem(PROFILE_KEY);
+      if (!raw) return base;
+      const saved = JSON.parse(raw);
+      return {
+        ...base,
+        ...saved,
+        visited_buildings: saved.visited_buildings && typeof saved.visited_buildings === "object" ? saved.visited_buildings : {},
+        favorite_heroes: saved.favorite_heroes && typeof saved.favorite_heroes === "object" ? saved.favorite_heroes : {},
+        rainbow_done: saved.rainbow_done && typeof saved.rainbow_done === "object" ? saved.rainbow_done : {},
+        recipe_done: saved.recipe_done && typeof saved.recipe_done === "object" ? saved.recipe_done : {},
+        quiz_score: saved.quiz_score && typeof saved.quiz_score === "object" ? saved.quiz_score : base.quiz_score,
+      };
+    } catch (_) {
+      return base;
+    }
+  }
+  const profile = loadProfile();
+  function saveProfile() {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (_) {}
+  }
+
+  let audioCtx = null;
+  function playChime(kind) {
+    if (!profile.sfx_enabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      const t0 = audioCtx.currentTime;
+      const seq =
+        kind === "win"
+          ? [[523.25, 0], [659.25, 0.08], [783.99, 0.16]]
+          : kind === "err"
+            ? [[220, 0], [196, 0.1]]
+            : [[659.25, 0]];
+      seq.forEach(([f, d]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.12, t0 + d);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + d + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0 + d);
+        osc.stop(t0 + d + 0.19);
+      });
+    } catch (_) {}
+  }
+
+  function speakText(text, lang = "zh-CN", rate = 0.9, onEnd = null) {
+    if (!("speechSynthesis" in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = rate;
+    u.pitch = 1.04;
+    if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeak() {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+
+  function applyTheme() {
+    document.body.classList.toggle("night", profile.theme_mode === "night");
+    document.body.classList.toggle("sepia", profile.theme_mode === "sepia");
+    document.body.classList.toggle("font-lg", profile.font_size === "lg");
+    document.body.classList.toggle("font-xl", profile.font_size === "xl");
+    saveProfile();
+  }
+  function cycleTheme() {
+    const seq = ["day", "sepia", "night"];
+    const idx = seq.indexOf(profile.theme_mode);
+    profile.theme_mode = seq[(idx + 1) % seq.length];
+    applyTheme();
+    const names = { day: "☀️ 无波点暖纸", sepia: "🍑 暖杏护眼", night: "🌙 柔和暗夜" };
+    announce(`已切换到 ${names[profile.theme_mode]}`);
+  }
+  function cycleFont() {
+    const seq = ["md", "lg", "xl"];
+    const idx = seq.indexOf(profile.font_size);
+    profile.font_size = seq[(idx + 1) % seq.length];
+    applyTheme();
+    const names = { md: "标准", lg: "大字", xl: "特大" };
+    announce(`已切换到 ${names[profile.font_size]}字号`);
+  }
+  function announce(text) {
+    let el = document.getElementById("ann-banner");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "ann-banner";
+      el.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:5000;background:var(--accent);color:#fff;font-weight:800;font-size:0.9rem;padding:0.42rem 1rem;text-align:center;opacity:0;transition:opacity 0.3s;";
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.opacity = "1";
+    setTimeout(() => { el.style.opacity = "0"; }, 1100);
+  }
+
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const panels = Array.from(document.querySelectorAll(".panel"));
+  function activateTab(id) {
+    tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+    panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${id}`));
+  }
+  tabBtns.forEach((b) => b.addEventListener("click", () => activateTab(b.dataset.tab)));
+
+  // ---------- Offline pack ----------
+  const offlineBtn = document.getElementById("btn-offline-pack");
+  let offlineBusy = false;
+  if (offlineBtn) {
+    offlineBtn.addEventListener("click", async () => {
+      if (offlineBusy) return;
+      offlineBusy = true;
+      offlineBtn.textContent = "📥 下载中...";
+      const urls = [
+        "./index.html", "./style.css", "./data.js", "./app.js", "./manifest.json",
+        "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
+        ...SVG_ASSETS,
+        ...BUILDINGS.map((b) => b.photo),
+      ];
+      let done = 0;
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        for (const u of urls) {
+          try {
+            const r = await fetch(u);
+            if (r.ok) await cache.put(u, r);
+          } catch (_) {}
+          done++;
+          offlineBtn.textContent = `📥 ${done}/${urls.length}..`;
+        }
+        announce(`✅ 离线包已就绪（${done} 件），现在可以尝试飞行模式玩耍`);
+      } finally {
+        offlineBtn.textContent = "📥 离线包（1MB）";
+        offlineBusy = false;
+      }
+    });
+  }
+
+  // ---------- Tonight strip 7 PM - 9 PM ----------
+  function renderTonightStrip() {
+    const strip = document.getElementById("tonight-strip");
+    if (!strip) return;
+    const now = new Date();
+    const h = now.getHours();
+    if (h < 19 || h > 21) { strip.style.display = "none"; return; }
+    strip.style.display = "flex";
+    const bIdx = (now.getDate() + now.getMonth() * 7) % BUILDINGS.length;
+    const oIdx = (now.getDate() + now.getMonth() * 7) % OCCUPATIONS.length;
+    const b = BUILDINGS[bIdx];
+    const o = OCCUPATIONS[oIdx];
+    strip.innerHTML = `
+      <div>
+        <strong style="font-size:0.92rem;">🌙 今晚 3 分钟城市奇妙夜</strong>
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:0.15rem;">
+          看看《${b.name}》 · 认识一下 ${o.emoji} ${o.name} · 读一读今日的「城市小为什么」
+        </div>
+      </div>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="pill-btn" id="btn-tonight-go" type="button">✨ 与爸爸妈妈开始 3 分钟</button>
+      </div>`;
+    document.getElementById("btn-tonight-go").addEventListener("click", () => {
+      openDetail({ kind: "building", item: b });
+      playChime("ok");
+    });
+  }
+
+  // ---------- Community Map ----------
+  const agePills = Array.from(document.querySelectorAll(".age-pill"));
+  let filterState = { q: "", category: "all" };
+
+  function renderCategoryChips() {
+    const container = document.getElementById("category-chips");
+    if (!container) return;
+    const counts = {};
+    BUILDINGS.forEach((b) => { counts[b.category] = (counts[b.category] || 0) + 1; });
+    const cats = ["all", ...Object.keys(counts).sort()];
+    container.innerHTML = cats
+      .map((c) => `<button class="chip" data-cat="${c}" type="button">${c === "all" ? "全部 12" : `${c} (${counts[c]})`}</button>`)
+      .join("");
+    container.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterState.category = chip.dataset.cat;
+        container.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderBuildings();
+      });
+    });
+    container.querySelector(".chip[data-cat='all']")?.classList.add("active");
+  }
+
+  function buildingsFiltered() {
+    let list = BUILDINGS.slice();
+    if (filterState.category !== "all") {
+      list = list.filter((b) => b.category === filterState.category);
+    }
+    if (filterState.q) {
+      const q = filterState.q.toLowerCase();
+      list = list.filter((b) => (b.name + b.category + b.age3 + b.age4).toLowerCase().includes(q));
+    }
+    return list;
+  }
+
+  function renderBuildings() {
+    const grid = document.getElementById("building-grid");
+    if (!grid) return;
+    const list = buildingsFiltered();
+    const age = profile.age_band;
+    grid.innerHTML = list
+      .map((b) => `
+      <button class="entry-card" data-bid="${b.id}" type="button">
+        <div class="entry-thumb-wrap">
+          <img class="entry-thumb" src="${b.photo}" alt="${b.name}" loading="lazy">
+          ${profile.visited_buildings[b.id] ? '<span class="stamp-badge">✅ 已到过</span>' : ""}
+          <span class="code-badge">${b.code}</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <div class="entry-name">${b.name}</div>
+          </div>
+          <div class="entry-pinyin">${b.category}</div>
+          <div class="entry-snippet">${b[age] || b.age3}</div>
+          <div class="entry-tags">
+            <span class="mini-tag">${b.category}</span>
+          </div>
+        </div>
+      </button>`)
+      .join("");
+    grid.querySelectorAll(".entry-card").forEach((card) => {
+      card.addEventListener("click", () => openDetail({ kind: "building", item: B_BY_ID[card.dataset.bid] }));
+    });
+    const countEl = document.getElementById("map-count");
+    if (countEl) countEl.textContent = `共 ${list.length} 座 · 已到过 ${Object.keys(profile.visited_buildings).length} 座`;
+  }
+
+  // ---------- Detail Modal ----------
+  let currentDetail = null;
+  function openDetail(payload) {
+    if (!payload) return;
+    currentDetail = payload;
+    const { kind, item } = payload;
+    const isBuilding = kind === "building";
+    document.getElementById("modal-title").textContent = isBuilding
+      ? `${item.name}`
+      : `${item.emoji} ${item.name}`;
+    document.getElementById("modal-sub").textContent = isBuilding
+      ? `${item.category}`
+      : `${item.category} · 📍 ${item.building_id}`;
+
+    const age = profile.age_band;
+    const otherAges = ["age3", "age4", "age5"].filter((a) => a !== age);
+    const otherHtml = otherAges
+      .map((a) => {
+        const label = { age3: "3 岁", age4: "4 岁", age5: "5-6 岁" }[a];
+        return `<details class="other-ages"><summary>👶 ${label} · 指着看</summary><div style="margin-top:0.5rem;font-size:0.84rem;">${item[a]}</div></details>`;
+      })
+      .join("");
+
+    document.getElementById("modal-body").innerHTML = `
+      <div class="modal-hero">
+        <div>
+          ${isBuilding ? `<img class="modal-photo" src="${item.photo}" alt="${item.name}">` : `<div style="width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:5rem;">${item.emoji}</div>`}
+          ${isBuilding ? `<div class="credit-line">⭐ 图源：${item.credit}</div>` : ""}
+        </div>
+        <div>
+          <div class="age-box highlight"><strong>${age === "age3" ? "👶 3 岁" : age === "age4" ? "🤔 4 岁" : "🔬 5-6 岁"}</strong> ${item[age]}</div>
+          ${otherHtml}
+          <div class="info-grid">
+            <div class="info-tile"><strong>✨ 哇！冷知识</strong><br>${item.fun_fact}</div>
+            <div class="info-tile"><strong>🏠 亲子互动</strong><br>${item.interaction}</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+        <button class="primary-btn" id="btn-toggle-mark" type="button">${isBuilding ? (profile.visited_buildings[item.id] ? "✅ 已到过" : "🔖 还没到过，去打卡！") : (profile.favorite_heroes[item.id] ? "💔 取消收藏" : "⭐ 收藏这位英雄")}</button>
+        <button class="pill-btn" id="btn-play" type="button">🔊 中文口播</button>
+      </div>`;
+
+    document.getElementById("btn-toggle-mark").addEventListener("click", () => {
+      const key = isBuilding ? "visited_buildings" : "favorite_heroes";
+      if (profile[key][item.id]) delete profile[key][item.id];
+      else profile[key][item.id] = 1;
+      saveProfile();
+      document.getElementById("btn-toggle-mark").textContent =
+        isBuilding
+          ? (profile[key][item.id] ? "✅ 已到过" : "🔖 还没到过，去打卡！")
+          : (profile[key][item.id] ? "💔 取消收藏" : "⭐ 收藏这位英雄");
+      playChime("ok");
+      renderBuildings();
+    });
+    document.getElementById("btn-play").addEventListener("click", () => {
+      const text = `${item.name}。${item[age]}${item.fun_fact}`;
+      speakText(text);
+      playChime("ok");
+    });
+
+    const modal = document.getElementById("detail-modal");
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    document.getElementById("detail-modal").classList.remove("open");
+    document.body.style.overflow = "";
+    stopSpeak();
+  }
+
+  // ---------- City Heroes ----------
+  let heroCat = "all";
+  function heroFiltered() {
+    if (heroCat === "all") return OCCUPATIONS;
+    return OCCUPATIONS.filter((o) => o.category === heroCat);
+  }
+  function renderHeroes() {
+    const grid = document.getElementById("hero-grid");
+    if (!grid) return;
+    const list = heroFiltered();
+    const age = profile.age_band;
+    grid.innerHTML = list
+      .map((o) => `
+      <button class="entry-card" data-oid="${o.id}" type="button" style="text-align:left;">
+        <div style="aspect-ratio:4/3;background:linear-gradient(135deg, var(--accent-soft), var(--amber-soft));display:flex;align-items:center;justify-content:center;font-size:4.8rem;">${o.emoji}</div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <div class="entry-name">${o.name}</div>
+          </div>
+          <div class="entry-pinyin">${o.category} · 📍 ${o.building_id}</div>
+          <div class="entry-snippet">${o[age] || o.age3}</div>
+          <div class="entry-tags">
+            <span class="mini-tag">${o.category}</span>
+          </div>
+        </div>
+        ${profile.favorite_heroes[o.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
+      </button>`)
+      .join("");
+    grid.querySelectorAll(".entry-card").forEach((card) => {
+      card.addEventListener("click", () => openDetail({ kind: "occupation", item: O_BY_ID[card.dataset.oid] }));
+    });
+    const countEl = document.getElementById("heroes-count");
+    if (countEl) countEl.textContent = `共 ${list.length} 位职业人 · 已收藏 ${Object.keys(profile.favorite_heroes).length} 位`;
+  }
+
+  // ---------- City Quiz ----------
+  let quizState = { answer: null };
+  function newQuizRound() {
+    const scope = document.getElementById("quiz-scope").value;
+    let pool = QUIZ.slice();
+    if (scope === "safety") pool = pool.filter((q) => q.q.includes("119") || q.q.includes("120") || q.q.includes("110"));
+    if (scope === "life") pool = pool.filter((q) => !scope === "safety");
+    const q = pool[Math.floor(Math.random() * pool.length)];
+    quizState.answer = q;
+    profile.quiz_score.total++;
+    document.getElementById("quiz-score-line").textContent = `已玩 ${profile.quiz_score.total} 题 · 答对 ${profile.quiz_score.correct} 题`;
+    document.getElementById("quiz-question").innerHTML = `
+      <div style="font-size:0.92rem;font-weight:800;margin-bottom:0.3rem;">❓ ${q.q}</div>
+      <div style="font-size:0.82rem;color:var(--muted);">选择正确的答案，让爸爸妈妈看看你有多了解身边的世界！</div>`;
+    const optionsDiv = document.getElementById("quiz-options");
+    const feedbackDiv = document.getElementById("quiz-feedback");
+    feedbackDiv.textContent = "";
+    optionsDiv.innerHTML = q.options.map((opt, i) => `
+      <button class="game-opt" data-idx="${i}" type="button">
+        <div style="font-size:1.6rem;line-height:1;">${i === 0 ? "🅰" : i === 1 ? "🅱" : "🅲"}</div>
+        <div style="font-size:0.86rem;font-weight:800;text-align:center;">${opt}</div>
+      </button>`).join("");
+    optionsDiv.querySelectorAll(".game-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.idx);
+        const isCorrect = i === q.answer;
+        btn.classList.add(isCorrect ? "correct" : "wrong");
+        if (isCorrect) {
+          profile.quiz_score.correct++;
+          feedbackDiv.textContent = `✅ 太棒了！${q.expl}`;
+          playChime("win");
+        } else {
+          feedbackDiv.textContent = `❌ 不是啦，应该是「${q.options[q.answer]}」。${q.expl}`;
+          playChime("err");
+        }
+        saveProfile();
+      });
+    });
+  }
+  document.getElementById("btn-quiz-next")?.addEventListener("click", newQuizRound);
+
+  // ---------- Virtual Shop ----------
+  let shopState = { goods: null, paid: 0, change: 0, done: false };
+  const GOODS_POOL = [
+    { name: "胡萝卜", emoji: "🥕", price: 3 },
+    { name: "黄瓜", emoji: "🥒", price: 2 },
+    { name: "鸡蛋", emoji: "🥚", price: 5 },
+    { name: "白菜叶", emoji: "🥬", price: 2 },
+    { name: "豆腐", emoji: "🧈", price: 4 },
+    { name: "苹果", emoji: "🍎", price: 3 },
+    { name: "香蕉", emoji: "🍌", price: 2 },
+    { name: "番茄酱", emoji: "🍅", price: 4 },
+    { name: "面粉", emoji: "🌾", price: 5 },
+    { name: "鸡蛋液", emoji: "🍳", price: 5 },
+    { name: "蓝莓", emoji: "🫐", price: 6 },
+    { name: "南瓜", emoji: "🎃", price: 5 },
+    { name: "牛奶", emoji: "🥛", price: 5 },
+    { name: "蜂蜜", emoji: "🍯", price: 8 },
+    { name: "西兰花", emoji: "🥦", price: 4 },
+    { name: "葡萄", emoji: "🍇", price: 7 },
+  ];
+  const MONEY = [
+    { label: "1元", value: 1, count: 5 },
+    { label: "5元", value: 5, count: 3 },
+    { label: "10元", value: 10, count: 2 },
+  ];
+
+  function newShopRound() {
+    const goodsCount = 2 + Math.floor(Math.random() * 2);
+    const picks = GOODS_POOL.sort(() => Math.random() - 0.5).slice(0, goodsCount);
+    const total = picks.reduce((sum, g) => sum + g.price, 0);
+    shopState = { goods: picks, paid: 0, change: 0, done: false, total };
+    profile.shop_score.total++;
+    saveProfile();
+    renderShop();
+  }
+
+  function renderShop() {
+    const sceneEl = document.getElementById("shop-scene");
+    const goodsEl = document.getElementById("shop-goods");
+    const paymentEl = document.getElementById("shop-payment");
+    const feedbackEl = document.getElementById("shop-feedback");
+    if (!sceneEl) return;
+
+    const { goods, total, paid, change, done } = shopState;
+    const changeDue = paid - total;
+
+    sceneEl.innerHTML = `
+      <div style="font-size:0.92rem;font-weight:800;margin-bottom:0.3rem;">🧺 今天妈妈带想想去买菜</div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:0.4rem;">
+        想想手里拿着妈妈给的 <strong style="color:var(--accent);">0 元</strong>
+      </div>
+      <div style="font-size:0.84rem;margin-bottom:0.4rem;">
+        今天的菜单：<strong>${goods.map((g) => `${g.emoji}${g.name}`).join(" + ")}</strong>
+      </div>
+      <div style="font-size:0.9rem;font-weight:800;">
+        应收总金额：<strong style="color:var(--coral);font-size:1.1rem;">${total} 元</strong>
+        ${paid > 0 ? ` · 已付 <strong style="color:var(--accent);">${paid} 元</strong> · ${changeDue >= 0 ? `应找零 <strong style="color:var(--accent);">${changeDue} 元</strong>` : `还差 <strong style="color:var(--coral);">${-changeDue} 元</strong>`}` : ""}
+      </div>`;
+
+    goodsEl.innerHTML = goods.map((g, i) => `
+      <button class="game-opt" type="button">
+        <div style="font-size:1.6rem;">${g.emoji}</div>
+        <div style="font-size:0.85rem;font-weight:800;text-align:center;">${g.name}</div>
+        <div style="font-size:0.78rem;color:var(--coral);">${g.price} 元</div>
+      </button>`).join("");
+
+    if (done) {
+      paymentEl.innerHTML = `<div style="background:var(--accent-soft);padding:0.7rem;border-radius:12px;text-align:center;">✅ 生意顺利完成！妈妈夸想想：「太棒了，你帮我们付账啦！」</div>`;
+      feedbackEl.innerHTML = `<div style="color:var(--muted);text-align:center;">已完成，按「下一笔生意」继续！</div>`;
+      return;
+    }
+
+    // Show money choices
+    paymentEl.innerHTML = `
+      <div style="font-weight:800;margin-bottom:0.4rem;">💰 请选择支付方式：</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:0.5rem;">
+        ${MONEY.map((m) => `
+          <button class="pill-btn" data-money="${m.value}" type="button" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="font-size:1.4rem;font-weight:800;color:var(--accent);">${m.label}</div>
+            <div style="font-size:0.68rem;color:var(--muted);">现有 ${m.count} 张</div>
+          </button>`).join("")}
+      </div>`;
+    paymentEl.querySelectorAll("[data-money]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = Number(btn.dataset.money);
+        shopState.paid += v;
+        if (shopState.paid >= shopState.total) {
+          shopState.done = true;
+          profile.shop_score.correct++;
+          saveProfile();
+          playChime("win");
+        } else {
+          playChime("ok");
+        }
+        renderShop();
+      });
+    });
+    feedbackEl.innerHTML = `<div style="color:var(--muted);">提示：1 元是最小面值，需要点击相应次数凑齐金额。例如买 3 元的胡萝卜：点「1元」3次，或「1元」+「2元」，但我们这里只有「1/5/10」面额哦！</div>`;
+  }
+
+  document.getElementById("btn-shop-next")?.addEventListener("click", newShopRound);
+
+  // ---------- Rainbow Plate ----------
+  const RAINBOW_COLORS = [
+    { code: "red", emoji: "🔴", label: "红", food: "西红柿 · 苹果 · 红椒" },
+    { code: "orange", emoji: "🟠", label: "橙", food: "胡萝卜 · 南瓜 · 柑橘" },
+    { code: "yellow", emoji: "🟡", label: "黄", food: "玉米 · 香蕉 · 黄椒" },
+    { code: "green", emoji: "🥬", label: "绿", food: "青菜 · 青椒 · 黄瓜" },
+    { code: "blue", emoji: "🔵", label: "蓝紫", food: "紫甘蓝 · 蓝莓 · 紫葡萄" },
+  ];
+  const RAINBOW_HEX = {
+    red: "#DC2626", orange: "#EA580C", yellow: "#FBBF24", green: "#16A34A", blue: "#2563EB",
+  };
+  let rainbowState = { selected: new Set(), feedback: "" };
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function renderRainbow() {
+    const plateEl = document.getElementById("rainbow-plate");
+    const todayEl = document.getElementById("rainbow-today");
+    const feedbackEl = document.getElementById("rainbow-feedback");
+    if (!plateEl) return;
+    const today = todayKey();
+    plateEl.innerHTML = RAINBOW_COLORS.map((c) => {
+      const isUsed = rainbowState.selected.has(c.code);
+      const isDoneToday = profile.rainbow_done[today];
+      const style = isUsed ? `background:${RAINBOW_HEX[c.code]};outline:3px solid var(--ink);` : `background:${RAINBOW_HEX[c.code]};`;
+      return `<button class="rainbow-color ${isUsed ? "used" : ""}" data-code="${c.code}" type="button" style="${style}">
+        <div class="emoji">${c.emoji}</div>
+        <div class="label">${c.label}</div>
+      </button>`;
+    }).join("");
+    plateEl.querySelectorAll(".rainbow-color").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.code;
+        if (rainbowState.selected.has(code)) rainbowState.selected.delete(code);
+        else rainbowState.selected.add(code);
+        playChime("ok");
+        renderRainbow();
+      });
+    });
+
+    const n = rainbowState.selected.size;
+    todayEl.textContent = n === 5 ? "🎉 今天的彩虹完成了！" : `已选择 ${n}/5 种颜色`;
+    const doneToday = profile.rainbow_done[today];
+    feedbackEl.textContent = doneToday
+      ? "今日已完成 ✓ 继续保持，每天 5 种颜色！"
+      : n === 5
+        ? "太棒了！点击「完成今日彩虹」让今天的彩虹带回家！"
+        : `小提醒：每天 5 种颜色才能确保孩子营养均衡！还需要 ${5 - n} 种颜色。`;
+  }
+
+  document.getElementById("btn-rainbow-reset")?.addEventListener("click", () => {
+    rainbowState = { selected: new Set(), feedback: "" };
+    renderRainbow();
+  });
+  document.getElementById("btn-rainbow-save")?.addEventListener("click", () => {
+    if (rainbowState.selected.size < 5) {
+      announce("请先选中 5 种颜色哦！");
+      return;
+    }
+    const today = todayKey();
+    profile.rainbow_done[today] = 1;
+    saveProfile();
+    rainbowState = { selected: new Set(), feedback: "" };
+    playChime("win");
+    announce("🎉 完成今天的彩虹！");
+    renderRainbow();
+  });
+
+  // ---------- Family Recipes ----------
+  let recipeSeason = "all";
+  function recipeFiltered() {
+    if (recipeSeason === "all") return RECIPES;
+    return RECIPES.filter((r) => r.season === recipeSeason);
+  }
+  function renderRecipes() {
+    const grid = document.getElementById("recipe-list");
+    if (!grid) return;
+    const list = recipeFiltered();
+    grid.innerHTML = list
+      .map((r) => `
+      <button class="entry-card" data-rid="${r.id}" type="button" style="text-align:left;">
+        <div style="aspect-ratio:4/3;background:linear-gradient(135deg, var(--amber-soft), var(--accent-soft));display:flex;align-items:center;justify-content:center;font-size:3.2rem;">🥕</div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <div class="entry-name">${r.name}</div>
+          </div>
+          <div class="entry-pinyin">🍽️ ${r.season} · ${r.age_label}+</div>
+          <div class="entry-snippet">${r.ingredients.join("、")}</div>
+          <div class="entry-tags">
+            <span class="mini-tag">${r.season}</span>
+            <span class="mini-tag">${r.age_label}+</span>
+            ${profile.recipe_done[r.id] ? '<span class="mini-tag" style="background:var(--amber-soft);color:var(--amber);">✓ 完成</span>' : ""}
+          </div>
+        </div>
+        ${profile.recipe_done[r.id] ? '<span class="stamp-badge">⭐ 已完成</span>' : ""}
+      </button>`)
+      .join("");
+    grid.querySelectorAll(".entry-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const r = RECIPES.find((x) => x.id === card.dataset.rid);
+        if (!r) return;
+        if (profile.recipe_done[r.id]) delete profile.recipe_done[r.id];
+        else profile.recipe_done[r.id] = 1;
+        saveProfile();
+        playChime(profile.recipe_done[r.id] ? "win" : "ok");
+        renderRecipes();
+      });
+    });
+    const countEl = document.getElementById("recipe-count");
+    if (countEl) countEl.textContent = `共 ${list.length} 道食谱 · 已完成 ${Object.keys(profile.recipe_done).length} 道`;
+  }
+
+  // ---------- Print Center ----------
+  let printMode = "heroes";
+  function renderPrintSheet() {
+    const wrap = document.getElementById("print-preview");
+    if (!wrap) return;
+    let html = '<div class="print-sheet">';
+    if (printMode === "heroes") {
+      html += `<div class="print-title">12 位城市安静的守护者迷你闪卡</div>`;
+      html += `<div class="print-sub">和爸爸妈妈一起玩「闪卡猜人物」：「他是谁？为什么他的工作最重要？」</div>`;
+      html += `<div class="flash-grid">`;
+      OCCUPATIONS.slice(0, 12).forEach((o) => {
+        html += `<div class="flash-card">
+          <div style="background:var(--accent);color:#fff;padding:0.45rem;border-radius:8px;font-weight:800;text-align:center;margin-bottom:0.4rem;font-size:0.85rem;">${o.emoji} ${o.name}</div>
+          <div style="text-align:center;font-size:0.72rem;color:var(--muted);padding-bottom:0.2rem;">${o.category}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    } else if (printMode === "bingo") {
+      const cells = BUILDINGS.slice(0, 9);
+      html += `<div class="print-title">3×3 社区 Bingo 挑战卡</div>`;
+      html += `<div class="print-sub">和爸爸妈妈玩社区环游：在每周走过的地方贴一张 Bunny 贴纸！</div>`;
+      html += `<div class="bingo-grid">`;
+      cells.forEach((b) => {
+        html += `<div class="bingo-cell">
+          <img src="${b.photo}" alt="${b.name}">
+          <strong>${b.name}</strong>
+          <span>${b.category}</span>
+        </div>`;
+      });
+      html += `</div>`;
+    } else {
+      html += `<div class="print-title">🪙 玩具纸币切割卡（帮助小小商店找零）</div>`;
+      html += `<div class="print-sub">用剪刀沿虚线剪下，让孩子练习一对一兑换与找零！</div>`;
+      html += `<div class="bingo-grid" style="grid-template-columns:repeat(3,1fr);">`;
+      for (let i = 0; i < 15; i++) {
+        const amt = ["1 元", "1 元", "1 元", "5 元", "5 元", "5 元", "10 元", "10 元"][i % 8];
+        const icon = ["💵", "💵", "💵", "💴", "💴", "💴", "💷", "💷"][i % 8];
+        html += `<div class="bingo-cell" style="border-style:dashed;">
+          <div style="font-size:2.4rem;text-align:center;">${icon}</div>
+          <div style="text-align:center;font-weight:800;font-size:1rem;color:var(--accent);">${amt}</div>
+          <div style="text-align:center;font-size:0.72rem;color:var(--muted);padding-top:0.2rem;">玩具纸钞 · 不是真钱</div>
+        </div>`;
+      }
+      html += `</div>`;
+    }
+    html += `<div class="print-footer">想想的城市生活大百科 · A4 打印 · 每周一件亲子小事</div>`;
+    html += `</div>`;
+    wrap.innerHTML = html;
+  }
+
+  document.querySelectorAll("[data-print-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      printMode = btn.dataset.printMode;
+      document.querySelectorAll("[data-print-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderPrintSheet();
+    });
+  });
+  document.getElementById("btn-do-print")?.addEventListener("click", () => {
+    renderPrintSheet();
+    setTimeout(() => window.print(), 350);
+  });
+
+  // ---------- Eye reminder ----------
+  let eyeTimer = null;
+  function startEyeReminder() {
+    if (eyeTimer) clearInterval(eyeTimer);
+    eyeTimer = setInterval(() => {
+      let el = document.querySelector(".xx-eye-banner");
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "xx-eye-banner";
+        document.body.appendChild(el);
+      }
+      el.innerHTML = `
+        <div>🌇 已经一起了解城市 15 分钟啦，现在陪想想走到窗边远眺 20 秒、喝一杯温水！</div>
+        <button class="pill-btn" type="button" id="btn-eye-ok">好嘞，去玩一会</button>`;
+      document.getElementById("btn-eye-ok").addEventListener("click", () => { el.remove(); });
+      el.style.display = "flex";
+      setTimeout(() => { el.style.display = "none"; }, 60_000);
+    }, 15 * 60 * 1000);
+  }
+
+  // ---------- Wiring ----------
+  document.getElementById("btn-night")?.addEventListener("click", cycleTheme);
+  document.getElementById("btn-font-size")?.addEventListener("click", cycleFont);
+  document.getElementById("btn-sfx")?.addEventListener("click", () => {
+    profile.sfx_enabled = !profile.sfx_enabled;
+    saveProfile();
+    announce(profile.sfx_enabled ? "🔔 音效已开启" : "🔕 音效已关闭");
+  });
+  document.getElementById("btn-random")?.addEventListener("click", () => {
+    const pick = OCCUPATIONS[Math.floor(Math.random() * OCCUPATIONS.length)];
+    openDetail({ kind: "occupation", item: pick });
+  });
+  document.getElementById("btn-reset-filter")?.addEventListener("click", () => {
+    filterState = { q: "", category: "all" };
+    document.getElementById("search-input").value = "";
+    renderCategoryChips();
+    renderBuildings();
+  });
+  document.getElementById("search-input")?.addEventListener("input", (e) => {
+    filterState.q = e.target.value;
+    renderBuildings();
+  });
+  agePills.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      profile.age_band = btn.dataset.age;
+      saveProfile();
+      agePills.forEach((b) => b.classList.toggle("active", b === btn));
+      renderBuildings();
+    });
+  });
+  document.getElementById("btn-close-modal")?.addEventListener("click", closeModal);
+  document.getElementById("detail-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "detail-modal") closeModal();
+  });
+  document.getElementById("btn-stop-speak")?.addEventListener("click", stopSpeak);
+
+  // Hero category filter buttons
+  document.querySelectorAll("[data-hero-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      heroCat = btn.dataset.heroCat;
+      document.querySelectorAll("[data-hero-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderHeroes();
+    });
+  });
+
+  // Recipe season filter buttons
+  document.querySelectorAll("[data-recipe-season]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      recipeSeason = btn.dataset.recipeSeason;
+      document.querySelectorAll("[data-recipe-season]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderRecipes();
+    });
+  });
+
+  // ---------- Boot ----------
+  applyTheme();
+  renderCategoryChips();
+  renderBuildings();
+  renderTonightStrip();
+  renderHeroes();
+  newQuizRound();
+  newShopRound();
+  renderRainbow();
+  renderRecipes();
+  renderPrintSheet();
+  startEyeReminder();
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+})();

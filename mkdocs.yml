@@ -1,0 +1,77 @@
+# Online edition of book/, published to GitHub Pages by .github/workflows/pages.yml.
+site_name: 想想的城市运转与生活社会馆
+site_url: https://zyaochen.github.io/xiangxiang-city-life/
+site_description: 献给想想妈妈和想想的 3–6 岁城市社会与社区公民启蒙绘本馆：12 座社区建筑实拍 WebP · 36 位亲切职业人 · 24 道周末免开火亲子食谱 · 30 张「城市小为什么」好奇心问答卡 · 零广告 PWA 离线游乐场。
+repo_url: https://github.com/zyaochen/xiangxiang-city-life
+repo_name: zyaochen/xiangxiang-city-life
+edit_uri: blob/main/book/
+docs_dir: book
+site_dir: site
+copyright: 献给想想和妈妈 · <a href="https://github.com/zyaochen/xiangxiang-city-life">xiangxiang-city-life</a> · <a href="https://zyaochen.github.io/xiangxiang-encyclopedia/">姐妹馆：自然大百科</a> · <a href="https://zyaochen.github.io/xiangxiang-atlas/">世界地图</a> · <a href="https://zyaochen.github.io/xiangxiang-art-music/">名画古典乐</a> · MIT
+
+theme:
+  name: material
+  custom_dir: docs-site/overrides
+  language: zh
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.sections
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - content.action.view
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: 切换到夜间模式 }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: 切换到暖纸模式 }
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s​\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])|(?<=[㐀-鿿])|(?=[㐀-鿿])'
+
+hooks:
+  - docs-site/hooks.py
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - footnotes
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+extra:
+  repo_prefix: "book"
+  nav_stages:
+    指南: 零、家长使用全攻略（LIFE-01）
+    安全守护: 一、3 个公共手机号与消防员医生警察（LIFE-02 · 03 · 05）
+    城市建筑馆: 二、12 座社区守护者的家（LIFE-03 · 04）
+    职业人物馆: 三、36 位专职叔叔阿姨（LIFE-05 · 06 · 07）
+    财商启蒙: 四、三颗透明小罐罐的金钱课（LIFE-08）
+    食育启蒙: 五、彩虹餐盘与每天 5 种颜色（LIFE-09）
+    亲子食谱: 六、24 道周末 3 步免开火快手餐（LIFE-10 · 11）
+    城市小为什么: 七、30 张好奇心问答卡（LIFE-12）
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/zyaochen/xiangxiang-city-life

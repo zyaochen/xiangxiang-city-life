@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+site/
+.DS_Store
+node_modules/
+dist/
+*.tmp
+*.bak
+.env
+.env.*
+!.env.example

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>想想的城市运转与生活社会馆 · 3–6 岁</title>
+  <meta name="description" content="献给想想妈妈和想想的零广告离线城市社会馆：12 座社区建筑实拍 · 36 位亲切职业人 · 24 道周末免开火亲子食谱 · 30 张「城市小为什么」好奇心问答卡 · 纯本机零上传隐私存储。">
+  <meta name="theme-color" content="#0891B2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="想想城市生活">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <div class="back-links">
+          <a class="back-link" href="../">← 回到《想想的城市运转与生活社会馆》电子书</a>
+          <a class="back-link" href="https://zyaochen.github.io/xiangxiang-encyclopedia/playground/">🌿 自然大百科</a>
+          <a class="back-link" href="https://zyaochen.github.io/xiangxiang-atlas/playground/">🌍 世界地图</a>
+          <a class="back-link" href="https://zyaochen.github.io/xiangxiang-art-music/playground/">🎨 名画古典乐</a>
+        </div>
+        <h1>🏙️ 想想的城市运转与生活社会馆</h1>
+        <p class="subtitle">12 座社区建筑 · 36 位亲切职业人 · 24 道周末免开火食谱 · 零广告纯本机隐私存储</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-offline-pack" class="primary-btn" type="button">📥 离线包（1MB）</button>
+        <button id="btn-random" class="coral-btn" type="button">🎲 抽 1 个职业</button>
+        <button id="btn-font-size" class="pill-btn" type="button" title="切换字号大小">A 字号</button>
+        <button id="btn-night" class="pill-btn" type="button" title="切换暖纸/暖杏护眼/暗夜">📜 护眼色</button>
+        <button id="btn-sfx" class="pill-btn" type="button">🔔 音效</button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="城市乐园功能切换">
+      <button class="tab-btn active" data-tab="map" type="button">🗺️ 社区地图（12）</button>
+      <button class="tab-btn" data-tab="heroes" type="button">👨‍🚒 36 位职业人</button>
+      <button class="tab-btn" data-tab="quiz" type="button">🤔 城市小为什么（30）</button>
+      <button class="tab-btn" data-tab="shop" type="button">🛒 小小商店找零</button>
+      <button class="tab-btn" data-tab="rainbow" type="button">🌈 彩虹餐盘</button>
+      <button class="tab-btn" data-tab="recipes" type="button">🥕 24 道食谱</button>
+      <button class="tab-btn" data-tab="print" type="button">🖨️ A4 打印</button>
+    </nav>
+
+    <!-- TAB 1: COMMUNITY MAP -->
+    <section id="panel-map" class="panel active">
+      <div id="tonight-strip" class="tonight-strip"></div>
+      <div class="filter-box">
+        <div class="filter-row">
+          <input id="search-input" class="search-input" type="search" placeholder="搜建筑名或主题（如：消防、医院、菜市场…）">
+          <button id="btn-reset-filter" class="pill-btn" type="button">重置</button>
+        </div>
+        <div class="filter-row" style="margin-bottom:0;">
+          <div id="category-chips" class="h-chips"></div>
+        </div>
+        <details class="more-filters">
+          <summary>🎛️ 更多筛选与想想设置（年龄段 · 安全守护 / 生活便利 / 交通出行 / 文化成长） ▾</summary>
+          <div class="kid-bar">
+            <div class="kid-bar-group">
+              <strong>讲解年龄：</strong>
+              <button class="age-pill active" data-age="age3" type="button">3 岁 · 指着看</button>
+              <button class="age-pill" data-age="age4" type="button">4 岁 · 为什么</button>
+              <button class="age-pill" data-age="age5" type="button">5–6 岁 · 小科学家</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="stats-bar">
+        <span id="map-count"></span>
+        <span id="footprint-mini-stat"></span>
+      </div>
+      <div id="building-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 2: CITY HEROES -->
+    <section id="panel-heroes" class="panel">
+      <div class="filter-box">
+        <div class="filter-row">
+          <span class="filter-label">按领域：</span>
+          <button class="pill-btn active" data-hero-cat="all" type="button">全部 36</button>
+          <button class="pill-btn" data-hero-cat="安全守护" type="button">🚒 安全守护</button>
+          <button class="pill-btn" data-hero-cat="文化成长" type="button">📚 文化成长</button>
+          <button class="pill-btn" data-hero-cat="生活便利" type="button">🥕 生活便利</button>
+          <button class="pill-btn" data-hero-cat="交通出行" type="button">🚇 交通出行</button>
+          <button class="pill-btn" data-hero-cat="自然休憩" type="button">🌳 自然休憩</button>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="heroes-count"></span>
+      </div>
+      <div id="hero-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 3: CITY QUIZ -->
+    <section id="panel-quiz" class="panel">
+      <div class="game-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+          <h2 style="margin:0;font-size:1.2rem;">🤔 城市小为什么 · 抢答挑战</h2>
+          <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+            <select id="quiz-scope" class="pill-btn">
+              <option value="all">全部 30 题</option>
+              <option value="safety">只有安全手机</option>
+              <option value="life">只有生活小本领</option>
+            </select>
+            <button id="btn-quiz-next" class="primary-btn" type="button">下一题 →</button>
+          </div>
+        </div>
+        <p id="quiz-score-line" style="font-size:0.84rem;color:var(--muted);margin:0.5rem 0 0.8rem;"></p>
+        <div id="quiz-question" class="age-box highlight"></div>
+        <div id="quiz-options" class="game-options"></div>
+        <div id="quiz-feedback" style="margin-top:0.9rem;font-size:0.9rem;font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VIRTUAL STORE -->
+    <section id="panel-shop" class="panel">
+      <div class="game-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+          <h2 style="margin:0;font-size:1.2rem;">🛒 小小商店 · 帮想想付账</h2>
+          <button id="btn-shop-next" class="primary-btn" type="button">下一笔生意 →</button>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin:0.4rem 0 0.8rem;">让孩子从小练习人民币面值与找零，是 4-6 岁的最佳数学启蒙！</p>
+        <div id="shop-scene" class="age-box highlight"></div>
+        <div id="shop-goods" class="game-options"></div>
+        <div id="shop-payment" style="margin-top:0.85rem;font-size:0.9rem;font-weight:800;"></div>
+        <div id="shop-feedback" style="margin-top:0.65rem;font-size:0.88rem;color:var(--muted);"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RAINBOW PLATE -->
+    <section id="panel-rainbow" class="panel">
+      <div class="game-card" style="max-width:820px;">
+        <h2 style="margin:0 0 0.4rem;font-size:1.2rem;">🌈 彩虹餐盘大作战：完成今天的 5 种颜色</h2>
+        <p style="margin:0 0 0.75rem;font-size:0.86rem;color:var(--muted);">孩子每天试着选 5 种食物，组成自己的小彩虹，学会不挑食！</p>
+        <div id="rainbow-plate" class="rainbow-plate"></div>
+        <div id="rainbow-today" style="margin:0.5rem 0 0.6rem;font-weight:800;font-size:0.94rem;"></div>
+        <div id="rainbow-feedback" style="font-size:0.86rem;color:var(--muted);margin-top:0.5rem;"></div>
+        <div style="display:flex;gap:0.55rem;margin-top:0.8rem;flex-wrap:wrap;">
+          <button id="btn-rainbow-reset" class="pill-btn" type="button">🔄 重新开始</button>
+          <button id="btn-rainbow-save" class="primary-btn" type="button">✅ 完成今日彩虹</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: FAMILY RECIPES -->
+    <section id="panel-recipes" class="panel">
+      <div class="filter-box">
+        <div class="filter-row">
+          <span class="filter-label">按季节：</span>
+          <button class="pill-btn active" data-recipe-season="all" type="button">全部 24</button>
+          <button class="pill-btn" data-recipe-season="春" type="button">🌸 春</button>
+          <button class="pill-btn" data-recipe-season="夏" type="button">☀️ 夏</button>
+          <button class="pill-btn" data-recipe-season="秋" type="button">🍂 秋</button>
+          <button class="pill-btn" data-recipe-season="冬" type="button">❄️ 冬</button>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="recipe-count"></span>
+        <span id="recipe-done-stat"></span>
+      </div>
+      <div id="recipe-list" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 7: A4 PRINT CENTER -->
+    <section id="panel-print" class="panel">
+      <div class="filter-box no-print">
+        <div class="filter-row">
+          <span class="filter-label">打印样式：</span>
+          <button class="pill-btn active" data-print-mode="heroes" type="button">👨‍🚒 12 位城市英雄闪卡</button>
+          <button class="pill-btn" data-print-mode="bingo" type="button">🗺️ 社区 Bingo 挑战</button>
+          <button class="pill-btn" data-print-mode="play-money" type="button">💰 玩具纸币切割卡</button>
+        </div>
+        <div class="filter-row">
+          <button id="btn-do-print" class="primary-btn" type="button">🖨️ 一键打印 A4 纸卡</button>
+        </div>
+      </div>
+      <div id="print-preview" class="print-sheet"></div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" style="margin:0;font-size:1.35rem;"></h2>
+          <div id="modal-sub" style="font-size:0.84rem;color:var(--muted);margin-top:0.15rem;"></div>
+        </div>
+        <div style="display:flex;gap:0.42rem;flex-wrap:wrap;">
+          <button id="btn-speak-card" class="primary-btn" type="button">🔊 中文口播</button>
+          <button id="btn-stop-speak" class="pill-btn" type="button">⏹ 停</button>
+          <button id="btn-close-modal" class="pill-btn" type="button">✕</button>
+        </div>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

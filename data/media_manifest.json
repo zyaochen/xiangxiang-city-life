@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "items": {
+    "building:hospital": {
+      "file": "book/assets/photos/hospital.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NYC_emergency_room_doctor_joins_Guard_as_flight_surgeon.jpg",
+      "license": "Public domain",
+      "author": "\"This photograph is considered public domain and has been cleared for release.\"",
+      "bytes": 33418,
+      "sha256": "6d4b0cb80680645b4bb1e1dff11db9ad1cf9f236bca6f725ac1ed6d92b52f1a9"
+    },
+    "building:police-station": {
+      "file": "book/assets/photos/police-station.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_group_of_Chinese_grandma_and_West_Midlands_Police_officers_at_Birmingham_Chinese_Reporting_Centre.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "West Midlands Police",
+      "bytes": 66652,
+      "sha256": "20d593dd3ffde46a7e53d3fe01e3f08ea661dd6df789f06471a8bdc48a11c438"
+    },
+    "building:bank": {
+      "file": "book/assets/photos/bank.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bank_of_China_Hong_Kong.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "-jkb-",
+      "bytes": 51226,
+      "sha256": "f3b17fc67e4530d5d020d9f7109aaf2e304fc407faccb5689cd84d921282ba16"
+    },
+    "building:subway": {
+      "file": "book/assets/photos/subway.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Man_at_Dundas_subway_station,_Toronto,_2008-05-06.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Radomianin",
+      "bytes": 54436,
+      "sha256": "ec048e6687d67d997fa38c5fe99034cb61d5a8afb971ac27fb59ad5992a39d5c"
+    },
+    "building:market": {
+      "file": "book/assets/photos/market.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Farmers_of_forty_centuries_-_Boone_Road_vegetable_market,_Shanghai,_China.jpg",
+      "license": "Public domain",
+      "author": "Unknown photographer Unknown photographer",
+      "bytes": 85906,
+      "sha256": "29dedc66420871bc16611930062d559e647304d2903c8fff17f5e005f6bb7b07"
+    },
+    "building:park": {
+      "file": "book/assets/photos/park.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stanley_Ray_Playground_at_City_Park,_New_Orleans.jpg",
+      "license": "CC BY 2.0",
+      "author": "Paul Lowry",
+      "bytes": 86840,
+      "sha256": "89d5d00d89b033563c4720329b23ab341a3565f25b1e34278bd966877f19ba91"
+    },
+    "building:gas-station": {
+      "file": "book/assets/photos/gas-station.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gas_station_Senegal.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Babacar Dioum",
+      "bytes": 51486,
+      "sha256": "235bf6d3d41965abaee8238915a2e9d668223fad570f6f4f2d13fd602aa7cc77"
+    },
+    "building:train-station": {
+      "file": "book/assets/photos/train-station.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shanghai_railway_station_high_speed_train-20150519-RM-110555.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Ermell",
+      "bytes": 55100,
+      "sha256": "4d457cf9c704ad2b00c985ef5353e0bc14be8a1ec262806c2a31505a32e4c6bd"
+    },
+    "building:fire-station": {
+      "file": "book/assets/photos/fire-station.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Bomberos_de_San_Miguelito_(Estaci%C3%B3n_Florencio_Arosemena).jpg",
+      "license": "CC BY 4.0",
+      "author": "Virpana",
+      "bytes": 50652,
+      "sha256": "0fdf5e250cca841fcc277ebf91cd72fcbee12c8b58b6cecdea2f70ca7a8368d3"
+    },
+    "building:library": {
+      "file": "book/assets/photos/library.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:National_Library_of_China_-_Reading_room_2017-02-04.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Lëa-Kim Châteauneuf",
+      "bytes": 85118,
+      "sha256": "d30d49da3e5551a6921ad298bf805e0d7e8d444523cba7ef64911c2db1998a24"
+    },
+    "building:school": {
+      "file": "book/assets/photos/school.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Main_Building_of_Beijing_No._8_High_School.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Tommyang",
+      "bytes": 37032,
+      "sha256": "0a2cf9aad1511f279a1ff31acf9c0acd3830e3db7fbac354afa5892157bf5de5"
+    },
+    "building:post-office": {
+      "file": "book/assets/photos/post-office.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:General_Post_Office_Building,_Shanghai_8.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "钉钉",
+      "bytes": 49140,
+      "sha256": "6f472b0283f17c5476bd8084cda285969061c2e0a3e1716abbfd8bef35c36ec4"
+    }
+  }
+}
