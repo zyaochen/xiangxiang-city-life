@@ -233,7 +233,7 @@ def render_building(
         looks_str = "（本卷内对照待补全）"
     return f"""## {b["code"]} · {b["name"]}
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">{b["category"]}</span>
 </div>
@@ -275,7 +275,7 @@ def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
         looks_str = "（本卷内对照待补全）"
     return f"""## {o["code"]} · {o["name"]}（{o["emoji"]}）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">{o["category"]}</span>
   <span class="enc-pill enc-pill-warm">📍 {o["building_id"]}</span>
@@ -317,7 +317,7 @@ def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
         looks_str = "（本卷内对照待补全）"
     return f"""## {r["code"]} · {r["name"]}（{r["age_label"]}）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">{r["season"]}</span>
   <span class="enc-pill enc-pill-warm">🥕 {r["age_label"]}+</span>
@@ -351,7 +351,7 @@ def render_quiz_card(q: dict, code: str) -> str:
     )
     return f"""## {code} · {q["q"]}
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 {code}</span>
 </div>
@@ -368,68 +368,59 @@ def render_readme(life: dict) -> str:
     occupations = life["occupations"]
     recipes = life["recipes"]
     quiz = life["quiz"]
-    return """# LIFE-00｜想想的城市运转与生活社会馆
-
-> 献给**想想妈妈**和**想想**的 3–6 岁城市社会与社区公民启蒙绘本馆：**12 座社区建筑实拍 WebP**（消防局 / 医院 / 图书馆 / 地铁 / 派出所 / 邮局 / 菜市场 / 公园 / 学校 / 加油站 / 火车站 / 银行） + **36 位亲切职业叔叔阿姨**（消防员 / 医生 / 警察 / 教师 / 司机 / 邮递员 / 环卫工人 / 农民 / 建筑工人...） + **24 道周末 3 步免开火亲子食谱** + **30 张「城市小为什么」好奇心问答卡**，配备护眼零广告的 **[想想的城市生活 PWA 游乐场](playground/)**（社区地图 · 职业闪卡 · 彩虹餐盘 · 虚拟小商店找零 · A4 打印中心）。
-
-![想想的城市运转与生活社会馆全景路线](assets/svg/00-city-life-overview.svg)
-
-## 全书目录（13 篇 · 12 建筑 + 36 职业 + 24 食谱 + 30 城市小问答）
-
-| 编号 | 分卷 | 章节标题 | 收录 |
-|---|---|---|---|
-| LIFE-01 | 指南 | [3-6 岁家长使用全攻略](01-how-to-community.md) | 走走逛逛 · 最佳方法 |
-"""
-
-    ch_rows = []
-    for fname, code, stage, title, kind, svg in CHAPTER_SPEC:
-        if kind.startswith("building:"):
+    ch_rows = [
+        "| LIFE-01 | 指南 | [3–6 岁家长使用全攻略：最好的城市启蒙是每天走一次回家路](01-how-to-community.md) | 方法论 |",
+    ]
+    for fname, code, stage, title, kind, _ in CHAPTER_SPEC:
+        target = "07-heroes-3.md" if fname == "07-transport.md" else fname
+        if kind == "safety":
+            count_label = "3 个急救号"
+        elif kind.startswith("building:"):
             cats = kind.split(":")[1].split(",")
-            count = sum(1 for b in buildings if b["category"] in cats)
+            count_label = f"{sum(1 for b in buildings if b['category'] in cats)} 座"
         elif kind.startswith("occupation:"):
             cats = kind.split(":")[1].split(",")
-            count = sum(1 for o in occupations if o["category"] in cats)
+            count_label = f"{sum(1 for o in occupations if o['category'] in cats)} 位"
         elif kind == "quiz:财商":
-            count = 1
-        elif kind.startswith("recipe:") and kind.endswith(",菜"):
-            count = 0  # placeholder
+            count_label = "3 罐金钱课"
+        elif kind == "recipe:肉+菜":
+            count_label = "5 色彩虹盘"
         elif kind.startswith("recipe:"):
             seasons = kind.split(":")[1].split(",")
-            count = sum(1 for r in recipes if r["season"] in seasons)
+            count_label = f"{sum(1 for r in recipes if r['season'] in seasons)} 道"
         else:
-            count = len(quiz)
-        ch_rows.append(f"| {code} | {stage} | [{title}]({fname}) | {count} 件 |")
+            count_label = f"{len(quiz)} 题"
+        ch_rows.append(f"| {code} | {stage} | [{title}]({target}) | {count_label} |")
     return "\n".join(
         [
             """# LIFE-00｜想想的城市运转与生活社会馆
 
-> 献给**想想妈妈**和**想想**的 3–6 岁城市社会与社区公民启蒙绘本馆：**12 座社区建筑实拍 WebP** + **36 位亲切职业叔叔阿姨** + **24 道周末 3 步免开火亲子食谱** + **30 张「城市小为什么」好奇心问答卡**，配备护眼零广告的 **[想想的城市生活 PWA 游乐场](playground/)**。
+> 献给**想想妈妈**和**想想**的 3–6 岁城市社会与社区公民启蒙绘本馆：**12 座社区建筑实拍 WebP**（消防局 / 医院 / 图书馆 / 地铁 / 派出所 / 邮局 / 菜市场 / 公园 / 学校 / 加油站 / 火车站 / 银行） + **36 位亲切职业叔叔阿姨** + **24 道周末亲子安全小食谱** + **30 张「城市小为什么」好奇心问答卡**，配备护眼零广告的 **[想想的城市生活 PWA 游乐场](playground/)**（社区地图 · 职业闪卡 · 彩虹餐盘 · 小小商店找零 · A4 打印中心）。
 
 ![想想的城市运转与生活社会馆全景路线](assets/svg/00-city-life-overview.svg)
 
-## 全书目录
+## 全书目录（12 篇 · 12 建筑 + 36 职业 + 24 食谱 + 30 城市小问答）
 
 | 编号 | 分卷 | 章节标题 | 收录 |
-|---|---|---|---|
-""",
+|---|---|---|---|""",
             *ch_rows,
             "",
             "## 安全与隐私底线",
             "",
-            "- **全部 12 张建筑照片与全部插画都是开放许可**：取自 Wikimedia Commons 开放许可（CC0 / PD / CC BY / CC BY-SA），本地 WebP 静态打包，无商用与裂图风险，逐条署名见 [`CREDITS.md`](../CREDITS.md)。",
-            "- **零上传家庭隐私**：想想每天帮爸爸妈妈干了什么、学过哪些职业卡，全部只存自家本机，支持一键导出完整 JSON 备份。",
-            "- **负责任的城市科普**：本馆所有数据都来自公开资料，建筑与职业信息以 2026 年的常见常识为准，不传授具体公司运营细节，也不替代家校安全课。",
+            "- **全部 12 张建筑照片与全部插画均采用开放许可**：取自 Wikimedia Commons 开放许可（CC0 / PD / CC BY / CC BY-SA），本地 WebP 静态打包，无商用与裂图风险，逐条署名见 [`CREDITS.md`](../CREDITS.md)。",
+            "- **零上传家庭隐私**：想想打过卡的社区建筑、收藏的职业与食谱记录全部只存自家本机（`localStorage`），支持离线随时翻阅。",
+            "- **儿童厨房与出行安全底线**：所有食谱均严格区分「家长用刀用火」与「孩子安全洗、撕、拌、摆盘」；应急电话与防走失规则以我国现行标准（110 / 119 / 120 / 12110 / 12345）为准。",
             "- **护眼舒适阅读**：支持无波点暖纸 / 暖杏护眼 / 柔和暗夜三色温、三档字号、专注阅读模式与 15 分钟温柔护眼提醒。",
             "",
             "## 方法与原则",
             "",
-            "带孩子看世界，先让孩子成为「好孩子」，善待身边每一个亲爱的职业人：",
+            "带孩子看世界，先从认识身边每一位闪闪发光的城市好朋友开始：",
             "",
-            "1. **每周逛一次社区**：幼儿园 → 菜市场 → 公园 → 图书馆，实践 90 分钟，让社区成为孩子的小大学",
-            "2. **每天都练 3 个公共手机号**：110 / 119 / 120，和父母配合，遇到火、病、走失都不慌",
-            "3. **每周 1 张亲子食谱卡**：从沙拉到馄饨，全程食材感性与星级营养",
-            "4. **给孩子 5 元零花钱，3 个罐罐分**：【花 · 存 · 分享】，让孩子从小理解金钱的温柔",
-            "5. **每天坚持 15 分钟护眼小提醒 + 10 小时充足睡眠**，守住孩子从 3 岁到 18 岁的健康！",
+            "1. **每周逛一次社区**：幼儿园 → 菜市场 → 公园 → 图书馆，把回家路走成孩子的「社区小大学」。",
+            "2. **牢记 3 个急救号码**：110 报警、119 消防、120 急救，情景模拟练习遇事不慌。",
+            "3. **每周 1 张亲子小食谱**：孩子只参与洗、撕、拌、摆盘，用五彩蔬果爱上好好吃饭。",
+            "4. **每周 5 元分 3 个小罐**：【花 2 元 · 存 2 元 · 分享 1 元】，温柔开启第一堂财商课。",
+            "5. **每天坚持 15 分钟护眼休息 + 10 小时充足睡眠**，守住孩子健康成长的每一天！",
         ]
     )
 
@@ -437,33 +428,33 @@ def render_readme(life: dict) -> str:
 def render_ch01() -> str:
     return """# LIFE-01｜指南｜3–6 岁家长使用全攻略：最好的城市启蒙是每天走一次回家路
 
-> 「妈妈，今天我觉得那个消防员叔叔比超人还厉害。」「是的，他们就是我们的邻居英雄。」——最好的城市启蒙不是背清单，而是让孩子知道身边每个闪闪发光的工作都很有意思。
+> 「妈妈，我觉得消防员叔叔比超人还厉害。」「是的，他们就是守护我们的邻居英雄。」——最好的城市启蒙不是背清单，而是让孩子看见身边每一份工作的温度与价值。
 
 ![城市安静的守护者](assets/svg/02-city-heroes.svg)
 
 ## 1. 三岁、四岁、五六岁怎么用这本小社会手册？
 
-- **3是最简单的**：每天走回家走 10 分钟，问我「今天看到了几个建筑？它们是谁的家？」
-- **4岁（表情与称呼）**：能对路人礼貌点头、微笑、说「谢谢」。
-- **5–6 岁（原因与逻辑）**：能理解「为什么在消防局有4个停车场」或「妈妈为什么每天搬10次菜」。
+- **3 岁（从认建筑开始）**：每天放学走 10 分钟回家路，指着路边问「今天看见了几座建筑？那是谁工作的地方？」
+- **4 岁（礼貌与称呼）**：见到保安叔叔、环卫阿姨、快递员和图书管理员，学会微笑点头、说一声「您好，谢谢您」。
+- **5–6 岁（运转与逻辑）**：聊一聊「垃圾车凌晨几点工作」「为什么消防站建在每个片区附近」「自来水从哪里流进水龙头」。
 
 ![3 个公共手机号](assets/svg/01-three-emergency-numbers.svg)
 
 ## 2. 这套馆的「5 条安全使用原则」
 
-1. 每周逛一次社区（幼儿园 → 菜市场 → 公园 → 图书馆），90 分钟恰到好处。
-2. 练习 3 个公共手机号：「110 警察」、「119 消防」、「120 医生」。
-3. 每周 1 张免开火食谱卡，全程孩子参与，用手用心吃出彩虹。
-4. 每周给孩子 5 元零花钱，分 3 份【花 · 存 · 分享】，温柔完成孩子第一堂金钱课。
-5. 每天坚持 15 分钟护眼小提醒与 10 小时充足睡眠。
+1. 每周逛一次社区（幼儿园 → 菜市场 → 公园 → 图书馆），走走停停、边逛边聊。
+2. 牢记 3 个急救号码：「110 警察」、「119 消防」、「120 急救」。
+3. 每周 1 张亲子食谱卡，刀与火全由大人完成，孩子安全参与洗、撕、拌与摆盘。
+4. 每周给孩子 5 元零花钱，分进 3 颗透明小罐【花 · 存 · 分享】，温柔启蒙金钱观。
+5. 每天坚持 15 分钟护眼远眺提醒与 10 小时以上充足睡眠。
 
 ![城市环游路线](assets/svg/06-city-walk-route.svg)
 
-## 3. 这套馆的每日小仪式
+## 3. 每日亲子小仪式
 
-- **睡前 3 分钟城市奇妙夜**：听听「今天身边的社区新闻」与「那个背影最后的英雄」
-- **醒来 1 分钟彩虹小餐盘**：选今天的色彩，认识本周的蔬菜代表色
-- **下午 90 分钟社区小大学**：跟着我们设计的「家庭城市环游」去认识爸爸妈妈的工作场所
+- **睡前 3 分钟城市奇妙夜**：聊一聊「今天在路上遇见了哪位城市守护者」。
+- **餐前 1 分钟彩虹小餐盘**：数一数今天盘子里集齐了几种颜色的蔬果。
+- **周末社区小散步**：拿着 A4 寻宝卡，认识家附近真实运转的社区角落。
 """
 
 
@@ -521,9 +512,9 @@ def render_outputs() -> dict[Path, str]:
 
 ## 4. 其他重要电话（5–6 岁再学）
 
-- **全国服务热线 12345**：所有城市事务（自来水、燃气、快递丢了、老师老师、市场投诉）都可以打
-- **消费者投诉 12315**：买到过期食品或价格不对的商品可以打
-- **报警短信 110-conversation**：如果不方便打电话，也可以发短信 110 描述位置
+- **政务服务便民热线 12345**：停水停电、路灯坏了、社区事务咨询或反馈都可以拨打
+- **消费者维权热线 12315**：买到过期变质食品或遇到消费纠纷可以拨打
+- **全国短信报警平台 12110**：如果不方便出声打电话，可以发送短信到 `12110`（加区号后三位）说明位置与险情
 
 > 「想到远方的他，120；想到近处的火，119；想到走失的小妹妹，110」——帮助孩子把这三个号码配上小诗，一辈子不会忘。
 """
@@ -591,34 +582,6 @@ def render_outputs() -> dict[Path, str]:
         + _chapter_tail(transport_occs, "occupation")
     )
 
-    # 05-07 occupation chapters
-    safety_occs = [o for o in occupations if o["category"] == "安全守护"]
-    culture_life_occs = [
-        o for o in occupations if o["category"] in ("文化成长", "生活便利")
-    ]
-    transport_occs = [
-        o for o in occupations if o["category"] in ("交通出行", "自然休憩")
-    ]
-
-    outputs[BOOK_DIR / "05-heroes.md"] = (
-        "# LIFE-05｜职业人物馆｜安全守护：消防员 · 医生 · 护士 · 警察...\n\n"
-        f"![城市安静的守护者](assets/svg/02-city-heroes.svg)\n\n"
-        f"> 本章收录 **{len(safety_occs)} 位安全守护专业叔叔阿姨**，他们夜以继日守护着我们的社区！\n\n"
-        + "\n".join(render_occupation(o) for o in safety_occs)
-    )
-    outputs[BOOK_DIR / "06-heroes-2.md"] = (
-        "# LIFE-06｜职业人物馆｜文化成长与生活便利：老师 · 农民 · 图书管理员 · 厨师 · 理发师...\n\n"
-        f"![城市安静的守护者](assets/svg/02-city-heroes.svg)\n\n"
-        f"> 本章收录 **{len(culture_life_occs)} 位文化与生活工作者**，他们是孩子日常旅程中最温柔的陪伴者！\n\n"
-        + "\n".join(render_occupation(o) for o in culture_life_occs)
-    )
-    outputs[BOOK_DIR / "07-heroes-3.md"] = (
-        "# LIFE-07｜职业人物馆｜交通出行 & 自然休憩：司机 · 邮递员 · 快递员 · 保洁员 · 园丁...\n\n"
-        f"![3 种城市车马](assets/svg/03-three-transport.svg)\n\n"
-        f"> 本章收录 **{len(transport_occs)} 位城市车马与自然守望员**，他们把我们连在一起！\n\n"
-        + "\n".join(render_occupation(o) for o in transport_occs)
-    )
-
     # 08 money lesson
     outputs[
         BOOK_DIR / "08-money-lesson.md"
@@ -626,43 +589,43 @@ def render_outputs() -> dict[Path, str]:
 
 ![三颗透明小罐罐](assets/svg/05-money-play-game.svg)
 
-> 每周给孩子 5 元零花钱，让孩子动手把它分到【花 · 存 · 分享】3 颗透明小罐罐里，1 年后她就能理解：钱不是玩物，而是温柔的种子。
+> 每周给孩子 5 元零花钱，让孩子动手把它分到【花 · 存 · 分享】3 颗透明小罐罐里，1 年后她就能理解：钱不是用来攀比的，而是温柔规划生活与帮助他人的小工具。
 
 ## 1. 🌸 花的小罐（每周 2 元）
 
-这是孩子可以 **自由花掉** 的小零花钱。
+这是孩子可以 **自由安排** 的小零花钱。
 
-- 在小摊位选购一颗糖、一根晨光笔、一张贴纸
-- **原则**：孩子可以自己选择买什么，家长只看护不主动建议
-- **小提醒**：4 岁孩子每周 2 元可以完整体验从「想要」到「选择」的过程
+- 在文具店或小摊位挑选一张贴纸、一支彩色铅笔或一颗水果糖
+- **原则**：孩子在安全范围内自己做决定，家长只陪伴不替她包办
+- **小提醒**：4 岁孩子每周 2 元就能完整体验从「想要」到「选择」的快乐
 
 ## 2. 🌟 存的小罐（每周 2 元）
 
-这是孩子 **每周存下来** 的小储蓄罐。
+这是孩子 **每周攒下来** 的梦想储蓄罐。
 
-- **目标**：梦想买一件 30 元的玩具书或主题玩具
-- **原则**：每个月月底看一眼存了多少，最低标准 8 元
-- **小提醒**：6 个月能存 48 元，孩子就能理解「积少成多」
+- **目标**：定一个小目标，比如攒满 30 元买一本心仪的绘本或拼图
+- **原则**：每个月月底一起倒出来数一数，画一张进度条贴在罐子上
+- **小提醒**：坚持几个月就能攒满一个小愿望，孩子会亲眼懂得「积少成多」
 
 ## 3. 🤝 分享的小罐（每周 1 元）
 
-这是孩子可以 **温柔分享** 的零花钱。
+这是孩子可以 **传递善意** 的爱心分享罐。
 
-- **方法**：每月月底全家投票选出要帮的家庭或社区伙伴（母亲/清洁工阿姨/社区老人）
-- **原则**：用 1 元亲手送出去，一定要开一张孩子签名的纸条
-- **小提醒**：3-6 岁的孩子每月仅 1 元的参与活动，就足够培养她一生的慈悲
+- **方法**：每月月底全家商量怎么使用（给爷爷奶奶买一束小花、买几瓶矿泉水送给辛苦的环卫阿姨或捐助社区公益）
+- **原则**：让孩子亲手递出去，并附上一张她自己画的小卡片
+- **小提醒**：3–6 岁的孩子从小体会「我也能帮助别人」，会生出稳稳的自信与善良
 
-## 家庭实施细则（2 分钟说明）
+## 家庭实施细则（每周 2 分钟）
 
-1. **Monday 傍晚**全家把上周的 3 元罐罐都打开，各数各数
-2. **孩子为自己打分**：
-   - ✅ 我全部花完且存到了计划目标吗？
-   - ✅ 我在这周观察到的好心胡禹吗？
-3. **父母只观察不判断**：无论怎样，给孩子一个温柔的拥抱为「礼物」
+1. **每周日傍晚**，全家把这周的 5 元零花钱一起分进 3 颗透明小罐罐，顺便数一数总共有多少元。
+2. **温柔复盘两句话**：
+   - ✅ 这周我在「花的小罐」里做出的最满意选择是什么？
+   - ✅ 这周我在社区里有没有发现需要感谢或帮助的好朋友？
+3. **父母只陪伴不说教**：无论孩子怎么选，都给她一个温暖的拥抱。
 
 ![睡眠 10 小时好身体](assets/svg/04-life-six-rules.svg)
 
-> 长期：1 年后，孩子会自己算「**如果我持续存 5 年，我可以买对自己最好的礼物**」，这种自信是 100 斤的钱也买不到的财富课！
+> 坚持一年，孩子不仅会熟练加减法，更会在心里种下「规划、耐心与分享」这三颗受益一生的种子！
 """
 
     # 09 rainbow plate + 10/11 recipes
@@ -670,6 +633,7 @@ def render_outputs() -> dict[Path, str]:
     summer_recipes = [r for r in recipes if r["season"] == "夏"]
     autumn_recipes = [r for r in recipes if r["season"] == "秋"]
     winter_recipes = [r for r in recipes if r["season"] == "冬"]
+    recipes_by_id = {r["id"]: r for r in recipes}
 
     outputs[
         BOOK_DIR / "09-rainbow-plate.md"
@@ -677,37 +641,41 @@ def render_outputs() -> dict[Path, str]:
 
 ![彩虹餐盘](assets/svg/07-rainbow-plate.svg)
 
-> 每周一盘彩虹餐，不挑剔的孩子自然健康——不教育孩子「该吃什么」，而是把彩虹放进她的手中。
+> 每周一盘彩虹餐，不挑剔的孩子自然健康——不说教「你必须吃这个」，而是把彩虹放进她自己的餐盘里。
 
-## 每一天 5 种颜色，孩子的心跟胃都会开花
+## 每一天 5 种颜色，孩子的心和胃都会开花
 
-- 🔴 **红**：西红柿、苹果、红椒——帮助孩子的心脏和眼睛
-- 🟠 **橙**：胡萝卜、南瓜、柑橘——帮助孩子的皮肤和小表情
-- 🟡 **黄**：玉米、香蕉、黄椒——帮助孩子的神经和脑力
-- 🥬 **绿**：青菜、青椒、黄瓜——帮助孩子的消化和免疫力
-- 🔵 **蓝紫**：紫甘蓝、蓝莓、紫葡萄——保护孩子的视力与骨骼
+- 🔴 **红**：西红柿、苹果、红椒——富含番茄红素与花青素，守护小小身体活力
+- 🟠 **橙**：胡萝卜、南瓜、柑橘——富含 β-胡萝卜素，守护明亮小眼睛
+- 🟡 **黄**：玉米、香蕉、黄椒——富含膳食纤维与维生素，元气满满
+- 🥬 **绿**：青菜、西蓝花、黄瓜——富含叶绿素与维生素，助力消化与免疫
+- 🔵 **蓝紫**：紫甘蓝、蓝莓、紫葡萄——富含天然花青素，让餐盘变成童话色彩
 
-> 「红色不是甜，绿色不是苦，紫色意味着我爱你」——教孩子把颜色当作好朋友，把吃饭变成每天最柔软的小冒险！
+> 「把颜色当作餐桌上的好朋友」——把每天好好吃饭变成一场期待满满的色彩冒险！
 """
 
     outputs[BOOK_DIR / "10-recipes-spring-summer.md"] = (
-        "# LIFE-10｜亲子食谱｜春夏篇：12 道 3 步免开火快手餐\n\n"
-        f"![25 张月历食谱](assets/svg/09-recipe-calendar.svg)\n\n"
-        f"> 本章收录 **{len(spring_recipes) + len(summer_recipes)} 道春夏食谱**，全部是 3 步免开火、5 岁孩子就能直接参手的「安全沙拉台菜」！\n\n"
-        "## 🌸 春季（3-5 月）：清爽沙拉系\n\n"
-        + "\n".join(render_recipe(r) for r in spring_recipes)
-        + "\n\n## ☀️ 夏季（6-8 月）：冰淇淋与凉爽系\n\n"
-        + "\n".join(render_recipe(r) for r in summer_recipes)
+        "# LIFE-10｜亲子食谱｜春夏篇：12 道亲子安全快手餐\n\n"
+        f"![24 张月历食谱](assets/svg/09-recipe-calendar.svg)\n\n"
+        f"> 本章收录 **{len(spring_recipes) + len(summer_recipes)} 道春夏食谱**，刀与火均由大人完成，3–6 岁孩子只参与安全的洗、撕、拌与摆盘！\n\n"
+        + _chapter_index_table(spring_recipes + summer_recipes, "recipe")
+        + "## 🌸 春季（3–5 月）：清爽春蔬沙拉系\n\n"
+        + "\n".join(render_recipe(r, recipes_by_id) for r in spring_recipes)
+        + "\n\n## ☀️ 夏季（6–8 月）：清凉果蔬酸奶系\n\n"
+        + "\n".join(render_recipe(r, recipes_by_id) for r in summer_recipes)
+        + _chapter_tail(spring_recipes + summer_recipes, "recipe")
     )
 
     outputs[BOOK_DIR / "11-recipes-autumn-winter.md"] = (
-        "# LIFE-11｜亲子食谱｜秋冬篇：12 道 3 步免开火快手餐\n\n"
+        "# LIFE-11｜亲子食谱｜秋冬篇：12 道亲子暖心快手餐\n\n"
         f"![24 张月历食谱](assets/svg/09-recipe-calendar.svg)\n\n"
-        f"> 本章收录 **{len(autumn_recipes) + len(winter_recipes)} 道秋冬食谱**，既营养又清爽，全程「孩子手参与」是重点！\n\n"
-        "## 🍂 秋季（9-11 月）：温暖泡芙系\n\n"
-        + "\n".join(render_recipe(r) for r in autumn_recipes)
-        + "\n\n## ❄️ 冬季（12-2 月）：炖汤与泡芙系\n\n"
-        + "\n".join(render_recipe(r) for r in winter_recipes)
+        f"> 本章收录 **{len(autumn_recipes) + len(winter_recipes)} 道秋冬食谱**，暖心营养，全程「大人掌勺切配 + 孩子小手摆盘」！\n\n"
+        + _chapter_index_table(autumn_recipes + winter_recipes, "recipe")
+        + "## 🍂 秋季（9–11 月）：金秋谷物蔬果系\n\n"
+        + "\n".join(render_recipe(r, recipes_by_id) for r in autumn_recipes)
+        + "\n\n## ❄️ 冬季（12–2 月）：暖胃粥面与小点系\n\n"
+        + "\n".join(render_recipe(r, recipes_by_id) for r in winter_recipes)
+        + _chapter_tail(autumn_recipes + winter_recipes, "recipe")
     )
 
     # 12 quiz
@@ -717,30 +685,48 @@ def render_outputs() -> dict[Path, str]:
     outputs[BOOK_DIR / "12-city-quiz.md"] = (
         "# LIFE-12｜城市小为什么｜30 张好奇心问答卡\n\n"
         f"![6 件生活小本领](assets/svg/04-life-six-rules.svg)\n\n"
-        f"> 本章收录 **{len(quiz)} 张好奇心问答卡**（每张 1 题 + 3 个选项 + 解析），非常适合睡前 5 分钟抢答或周末家庭表演！\n\n"
+        f"> 本章收录 **{len(quiz)} 张好奇心问答卡**（每张 1 题 + 3 个选项 + 解析），非常适合睡前 5 分钟抢答或周末家庭情景表演！\n\n"
         + "\n".join(quiz_blocks)
     )
 
-    # playground/data.js
+    # playground/data.js (embed all 9 depth enrichment fields!)
+    def _attach(items: list[dict], kind: str) -> list[dict]:
+        out = []
+        for it in items:
+            en = template_enrichment(it, kind)
+            merged = dict(it)
+            for ek in (
+                "habitat",
+                "era_background",
+                "poem_or_song",
+                "hands_on",
+                "safety_tip",
+                "magnifier_3",
+                "parent_qa",
+                "lookalikes",
+            ):
+                merged[ek] = en.get(ek)
+            out.append(merged)
+        return out
+
     svg_assets = [
         f"../assets/svg/{p.name}"
         for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
     ]
     pg_buildings = []
-    for b in buildings:
+    for b in _attach(buildings, "building"):
         m = manifest.get(f"building:{b['id']}", {})
-        item = dict(b)
-        item["photo"] = f"../assets/photos/{b['id']}.webp"
-        item["credit"] = (
+        b["photo"] = f"../assets/photos/{b['id']}.webp"
+        b["credit"] = (
             f"{m.get('author', 'Wikimedia Commons')}（{m.get('license', 'Open License')}）"
         )
-        item["source_url"] = m.get("source_url", "")
-        pg_buildings.append(item)
+        b["source_url"] = m.get("source_url", "")
+        pg_buildings.append(b)
     payload = {
-        "version": "1.0",
+        "version": "2.0",
         "buildings": pg_buildings,
-        "occupations": occupations,
-        "recipes": recipes,
+        "occupations": _attach(occupations, "occupation"),
+        "recipes": _attach(recipes, "recipe"),
         "quiz": quiz,
         "svgAssets": svg_assets,
     }

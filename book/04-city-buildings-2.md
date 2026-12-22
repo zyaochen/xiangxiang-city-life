@@ -21,7 +21,7 @@
 ---
 ## B03 · 图书馆（大大的玻璃窗房子，里面睡满了会说话的故事书）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
 </div>
@@ -56,7 +56,7 @@
 
 ## B04 · 地铁站（地下的小火车带着我们去任何街道）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">交通出行</span>
 </div>
@@ -91,7 +91,7 @@
 
 ## B06 · 邮局（绿色房子和绿色邮筒，寄信和收快递的地方）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
 </div>
@@ -126,7 +126,7 @@
 
 ## B07 · 菜市场（热闹大棚里卖着全家人一天的饭菜）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
 </div>
@@ -161,7 +161,7 @@
 
 ## B08 · 社区公园（花草树木和滑梯秋千的绿色后院）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">自然休憩</span>
 </div>
@@ -196,7 +196,7 @@
 
 ## B09 · 幼儿园/小学（五星红旗每天升起，小朋友学歌学舞）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
 </div>
@@ -231,7 +231,7 @@
 
 ## B10 · 加油站（爸爸妈妈车口渴了的时候去加油的地方）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
 </div>
@@ -266,7 +266,7 @@
 
 ## B11 · 火车站（铁轨上的长途小火车，有了高铁就更方便）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">交通出行</span>
 </div>
@@ -301,7 +301,7 @@
 
 ## B12 · 银行（爸爸妈妈存钱、取钱和帮我们记好家庭账本的地方）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
 </div>

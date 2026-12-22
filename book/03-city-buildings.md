@@ -15,7 +15,7 @@
 ---
 ## B01 · 消防局（红顶小楼车库里停着云梯车）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
 </div>
@@ -50,7 +50,7 @@
 
 ## B02 · 医院（白房子红十字，医生和护士在这里帮助大家）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
 </div>
@@ -85,7 +85,7 @@
 
 ## B05 · 派出所（蓝白小房间，警察叔叔阿姨守护我们的平安）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
 </div>

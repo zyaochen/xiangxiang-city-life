@@ -4,9 +4,27 @@
 
 > 本章收录 **12 位安全守护专业叔叔阿姨**，他们夜以继日守护着我们的社区！
 
+## 本卷速查表（共 12 位）
+
+| 编号 | 名称 | 类别 | 工作场所 |
+|---|---|---|---|
+| O01 | 🚒 **消防员** | 安全守护 | fire-station |
+| O02 | 🩺 **医生** | 安全守护 | hospital |
+| O03 | 💉 **护士** | 安全守护 | hospital |
+| O04 | 👮 **警察** | 安全守护 | police-station |
+| O13 | 🦷 **牙医** | 安全守护 | hospital |
+| O14 | 💊 **药剂师 / 药店员** | 安全守护 | hospital |
+| O15 | 🐾 **兽医 / 宠物医生** | 安全守护 | hospital |
+| O27 | 🛡️ **保安 / 门卫** | 安全守护 | subway |
+| O29 | 👮‍♂️ **社区民警队长** | 安全守护 | police-station |
+| O32 | 👶 **助产士 / 小可爱婴儿接生婆** | 安全守护 | hospital |
+| O35 | 👓 **眼镜师 / 验光师** | 安全守护 | hospital |
+| O36 | 💊 **幼儿园保健医生** | 安全守护 | school |
+
+---
 ## O01 · 消防员（🚒）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 fire-station</span>
@@ -25,7 +43,7 @@
   - 每年 11 月 9 日是消防宣传日
 - **🎵 古诗古话**：「舍身成仁、舍生取义」—— 孟子《告子上》
 - **🎨 亲子手工**：做一张「消防员的金刚雷手」：用硬纸板剪出一只手，反面贴 5 根黄色毛线表示消防员的水柱，孩子按上手印作为纪念。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《警察》、《医生》
 - **📚 姐妹馆互链**：👮 [去警察叔叔身边打招呼](https://zyaochen.github.io/xiangxiang-city-life/03-city-buildings/) ｜ 🏥 [去医院看医生](https://zyaochen.github.io/xiangxiang-city-life/)
 - **🌱 亲子互动**：和爸爸妈妈介绍家里的烟雾报警器，是家里的「迷你消防员」！
 - **🛡️ 礼貌与文明**：带孩子参观消防局时，要明确告诉孩子「消防员在工作时请勿打扰」。在消防员救援场地，请按引导线站立。
@@ -38,7 +56,7 @@
 
 ## O02 · 医生（🩺）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -57,7 +75,7 @@
   - 「大医精诚」是唐代孙思邈的誓言
 - **🎵 古诗古话**：「大医精诚」—— 孙思邈（唐代）
 - **🎨 亲子手工**：「小医生」游戏：让孩子用卫生纸卷做「小绷带」，给毛绒玩具温柔地包扎。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《护士》、《兽医 / 宠物医生》
 - **📚 姐妹馆互链**：🏥 [去医院看白衣天使](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看人体](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让想想用家里的听筒或火柴盒，听听爸爸妈妈的心跳「咚、咚」！
 - **🛡️ 礼貌与文明**：请家长教育孩子「医生是好朋友」，孩子请不触摸医疗器具。
@@ -70,7 +88,7 @@
 
 ## O03 · 护士（💉）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -89,7 +107,7 @@
   - 「提灯女士」是南丁格尔的昵称
 - **🎵 古诗古话**：「提灯女士」—— 英国对南丁格尔的致敬
 - **🎨 亲子手工**：「小护士」：孩子拿着玩具温度计给毛绒玩具测量「体温」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《医生》、《助产士 / 小可爱婴儿接生婆》
 - **📚 姐妹馆互链**：🏥 [去医院看护士阿姨](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看免疫系统](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和在家里用爱心创可贴当做「练习小护士」，把毛绒玩具包扎得漂漂亮亮！
 - **🛡️ 礼貌与文明**：请家长教育孩子「温柔的护士阿姨也会打疼你，那是保护膜你没生病」。
@@ -102,7 +120,7 @@
 
 ## O04 · 警察（👮）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 police-station</span>
@@ -121,7 +139,7 @@
   - 「有困难，找警察」是中国孩子的共同记忆
 - **🎵 古诗古话**：「人民警察为人民」—— 中国公安誓言
 - **🎨 亲子手工**：「小警察帽」：用蓝色卡纸做帽子，孩子画上金色警徽。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《社区民警队长》、《保安 / 门卫》
 - **📚 姐妹馆互链**：🏮 [去派出所看警察叔叔](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏛️ [去世界地图馆看中国公安](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🌱 亲子互动**：和妈妈玩「迷路了怎么办」：找到穿警服的叔叔阿姨，说出自己姓名和家人电话！
 - **🛡️ 礼貌与文明**：请家长教育孩子「警察是温柔的」，遇困难拨打 110。
@@ -134,7 +152,7 @@
 
 ## O13 · 牙医（🦷）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -153,7 +171,7 @@
   - 「牙齿好，身体好」是中国谚语
 - **🎵 古诗古话**：「牙齿好，身体好」—— 中国谚语
 - **🎨 亲子手工**：「小牙牙练习」：用一面小镜子让孩子看看自己的牙，数一数。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《医生》、《药剂师 / 药店员》
 - **📚 姐妹馆互链**：🏥 [去牙科检查小牙牙](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看口腔](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和想想做「牙刷小精灵」，每晚一起刷牙 2 分钟！
 - **🛡️ 礼貌与文明**：孩子每天早晚要刷牙 3 分钟；每半年牙齿检查一次。
@@ -166,7 +184,7 @@
 
 ## O14 · 药剂师 / 药店员（💊）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -185,7 +203,7 @@
   - 「白白净净」是药店的颜色
 - **🎵 古诗古话**：「明明白白吃，不浪费每一粒」—— 中国谚语
 - **🎨 亲子手工**：「小药粒排队」：孩子用5 颗糖果作为「小药粒」，自己排出「一天吃多少颗」表。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《医生》、《眼镜师 / 验光师》
 - **📚 姐妹馆互链**：🏥 [去药店看药剂师](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看免疫系统](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和想想整理家里的药箱，把过期药轻轻放进有害垃圾桶！
 - **🛡️ 礼貌与文明**：孩子必须听家长的话吃药；药剂师的小窗是「温柔与精确」的地方。
@@ -198,7 +216,7 @@
 
 ## O15 · 兽医 / 宠物医生（🐾）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -217,7 +235,7 @@
   - 「狗狗是朋友」是儿童共同记忆
 - **🎵 古诗古话**：「狗狗是朋友，也是家人」—— 现代谚语
 - **🎨 亲子手工**：「小宠物医生」：用毛绒玩具做「小病人」，孩子轻轻用玩具听诊器。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《医生》、《种子小宝贝 / 农科员工》
 - **📚 姐妹馆互链**：🐕 [去宠物医院看兽医](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看小狗](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让想妈帮她解释家里小狗的餐桌习惯！
 - **🛡️ 礼貌与文明**：孩子请不独自接触小狗小猫；洗澡后兽医会用很温柔的「小吹风机」。
@@ -230,7 +248,7 @@
 
 ## O27 · 保安 / 门卫（🛡️）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 subway</span>
@@ -249,7 +267,7 @@
   - 「大门是家的第一个怀抱」
 - **🎵 古诗古话**：「大门是家的第一个怀抱」—— 现代谚语
 - **🎨 亲子手工**：「小门卫」：孩子坐门口检查「家人进入」是否需要刷卡。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《警察》
 - **📚 姐妹馆互链**：🏮 [去小区看门卫叔叔](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看夜间星空](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让妈妈观察小区保安每天下班时间的纪律！
 - **🛡️ 礼貌与文明**：请家长教育孩子「感谢每一位门卫叔叔阿姨」。
@@ -262,7 +280,7 @@
 
 ## O29 · 社区民警队长（👮‍♂️）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 police-station</span>
@@ -281,7 +299,7 @@
   - 「最温柔的守护人」
 - **🎵 古诗古话**：「社区是另一个更温柔的家」—— 现代谚语
 - **🎨 亲子手工**：「小民警队长」：孩子戴上玩具警帽「指挥」家长做安全手势。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《警察》、《保安 / 门卫》
 - **📚 姐妹馆互链**：🏮 [去社区警务站看队长](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看小巡逻](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和妈妈告诉，家旁边的小警示牌是怎么执法！
 - **🛡️ 礼貌与文明**：请家长教育孩子「警察与民警都是好朋友」。
@@ -294,7 +312,7 @@
 
 ## O32 · 助产士 / 小可爱婴儿接生婆（👶）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -313,7 +331,7 @@
   - 「小生命守护者」
 - **🎵 古诗古话**：「每一位婴儿的第一声哭泣，都是一首最温柔的歌」—— 现代谚语
 - **🎨 亲子手工**：「我的小小小婴儿」：孩子用一个小毛绒玩具假装「婴儿」，温柔地抱在怀中。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《医生》、《护士》
 - **📚 姐妹馆互链**：🏥 [去医院看助产士](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看小婴儿](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让妈妈回忆：她出生那一刻，家里有什么！
 - **🛡️ 礼貌与文明**：请家长教育孩子「生命是世界上最温柔的奇迹」。
@@ -326,7 +344,7 @@
 
 ## O35 · 眼镜师 / 验光师（👓）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -345,7 +363,7 @@
   - 「小超人的小眼镜」
 - **🎵 古诗古话**：「眼睛是心灵的窗户」—— 现代谚语
 - **🎨 亲子手工**：「我的小小眼镜」：用一张卡纸剪出 1 副「眼镜」，孩子戴上假装「最酷的小科学家」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《医生》、《药剂师 / 药店员》
 - **📚 姐妹馆互链**：🏥 [去眼镜店看验光](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看眼睛](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和妈妈一起每周一小时不看手机，踏幽静静的绿地！
 - **🛡️ 礼貌与文明**：请家长教育孩子「不要长时间盯着电子屏幕，每 30 分钟让眼睛休息一下」。
@@ -358,7 +376,7 @@
 
 ## O36 · 幼儿园保健医生（💊）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 school</span>
@@ -377,7 +395,7 @@
   - 「每一位幼儿园健康的孩子，都是祖国的星星」
 - **🎵 古诗古话**：「每一位幼儿园健康的孩子，都是祖国的星星” —— 现代谚语
 - **🎨 亲子手工**：「我的小体检」：孩子让妈妈轻轻触摸自己的额头，假装「健康体检」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《医生》、《护士》
 - **📚 姐妹馆互链**：🏥 [去幼儿园看保健](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看小小的体温](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和妈妈完全无尖角的创可贴布箱！
 - **🛡️ 礼貌与文明**：请家长教育孩子「保健医生是好朋友」，在幼儿园有不舒服要告诉孩子。
@@ -387,3 +405,22 @@
     选项：A. 打扫教室 ｜ B. 为孩子测量体温与检查喉咙 ｜ C. 唱歌
 
     **答案**：**B. 为孩子测量体温与检查喉咙** — 答对啦！幼儿园保健医生每天早晨为孩子测量体温与检查喉咙，是「最温柔的守护」。
+---
+
+## 🌙 章末睡前 3 分钟
+
+
+??? tip "章末亲子问答 1：在路上遇到🚒「消防员」该如何打招呼？"
+    选项：A. 躲到妈妈身后 ｜ B. 挥手说「您好，谢谢」 ｜ C. 大叫「喂」
+
+    **答案**：**B. 挥手说「您好，谢谢」** — 答对啦！向消防员微笑并说「谢谢」是孩子的温柔礼物。
+
+
+??? tip "章末亲子问答 2：「医生」最有代表性的工具是什么？"
+    选项：A. 🩺 ｜ B. 📚 ｜ C. 🍉
+
+    **答案**：**A. 🩺** — 答对啦！🩺 是「医生」最显著的标志。
+
+### 安静读 1 分钟
+
+合上书，爸爸妈妈与孩子各自闭上眼睛 20 秒——回想今天最打动的一张画面，用 1 句话告诉对方「为什么它被记住了」。

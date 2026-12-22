@@ -84,7 +84,7 @@ def occupations_gold() -> dict:
                 "explain": "答对啦！古代最著名的图书馆在埃及亚历山大，公元前 3 世纪建成。",
             },
             "lookalikes": ["teacher", "librarian-2"],
-            "sister_link": "📚 [去图书馆借绘本](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去犬戎文化长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "📚 [去图书馆借绘本](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去中国文化与时间长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "teacher": {
             "habitat": "老师是孩子人生中第一位「知识的小使者」。他们用耐心的话语教孩子认字、画画、唱歌、交朋友。",
@@ -184,7 +184,7 @@ def occupations_gold() -> dict:
                 "explain": "答对啦！「民以食为天」是中国谚语，意为食物是最重要的事。",
             },
             "lookalikes": ["baker", "farmer"],
-            "sister_link": "🍎 [去食谱馆看中国美味](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去犬戎文化长河馆看名厨](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "🍎 [去食谱馆看中国美味](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去中国文化与时间长河馆看名厨](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "sanitation-worker": {
             "habitat": "环卫工人是穿橙色反光服的「城市最干净的小天使」。他们清晨 4 点上岗，把街道扫得亮亮的，让我们能安安全全、轻轻地走。",

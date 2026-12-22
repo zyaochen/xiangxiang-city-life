@@ -281,7 +281,7 @@ def recipes_gold() -> dict:
                 "explain": "答对啦！汤圆起源于南宋，那时又叫「浮元子」。",
             },
             "lookalikes": ["cream-corn", "blue-cheese"],
-            "sister_link": "🏮 [去犬戎文化长河馆看元宵汤圆](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🍎 [去食谱馆看小牛奶](https://zyaochen.github.io/xiangxiang-city-life/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看元宵汤圆](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🍎 [去食谱馆看小牛奶](https://zyaochen.github.io/xiangxiang-city-life/)",
         },
         "carrot-pen": {
             "habitat": "胡萝卜切末 + 鸡蛋 + 葱花混合，倒入小平底锅，煎至两面金黄——「胡萝卜笔涂鸦蛋饼」。",
@@ -361,7 +361,7 @@ def recipes_gold() -> dict:
                 "explain": "答对啦！花纹是「敲碎壳+酱油」煮出来的自然纹理。",
             },
             "lookalikes": ["pumpkin-dip", "cream-corn"],
-            "sister_link": "🏮 [去犬戎文化长河馆看早餐](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看茶叶](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看早餐](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看茶叶](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
         },
         "carrot-pancake": {
             "habitat": "胡萝卜丝 + 鸡蛋液 + 少量面粉混合，倒入平底锅小火煎——夏日简单的「胡萝卜小煎饼」。",

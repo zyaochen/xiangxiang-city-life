@@ -4,9 +4,37 @@
 
 > 本章收录 **22 位文化与生活工作者**，他们是孩子日常旅程中最温柔的陪伴者！
 
+## 本卷速查表（共 22 位）
+
+| 编号 | 名称 | 类别 | 工作场所 |
+|---|---|---|---|
+| O05 | 📚 **图书管理员** | 文化成长 | library |
+| O06 | 👩‍🏫 **老师** | 文化成长 | school |
+| O09 | 📮 **邮递员** | 生活便利 | post-office |
+| O10 | 👨‍🍳 **厨师** | 生活便利 | market |
+| O11 | 🧹 **环卫工人** | 生活便利 | market |
+| O12 | 🍳 **咖啡师 / 早餐店老板** | 生活便利 | market |
+| O16 | 💡 **维修电工** | 生活便利 | hospital |
+| O17 | 🔧 **水管工人** | 生活便利 | hospital |
+| O18 | 🏀 **篮球教练 / 体校老师** | 文化成长 | school |
+| O19 | 🌾 **农民 / 菜农** | 生活便利 | market |
+| O20 | 👷 **建筑工人** | 生活便利 | subway |
+| O21 | 💇 **理发师** | 生活便利 | market |
+| O22 | 🌱 **种子小宝贝 / 农科员工** | 生活便利 | market |
+| O23 | 🎨 **儿童绘本作家 / 插画家** | 文化成长 | library |
+| O24 | 🔬 **植物科学家 / 自然学者** | 文化成长 | park |
+| O25 | 📺 **电台播报员 / 新闻主播** | 文化成长 | library |
+| O26 | 🥡 **外卖 / 快递小哥** | 生活便利 | post-office |
+| O28 | 🥖 **面包烘焙师** | 生活便利 | market |
+| O30 | 🧹 **保洁员** | 生活便利 | park |
+| O31 | 🧁 **面包小镇服务员** | 生活便利 | market |
+| O33 | 🔍 **大学教授 / 青年科学家** | 文化成长 | library |
+| O34 | 👨‍🌾 **社区园丁** | 生活便利 | park |
+
+---
 ## O05 · 图书管理员（📚）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
   <span class="enc-pill enc-pill-warm">📍 library</span>
@@ -25,8 +53,8 @@
   - 图书管理员把「书的本位」调整得很温柔
 - **🎵 古诗古话**：「读万卷书，行万里路」—— 明代董其昌
 - **🎨 亲子手工**：「小图书管理员」：孩子把家中绘本温柔地按颜色分类，贴上自己画的小标签。
-- **👀 同业对照**：（本卷内对照待补全）
-- **📚 姐妹馆互链**：📚 [去图书馆借绘本](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去犬戎文化长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/)
+- **👀 同业对照**：《老师》、《儿童绘本作家 / 插画家》
+- **📚 姐妹馆互链**：📚 [去图书馆借绘本](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去中国文化与时间长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/)
 - **🌱 亲子互动**：带想想选一本「最喜欢的书」告诉管理员，借回家！
 - **🛡️ 礼貌与文明**：请家长教育孩子「图书馆是轻轻说话的地方」。
 </div>
@@ -38,7 +66,7 @@
 
 ## O06 · 老师（👩‍🏫）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
   <span class="enc-pill enc-pill-warm">📍 school</span>
@@ -57,7 +85,7 @@
   - 中国的教师节是 9 月 10 日
 - **🎵 古诗古话**：「春蚕到死丝方尽，蜡炬成灰泪始干」—— 李商隐
 - **🎨 亲子手工**：「我的小老师」：孩子穿妈妈的大衣服扮演「小老师」，毛绒玩具当「小学生」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《大学教授 / 青年科学家》、《图书管理员》
 - **📚 姐妹馆互链**：🏮 [去幼儿园看老师](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 📚 [去图书馆读孔子](https://zyaochen.github.io/xiangxiang-city-life/)
 - **🌱 亲子互动**：和爸爸妈妈「互换一天角色」，孩子教爸爸妈妈唱昨天学的歌！
 - **🛡️ 礼貌与文明**：请家长信任老师；教育孩子「感谢老师」是最重要的礼貌。
@@ -70,7 +98,7 @@
 
 ## O09 · 邮递员（📮）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 post-office</span>
@@ -89,7 +117,7 @@
   - 电商时代的快递小哥最重要
 - **🎵 古诗古话**：「烽火连三月，家书抵万金」—— 杜甫
 - **🎨 亲子手工**：「送一封小信」：孩子用蜡笔画一颗心，爸爸妈妈写「亲爱的小宝贝」，孩子夹着「信」去敲奶奶家的门。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《外卖 / 快递小哥》
 - **📚 姐妹馆互链**：📮 [去邮局看邮筒](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏛️ [去世界地图馆看长城快信](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🌱 亲子互动**：让想想亲自给外公外婆报一个包裹亲手走寄！
 - **🛡️ 礼貌与文明**：请家长教育孩子「感谢每一位为我们送货的邮递员叔叔」。
@@ -102,7 +130,7 @@
 
 ## O10 · 厨师（👨‍🍳）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -121,8 +149,8 @@
   - 现代高级料理起源于法国
 - **🎵 古诗古话**：「民以食为天」—— 中国谚语
 - **🎨 亲子手工**：「小厨师帽」：用一张白纸卷成厨师帽，孩子戴上一假装「小厨师」。
-- **👀 同业对照**：（本卷内对照待补全）
-- **📚 姐妹馆互链**：🍎 [去食谱馆看中国美味](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去犬戎文化长河馆看名厨](https://zyaochen.github.io/xiangxiang-culture-time/)
+- **👀 同业对照**：《面包烘焙师》、《农民 / 菜农》
+- **📚 姐妹馆互链**：🍎 [去食谱馆看中国美味](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [去中国文化与时间长河馆看名厨](https://zyaochen.github.io/xiangxiang-culture-time/)
 - **🌱 亲子互动**：和爸爸妈妈一起做一份想想专属的「黄红蓝三色沙拉」！
 - **🛡️ 礼貌与文明**：请家长教育孩子「厨房是『危险 + 美味』双重的地方」，孩子请不接触锅、刀、煤气。
 </div>
@@ -134,7 +162,7 @@
 
 ## O11 · 环卫工人（🧹）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -153,7 +181,7 @@
   - 一份落叶 = 一颗美丽的耐心
 - **🎵 古诗古话**：「最美早晨，是他们把大街扫得亮亮的」—— 现代谚语
 - **🎨 亲子手工**：「小小环卫」：孩子用软毛巾擦自己的小书桌，妈妈表扬「城市因为有了你，更美了」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《保洁员》、《社区园丁》
 - **📚 姐妹馆互链**：🏮 [去城市生活馆看清晨大街](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看环保](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：带想想捡小区的一片落叶扔到垃圾桶，说「谢谢环卫工人老师！」
 - **🛡️ 礼貌与文明**：请家长教育孩子「感谢环卫工人」，孩子请勿随地丢垃圾。
@@ -166,7 +194,7 @@
 
 ## O12 · 咖啡师 / 早餐店老板（🍳）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -185,7 +213,7 @@
   - 「拉花」是咖啡师的魔法
 - **🎵 古诗古话**：「一杯清晨咖啡，一只热乎的蛋糕」—— 现代谚语
 - **🎨 亲子手工**：「拉花小图」：孩子用白色小棒在奶泡上画一个心形作为「拉花」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《厨师》、《面包烘焙师》
 - **📚 姐妹馆互链**：🏮 [去城市生活馆看咖啡馆](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏛️ [去世界地图馆看非洲](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🌱 亲子互动**：让妈妈交给想想一颗滚烫的鸡蛋，亲自磕进鸡蛋羹！
 - **🛡️ 礼貌与文明**：请家长教育孩子「咖啡是成人饮料，孩子只喝牛奶与豆奶」。
@@ -198,7 +226,7 @@
 
 ## O16 · 维修电工（💡）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -217,7 +245,7 @@
   - 「电力是最聪明的能源」
 - **🎵 古诗古话**：「灯亮灯灭之间，有他们在」—— 现代谚语
 - **🎨 亲子手工**：「小电工」：孩子用气扳手（玩具）扭一扭「灯泡」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《水管工人》、《建筑工人》
 - **📚 姐妹馆互链**：🏮 [去维修工作室看工具](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏛️ [去世界地图馆看美国](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🌱 亲子互动**：和想想找到家里一个换下的灯泡（确定不会有电），认识灯螺纹的三个面！
 - **🛡️ 礼貌与文明**：电是危险的，孩子请不接触电线与插座；电工叔叔的工具也请不要碰。
@@ -230,7 +258,7 @@
 
 ## O17 · 水管工人（🔧）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -249,7 +277,7 @@
   - 「节约每一滴水」
 - **🎵 古诗古话**：「节约用水，从我做起」—— 中国谚语
 - **🎨 亲子手工**：「我是小水管」：用一条软管子当「小水管」，孩子把水从一个杯子倒入另一个杯子。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《维修电工》、《社区园丁》
 - **📚 姐妹馆互链**：🏮 [去城市生活馆看水管](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看水循环](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和想想拿一个黄色纸杯，沿着墙边认一认自来水走线！
 - **🛡️ 礼貌与文明**：水是「生命最重要」，请孩子节约用水。
@@ -262,7 +290,7 @@
 
 ## O18 · 篮球教练 / 体校老师（🏀）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
   <span class="enc-pill enc-pill-warm">📍 school</span>
@@ -281,7 +309,7 @@
   - 教练是「最温柔的严格」
 - **🎵 古诗古话**：「生命在于运动」—— 中国谚语
 - **🎨 亲子手工**：「小篮球」：用小皮球扔进篮圈，孩子投上几球就笑开花。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《社区园丁》、《建筑工人》
 - **📚 姐妹馆互链**：🏀 [去体育馆看篮球课上](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看骨骼](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和爸爸妈妈一起周末早晨跳绳 100 次！
 - **🛡️ 礼貌与文明**：运动要适量，孩子记得先热身。
@@ -294,7 +322,7 @@
 
 ## O19 · 农民 / 菜农（🌾）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -313,7 +341,7 @@
   - 「锄禾日当午」是中国人第一课
 - **🎵 古诗古话**：「锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦」—— 李绅（唐）
 - **🎨 亲子手工**：「种一棵小白菜」：把一粒绿豆放在湿棉花上，3 天后发芽。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《种子小宝贝 / 农科员工》、《社区园丁》
 - **📚 姐妹馆互链**：🌾 [去农村看稻穗](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看水稻](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让想想挑选一个豆，亲手泡水里，4 周看豆破膜冒小小芽就长成一棵豆苗！
 - **🛡️ 礼貌与文明**：请家长教育孩子「吃饭要安静，每一粒米饭都来自农民的辛苦」。
@@ -326,7 +354,7 @@
 
 ## O20 · 建筑工人（👷）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 subway</span>
@@ -345,7 +373,7 @@
   - 一砖一瓦 = 一份耐心
 - **🎵 古诗古话**：「他们建高楼大厦、绿色家园」—— 现代谚语
 - **🎨 亲子手工**：「小小建筑工」：用积木搭一座「高高的小塔」，孩子试着把积木放得越来越高。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《维修电工》、《社区园丁》
 - **📚 姐妹馆互链**：🏮 [去城市生活馆看建筑工地](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏛️ [去世界地图馆看上海高楼](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🌱 亲子互动**：让想想用两个大木棒拼一个小房子！
 - **🛡️ 礼貌与文明**：建筑工地是「成人工作区」，孩子请远观勿入。
@@ -358,7 +386,7 @@
 
 ## O21 · 理发师（💇）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -377,7 +405,7 @@
   - 理发师是「做造型的艺术家」
 - **🎵 古诗古话**：「剪刀一把，风格万千」—— 现代谚语
 - **🎨 亲子手工**：「小小理发师」：用圆头剪刀（儿童）剪彩纸，假装给妈妈「理发」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《面包烘焙师》、《厨师》
 - **📚 姐妹馆互链**：🏮 [去理发店看帅气的哥哥姐姐](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🎨 [去艺术古典乐馆看画中的发型](https://zyaochen.github.io/xiangxiang-art-music/)
 - **🌱 亲子互动**：教孩子看着镜子，认识自己头发的「小麻点」！
 - **🛡️ 礼貌与文明**：理发时请家长全程陪伴；孩子必须坐好才能理发。
@@ -390,7 +418,7 @@
 
 ## O22 · 种子小宝贝 / 农科员工（🌱）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -409,7 +437,7 @@
   - 「最宝贵的基因库」在咱国家
 - **🎵 古诗古话**：「一粒种子是未来的丰收」—— 现代谚语
 - **🎨 亲子手工**：「收集小种子」：把家中玉米粒、红豆、绿豆收集到小玻璃罐中。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《农民 / 菜农》、《兽医 / 宠物医生》
 - **📚 姐妹馆互链**：🌾 [去种子库看「小宝贝」](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看种子发芽](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让孩子和家人每周种一个小豆，来纪念小种子的科学爸爸！
 - **🛡️ 礼貌与文明**：请家长教育孩子「种子是未来的丰收」。
@@ -422,7 +450,7 @@
 
 ## O23 · 儿童绘本作家 / 插画家（🎨）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
   <span class="enc-pill enc-pill-warm">📍 library</span>
@@ -441,7 +469,7 @@
   - 「每个孩子都是一本最温柔的绘本」
 - **🎵 古诗古话**：「每个孩子都是一本最温柔的绘本」—— 现代谚语
 - **🎨 亲子手工**：「我是插画家」：孩子拿水彩笔画 1 幅「最温柔的小房子」，家长把它做成「小小画册封面」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《图书管理员》、《电台播报员 / 新闻主播》
 - **📚 姐妹馆互链**：📚 [去图书馆读绘本](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🎨 [去艺术古典乐馆看插画](https://zyaochen.github.io/xiangxiang-art-music/)
 - **🌱 亲子互动**：和妈妈一起画一个小小豆苗的家族！
 - **🛡️ 礼貌与文明**：请家长教育孩子「每一本绘本都是一颗最重要的礼物」。
@@ -454,7 +482,7 @@
 
 ## O24 · 植物科学家 / 自然学者（🔬）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
   <span class="enc-pill enc-pill-warm">📍 park</span>
@@ -473,7 +501,7 @@
   - 植物学家用放大镜
 - **🎵 古诗古话**：「观察，是一颗最重要的心」—— 现代谚语
 - **🎨 亲子手工**：「小科学家」：用一支放大镜（安全型号）让孩子观察一片树叶，画出「它的 3 个纹路」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《种子小宝贝 / 农科员工》、《大学教授 / 青年科学家》
 - **📚 姐妹馆互链**：🌿 [去自然大百科研究植物](https://zyaochen.github.io/xiangxiang-encyclopedia/) ｜ 🏛️ [去世界地图馆看瑞典](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🌱 亲子互动**：让想想亲手观察一片菜，看它的芽生长 30 天！
 - **🛡️ 礼貌与文明**：孩子请不接触化学品；观察时要保护自然。
@@ -486,7 +514,7 @@
 
 ## O25 · 电台播报员 / 新闻主播（📺）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
   <span class="enc-pill enc-pill-warm">📍 library</span>
@@ -505,7 +533,7 @@
   - 声音是心灵的邮差
 - **🎵 古诗古话**：「声音是心灵的邮差」—— 现代谚语
 - **🎨 亲子手工**：「小小播报员」：孩子对着玩具「收音机」说「早上好！」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《儿童绘本作家 / 插画家》、《大学教授 / 青年科学家》
 - **📚 姐妹馆互链**：📻 [去广播台听广播](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🎨 [去艺术古典乐馆看凤鸣唱](https://zyaochen.github.io/xiangxiang-art-music/)
 - **🌱 亲子互动**：和妈妈玩「家庭电台」，每个人都 30 秒说今天的特别发现！
 - **🛡️ 礼貌与文明**：请家长教育孩子「每一天的清晨都是新的开始」。
@@ -518,7 +546,7 @@
 
 ## O26 · 外卖 / 快递小哥（🥡）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 post-office</span>
@@ -537,7 +565,7 @@
   - 「每一份外卖都是小小的人间温柔」
 - **🎵 古诗古话**：「每一份外卖与快递，都是一份小小的人间温柔」—— 现代谚语
 - **🎨 亲子手工**：「小快递员」：孩子把一个小包裹（玩具）骑「玩具电动车」递给奶奶。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《邮递员》、《厨师》
 - **📚 姐妹馆互链**：📦 [去邮局看快递](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看鸽子](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让想想帮妈妈分一个快递卡片，亲自签外卖单！
 - **🛡️ 礼貌与文明**：请家长教育孩子「感谢外卖小哥，给他们一个微笑与『谢谢』」。
@@ -550,7 +578,7 @@
 
 ## O28 · 面包烘焙师（🥖）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -569,7 +597,7 @@
   - 面包是「最温柔的小幸福」
 - **🎵 古诗古话**：「浓浓的奶香 = 一份小幸福」—— 现代谚语
 - **🎨 亲子手工**：「小小面包师」：孩子用软泥或巧克力面团捏一个「小小面包」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《厨师》、《咖啡师 / 早餐店老板》
 - **📚 姐妹馆互链**：🍞 [去面包店看烤出炉](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看小麦](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和爸爸妈妈揉一个小小面团，观察面团升起来！
 - **🛡️ 礼貌与文明**：烘焙炉很热，请孩子远离；只吃新鲜面包。
@@ -582,7 +610,7 @@
 
 ## O30 · 保洁员（🧹）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 park</span>
@@ -601,7 +629,7 @@
   - 「干净是最伟大的工作」
 - **🎵 古诗古话**：「大厦里干净的一天心情多好」—— 现代谚语
 - **🎨 亲子手工**：「我的小拖把」：用一条湿毛巾让孩子「拖地」自己的小房间。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《环卫工人》、《社区园丁》
 - **📚 姐妹馆互链**：🏮 [去大厦看保洁员](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看地板](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让孩子每天扫一小片自己的小天地！
 - **🛡️ 礼貌与文明**：请家长教育孩子「感谢每一位保洁叔叔阿姨」。
@@ -614,7 +642,7 @@
 
 ## O31 · 面包小镇服务员（🧁）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 market</span>
@@ -633,7 +661,7 @@
   - 热牛奶是最温柔的信物
 - **🎵 古诗古话**：「一杯热牛奶，一个小蛋糕 = 最温柔的一天开始」—— 现代谚语
 - **🎨 亲子手工**：「小服务员」：孩子坐在椅子上假装「上菜」，用玩具大盘子。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《咖啡师 / 早餐店老板》、《面包烘焙师》
 - **📚 姐妹馆互链**：🏮 [去早餐店看服务员](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看牛奶](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让妈妈为一个菜单直视，自己一定大定！
 - **🛡️ 礼貌与文明**：请家长教育孩子「感谢服务员叔叔阿姨」。
@@ -646,7 +674,7 @@
 
 ## O33 · 大学教授 / 青年科学家（🔍）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
   <span class="enc-pill enc-pill-warm">📍 library</span>
@@ -665,7 +693,7 @@
   - 「大科学家 = 耐心的爱」
 - **🎵 古诗古话**：「科学是最温柔的坚持」—— 现代谚语
 - **🎨 亲子手工**：「小小科学家」：用橡皮泥做一颗「星星与 DNA 双螺旋」。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《老师》、《植物科学家 / 自然学者》
 - **📚 姐妹馆互链**：🏛️ [去世界地图馆看意大利](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🌿 [去自然大百科看星空](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：让妈妈给一颗小种子命一个名字！
 - **🛡️ 礼貌与文明**：请家长教育孩子「科学是耐心的爱」。
@@ -678,7 +706,7 @@
 
 ## O34 · 社区园丁（👨‍🌾）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
   <span class="enc-pill enc-pill-warm">📍 park</span>
@@ -697,7 +725,7 @@
   - 小区是「微型花园」
 - **🎵 古诗古话**：「种一棵树，就是种一个春天」—— 中国谚语
 - **🎨 亲子手工**：「我心中的小花园」：孩子种一棵小白菜在阳台上，每天温柔地浇水。
-- **👀 同业对照**：（本卷内对照待补全）
+- **👀 同业对照**：《种子小宝贝 / 农科员工》、《农民 / 菜农》
 - **📚 姐妹馆互链**：🌾 [去花园看园丁](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看樱花](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🌱 亲子互动**：和妈妈捡小区一朵最美丽的花，送给园丁爷爷道谢！
 - **🛡️ 礼貌与文明**：请家长教育孩子「感谢园丁叔叔阿姨，不要摘花」。
@@ -707,3 +735,22 @@
     选项：A. 18 世纪英国 ｜ B. 19 世纪法国 ｜ C. 20 世纪美国
 
     **答案**：**A. 18 世纪英国** — 答对啦！现代园艺起源于 18 世纪英国的「自然风景园林」。
+---
+
+## 🌙 章末睡前 3 分钟
+
+
+??? tip "章末亲子问答 1：在路上遇到📚「图书管理员」该如何打招呼？"
+    选项：A. 躲到妈妈身后 ｜ B. 挥手说「您好，谢谢」 ｜ C. 大叫「喂」
+
+    **答案**：**B. 挥手说「您好，谢谢」** — 答对啦！向图书管理员微笑并说「谢谢」是孩子的温柔礼物。
+
+
+??? tip "章末亲子问答 2：「老师」最有代表性的工具是什么？"
+    选项：A. 👩‍🏫 ｜ B. 📚 ｜ C. 🍉
+
+    **答案**：**A. 👩‍🏫** — 答对啦！👩‍🏫 是「老师」最显著的标志。
+
+### 安静读 1 分钟
+
+合上书，爸爸妈妈与孩子各自闭上眼睛 20 秒——回想今天最打动的一张画面，用 1 句话告诉对方「为什么它被记住了」。

@@ -2,11 +2,11 @@
 
 ![6 件生活小本领](assets/svg/04-life-six-rules.svg)
 
-> 本章收录 **30 张好奇心问答卡**（每张 1 题 + 3 个选项 + 解析），非常适合睡前 5 分钟抢答或周末家庭表演！
+> 本章收录 **30 张好奇心问答卡**（每张 1 题 + 3 个选项 + 解析），非常适合睡前 5 分钟抢答或周末家庭情景表演！
 
 ## Q01 · 发生火灾时应该拨打的电话号码是？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q01</span>
 </div>
@@ -20,7 +20,7 @@
 
 ## Q02 · 妈妈病了，孩子可以打哪个电话叫救护车？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q02</span>
 </div>
@@ -32,37 +32,37 @@
 ✨ 解析：救护车的电话是 120，和消防电话 119 不要搞混哦。
 </div>
 
-## Q03 · 在超市里，青菜应该放在哪个篮里 ?
+## Q03 · 在超市买完菜准备结账时，我们应该怎么做？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q03</span>
 </div>
 
-- 湿篮子
-- 塑料袋
-- 纸袋
+- 按顺序排好队
+- 挤到最前面
+- 把商品藏进衣兜
 
-✨ 解析：青菜要放湿篮子，保持新鲜。
+✨ 解析：排队结账既快又有秩序，是城市小小好公民的基本礼仪。
 </div>
 
-## Q04 · 地铁里为什么需要「先出后进」？
+## Q04 · 坐地铁时为什么需要「先下后上」？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q04</span>
 </div>
 
-- 礼貌
-- 为了一班车装更多乘客
-- 为了推广更快
+- 只为了好看
+- 让下车的人先腾出空间，大家上下更安全快捷
+- 为了站门口聊天
 
-✨ 解析：先让乘客下完，再上可以增加乘客数，也能让地铁更快。
+✨ 解析：先让车厢里的人下来，门口就不会堵车，大家上车更快也更安全。
 </div>
 
 ## Q05 · 夏天为什么要让孩子多喝水？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q05</span>
 </div>
@@ -76,7 +76,7 @@
 
 ## Q06 · 为什么超市里卖菜很干净吗？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q06</span>
 </div>
@@ -90,7 +90,7 @@
 
 ## Q07 · 地震时应该躲在哪里 ?
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q07</span>
 </div>
@@ -102,23 +102,23 @@
 ✨ 解析：桌子下面最安全。
 </div>
 
-## Q08 · 现在家里没电了，我们需要做什么？
+## Q08 · 如果家里突然停电变黑了，小朋友应该怎么做？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q08</span>
 </div>
 
-- 打电话 110
-- 换灯泡
-- 打开灯开关
+- 自己去摸电灯开关和插座
+- 站在安全的地方不动，大声叫爸爸妈妈拿手电筒
+- 打 110 报警
 
-✨ 解析：确认电是不是真的断开，需要换电灯泡。
+✨ 解析：停电时千万别乱碰电器插座或自己换灯泡，待在原地听爸爸妈妈安排最安全。
 </div>
 
 ## Q09 · 为什么我们要学会写自己的名字？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q09</span>
 </div>
@@ -132,7 +132,7 @@
 
 ## Q10 · 爷爷奶奶不认识新词汇，我们应该怎么做？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q10</span>
 </div>
@@ -146,7 +146,7 @@
 
 ## Q11 · 为什么使用电梯需要先按下「数字键」？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q11</span>
 </div>
@@ -160,7 +160,7 @@
 
 ## Q12 · 流浪救助的电话是？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q12</span>
 </div>
@@ -172,37 +172,37 @@
 ✨ 解析：全国服务热线 12345，所有城市事务都可以打。
 </div>
 
-## Q13 · 为什么自行车要戴头盔？
+## Q13 · 骑平衡车或儿童自行车时为什么要戴头盔？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q13</span>
 </div>
 
-- 漂亮
-- 让大脑更安全
-- 好看
+- 保护最重要的小脑袋不受伤
+- 只是为了装酷
+- 为了挡太阳
 
-✨ 解析：头盔能保护大脑，避免摔倒受伤。
+✨ 解析：头盔里厚厚的缓冲层能在不小心摔倒时保护大脑，一定要系好下巴卡扣。
 </div>
 
-## Q14 · 孩子一个人在家，陌生人敲门可以开门吗？
+## Q14 · 如果陌生人敲门说「我是爸爸的朋友」，可以自己去开门吗？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q14</span>
 </div>
 
-- 可以
-- 不可以
-- 先看看
+- 可以，直接打开
+- 绝对不可以，先告诉大人或打电话给爸爸妈妈确认
+- 开一条小缝聊聊天
 
-✨ 解析：先看看是谁，说不可以开门，打电话给家长确认。
+✨ 解析：牢记安全底线：没有爸爸妈妈当面同意，绝不给任何陌生人开门，也绝不跟陌生人走！
 </div>
 
 ## Q15 · 为什么油炸食品应该少吃？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q15</span>
 </div>
@@ -214,23 +214,23 @@
 ✨ 解析：油炸食品含太多油脂，对孩子不利。
 </div>
 
-## Q16 · 为什么消防员 5 分钟就能到火场？
+## Q16 · 为什么城市里发生火情时，消防车往往几分钟就能赶到？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q16</span>
 </div>
 
-- 消防局很多
-- 开车很快
-- 还有很多消防站
+- 因为城市各片区都提前建有消防站，并且 24 小时随时待命
+- 因为消防车会飞
+- 因为大家都在路边推车
 
-✨ 解析：每个社区都有消防站，5 分钟是城市标配。
+✨ 解析：城市网格化布局了许多消防站，消防员叔叔接到 119 警铃 1 分钟内就能出车！
 </div>
 
 ## Q17 · 为什么零用钱应该「攒」而不是「花」？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q17</span>
 </div>
@@ -244,7 +244,7 @@
 
 ## Q18 · 为什么每天刷牙很重要？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q18</span>
 </div>
@@ -258,7 +258,7 @@
 
 ## Q19 · 为什么爷爷奶奶他们小时候没有手机？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q19</span>
 </div>
@@ -272,7 +272,7 @@
 
 ## Q20 · 为什么孩子应该吃早餐？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q20</span>
 </div>
@@ -286,7 +286,7 @@
 
 ## Q21 · 为什么下雨天应该穿雨衣？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q21</span>
 </div>
@@ -300,7 +300,7 @@
 
 ## Q22 · 为什么家长陪孩子看动画片应该有节制？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q22</span>
 </div>
@@ -314,7 +314,7 @@
 
 ## Q23 · 为什么孩子必须睡觉？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q23</span>
 </div>
@@ -328,7 +328,7 @@
 
 ## Q24 · 为什么每天户外活动 30 分钟很有用？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q24</span>
 </div>
@@ -342,7 +342,7 @@
 
 ## Q25 · 为什么要学会整理玩具？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q25</span>
 </div>
@@ -356,7 +356,7 @@
 
 ## Q26 · 为什么父母每天应该陪孩子 10 分钟？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q26</span>
 </div>
@@ -370,7 +370,7 @@
 
 ## Q27 · 为什么家人之间要「谢谢」？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q27</span>
 </div>
@@ -384,7 +384,7 @@
 
 ## Q28 · 为什么要听老师的话？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q28</span>
 </div>
@@ -398,7 +398,7 @@
 
 ## Q29 · 为什么妈妈也想「玩」？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q29</span>
 </div>
@@ -412,7 +412,7 @@
 
 ## Q30 · 为什么家里应该让孩子参与清洁？
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 Q30</span>
 </div>

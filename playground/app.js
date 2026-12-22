@@ -13,7 +13,7 @@
   const B_BY_ID = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]));
   const O_BY_ID = Object.fromEntries(OCCUPATIONS.map((o) => [o.id, o]));
 
-  const CACHE_NAME = "xiangxiang-city-life-v1";
+  const CACHE_NAME = "xiangxiang-city-life-v2";
   const PROFILE_KEY = "xiangxiang_city_life_profile_v1";
   const IDB_NAME = "xiangxiang_city_life_photos_v1";
   const IDB_STORE = "community_photos";
@@ -296,6 +296,33 @@
       })
       .join("");
 
+    const deepHtml = (item.habitat || item.era_background)
+      ? `<div class="info-grid" style="margin-top:0.55rem;">
+          ${item.habitat ? `<div class="info-tile"><strong>🌏 现场氛围</strong><br>${item.habitat}</div>` : ""}
+          ${item.era_background ? `<div class="info-tile"><strong>📜 时代背景</strong><br>${item.era_background}</div>` : ""}
+        </div>`
+      : "";
+    const magHtml = Array.isArray(item.magnifier_3) && item.magnifier_3.length
+      ? `<div class="info-tile" style="margin-top:0.55rem;"><strong>🔍 放大镜 3 个特征</strong><ul style="margin:0.35rem 0 0 1.1rem;padding:0;line-height:1.6;">${item.magnifier_3.map((x) => `<li>${x}</li>`).join("")}</ul></div>`
+      : "";
+    const moreHtml = (item.poem_or_song || item.hands_on || item.safety_tip)
+      ? `<div class="info-grid" style="margin-top:0.55rem;">
+          ${item.poem_or_song ? `<div class="info-tile"><strong>🎵 古诗与童谣</strong><br>${item.poem_or_song}</div>` : ""}
+          ${item.hands_on ? `<div class="info-tile"><strong>🎨 亲子手工</strong><br>${item.hands_on}</div>` : ""}
+        </div>
+        ${item.safety_tip ? `<div class="info-tile" style="margin-top:0.55rem;"><strong>🛡️ 安全与城市文明</strong><br>${item.safety_tip}</div>` : ""}`
+      : "";
+    const qa = item.parent_qa && Array.isArray(item.parent_qa.options) && item.parent_qa.options.length === 3 ? item.parent_qa : null;
+    const qaHtml = qa
+      ? `<div class="info-tile" style="margin-top:0.65rem;border:1.5px dashed var(--accent);">
+          <strong>❓ 亲子小问答：${qa.q}</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem;">
+            ${qa.options.map((opt, idx) => `<button class="pill-btn modal-qa-opt" data-idx="${idx}" type="button">${["A", "B", "C"][idx]}. ${opt}</button>`).join("")}
+          </div>
+          <div id="modal-qa-res" style="margin-top:0.45rem;font-size:0.86rem;font-weight:700;"></div>
+        </div>`
+      : "";
+
     document.getElementById("modal-body").innerHTML = `
       <div class="modal-hero">
         <div>
@@ -311,10 +338,29 @@
           </div>
         </div>
       </div>
+      ${deepHtml}
+      ${magHtml}
+      ${moreHtml}
+      ${qaHtml}
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
         <button class="primary-btn" id="btn-toggle-mark" type="button">${isBuilding ? (profile.visited_buildings[item.id] ? "✅ 已到过" : "🔖 还没到过，去打卡！") : (profile.favorite_heroes[item.id] ? "💔 取消收藏" : "⭐ 收藏这位英雄")}</button>
         <button class="pill-btn" id="btn-play" type="button">🔊 中文口播</button>
       </div>`;
+
+    if (qa) {
+      document.querySelectorAll(".modal-qa-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.idx);
+          const ok = picked === qa.answer;
+          const res = document.getElementById("modal-qa-res");
+          if (res) {
+            res.style.color = ok ? "var(--green, #15803d)" : "var(--coral, #c2410c)";
+            res.textContent = ok ? `✅ ${qa.explain}` : `💡 正确答案是 ${["A", "B", "C"][qa.answer]}. ${qa.options[qa.answer]} —— ${qa.explain}`;
+          }
+          playChime(ok ? "win" : "err");
+        });
+      });
+    }
 
     document.getElementById("btn-toggle-mark").addEventListener("click", () => {
       const key = isBuilding ? "visited_buildings" : "favorite_heroes";
@@ -385,8 +431,13 @@
   function newQuizRound() {
     const scope = document.getElementById("quiz-scope").value;
     let pool = QUIZ.slice();
-    if (scope === "safety") pool = pool.filter((q) => q.q.includes("119") || q.q.includes("120") || q.q.includes("110"));
-    if (scope === "life") pool = pool.filter((q) => !scope === "safety");
+    const isSafetyQ = (q) => {
+      const txt = q.q + " " + (q.options || []).join(" ") + " " + (q.expl || "");
+      return /119|120|110|12345|地震|火灾|头盔|陌生人|停电|安全/.test(txt);
+    };
+    if (scope === "safety") pool = pool.filter(isSafetyQ);
+    if (scope === "life") pool = pool.filter((q) => !isSafetyQ(q));
+    if (!pool.length) pool = QUIZ.slice();
     const q = pool[Math.floor(Math.random() * pool.length)];
     quizState.answer = q;
     profile.quiz_score.total++;
