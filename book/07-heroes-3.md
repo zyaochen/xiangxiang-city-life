@@ -15,6 +15,8 @@
 ## O07 · 高铁/地铁司机（🚄）
 
 <div class="enc-card" markdown="1">
+![高铁/地铁司机](assets/cards/occ-train-driver.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">交通出行</span>
   <span class="enc-pill enc-pill-warm">📍 train-station</span>
@@ -47,6 +49,8 @@
 ## O08 · 公交车司机（🚌）
 
 <div class="enc-card" markdown="1">
+![公交车司机](assets/cards/occ-bus-driver.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">交通出行</span>
   <span class="enc-pill enc-pill-warm">📍 subway</span>

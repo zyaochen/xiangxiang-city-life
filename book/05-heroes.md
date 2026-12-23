@@ -25,6 +25,8 @@
 ## O01 · 消防员（🚒）
 
 <div class="enc-card" markdown="1">
+![消防员](assets/cards/occ-firefighter.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 fire-station</span>
@@ -57,6 +59,8 @@
 ## O02 · 医生（🩺）
 
 <div class="enc-card" markdown="1">
+![医生](assets/cards/occ-doctor.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -89,6 +93,8 @@
 ## O03 · 护士（💉）
 
 <div class="enc-card" markdown="1">
+![护士](assets/cards/occ-nurse.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -121,6 +127,8 @@
 ## O04 · 警察（👮）
 
 <div class="enc-card" markdown="1">
+![警察](assets/cards/occ-police-officer.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 police-station</span>
@@ -153,6 +161,8 @@
 ## O13 · 牙医（🦷）
 
 <div class="enc-card" markdown="1">
+![牙医](assets/cards/occ-doctor-2.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -185,6 +195,8 @@
 ## O14 · 药剂师 / 药店员（💊）
 
 <div class="enc-card" markdown="1">
+![药剂师 / 药店员](assets/cards/occ-pharmacist.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -217,6 +229,8 @@
 ## O15 · 兽医 / 宠物医生（🐾）
 
 <div class="enc-card" markdown="1">
+![兽医 / 宠物医生](assets/cards/occ-animal-doctor.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -249,6 +263,8 @@
 ## O27 · 保安 / 门卫（🛡️）
 
 <div class="enc-card" markdown="1">
+![保安 / 门卫](assets/cards/occ-guardian.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 subway</span>
@@ -281,6 +297,8 @@
 ## O29 · 社区民警队长（👮‍♂️）
 
 <div class="enc-card" markdown="1">
+![社区民警队长](assets/cards/occ-police-chief.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 police-station</span>
@@ -313,6 +331,8 @@
 ## O32 · 助产士 / 小可爱婴儿接生婆（👶）
 
 <div class="enc-card" markdown="1">
+![助产士 / 小可爱婴儿接生婆](assets/cards/occ-midwife.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -345,6 +365,8 @@
 ## O35 · 眼镜师 / 验光师（👓）
 
 <div class="enc-card" markdown="1">
+![眼镜师 / 验光师](assets/cards/occ-optician.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 hospital</span>
@@ -377,6 +399,8 @@
 ## O36 · 幼儿园保健医生（💊）
 
 <div class="enc-card" markdown="1">
+![幼儿园保健医生](assets/cards/occ-nurses-2.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
   <span class="enc-pill enc-pill-warm">📍 school</span>

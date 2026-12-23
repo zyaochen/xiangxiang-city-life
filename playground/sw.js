@@ -1,5 +1,5 @@
-/* Offline-first Service Worker v2 for 想想的城市运转与生活社会馆 */
-const CACHE_NAME = "xiangxiang-city-life-v2";
+/* Offline-first Service Worker v3 for 想想的城市运转与生活社会馆 */
+const CACHE_NAME = "xiangxiang-city-life-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -33,6 +33,7 @@ self.addEventListener("fetch", (event) => {
 
   const isMedia =
     url.pathname.includes("/assets/photos/") ||
+    url.pathname.includes("/assets/cards/") ||
     url.pathname.includes("/assets/svg/") ||
     url.pathname.includes("/assets/icons/");
 

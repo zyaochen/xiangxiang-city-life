@@ -280,21 +280,28 @@
     currentDetail = payload;
     const { kind, item } = payload;
     const isBuilding = kind === "building";
+    const isRecipe = kind === "recipe";
     document.getElementById("modal-title").textContent = isBuilding
       ? `${item.name}`
+      : isRecipe
+      ? `🥗 ${item.name}`
       : `${item.emoji} ${item.name}`;
     document.getElementById("modal-sub").textContent = isBuilding
       ? `${item.category}`
+      : isRecipe
+      ? `${item.season}季亲子安全食谱 · ${item.age_label}岁+ · 零明火`
       : `${item.category} · 📍 ${item.building_id}`;
 
     const age = profile.age_band;
     const otherAges = ["age3", "age4", "age5"].filter((a) => a !== age);
-    const otherHtml = otherAges
-      .map((a) => {
-        const label = { age3: "3 岁", age4: "4 岁", age5: "5-6 岁" }[a];
-        return `<details class="other-ages"><summary>👶 ${label} · 指着看</summary><div style="margin-top:0.5rem;font-size:0.84rem;">${item[a]}</div></details>`;
-      })
-      .join("");
+    const otherHtml = !isRecipe
+      ? otherAges
+          .map((a) => {
+            const label = { age3: "3 岁", age4: "4 岁", age5: "5-6 岁" }[a];
+            return `<details class="other-ages"><summary>👶 ${label} · 指着看</summary><div style="margin-top:0.5rem;font-size:0.84rem;">${item[a]}</div></details>`;
+          })
+          .join("")
+      : "";
 
     const deepHtml = (item.habitat || item.era_background)
       ? `<div class="info-grid" style="margin-top:0.55rem;">
@@ -323,27 +330,39 @@
         </div>`
       : "";
 
+    const heroVisual = isBuilding
+      ? `<img class="modal-photo" src="${item.photo}" alt="${item.name}"><div class="credit-line">⭐ 图源：${item.credit}</div>`
+      : item.card_svg
+      ? `<img class="modal-photo" src="${item.card_svg}" alt="${item.name}" style="object-fit:contain;background:var(--surface-soft);">`
+      : `<div style="width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:5rem;">${item.emoji || "🥗"}</div>`;
+
+    const rightPanel = isRecipe
+      ? `<div class="age-box highlight"><strong>🥕 准备食材</strong><br>${(item.ingredients || []).join(" · ")}</div>
+         <div class="info-tile" style="margin-top:0.55rem;"><strong>👩‍🍳 亲子安全分步做法（大人切配掌勺，孩子洗撕拌摆盘）</strong><ol style="margin:0.35rem 0 0 1.2rem;padding:0;line-height:1.7;">${(item.steps || []).map((st) => `<li>${st}</li>`).join("")}</ol></div>`
+      : `<div class="age-box highlight"><strong>${age === "age3" ? "👶 3 岁" : age === "age4" ? "🤔 4 岁" : "🔬 5-6 岁"}</strong> ${item[age]}</div>
+         ${otherHtml}
+         <div class="info-grid">
+           <div class="info-tile"><strong>✨ 哇！冷知识</strong><br>${item.fun_fact}</div>
+           <div class="info-tile"><strong>🏠 亲子互动</strong><br>${item.interaction}</div>
+         </div>`;
+
+    const markLabel = isBuilding
+      ? (profile.visited_buildings[item.id] ? "✅ 已到过" : "🔖 还没到过，去打卡！")
+      : isRecipe
+      ? (profile.recipe_done[item.id] ? "✅ 已做过这道菜" : "👩‍🍳 打卡：我做过这道菜！")
+      : (profile.favorite_heroes[item.id] ? "💔 取消收藏" : "⭐ 收藏这位英雄");
+
     document.getElementById("modal-body").innerHTML = `
       <div class="modal-hero">
-        <div>
-          ${isBuilding ? `<img class="modal-photo" src="${item.photo}" alt="${item.name}">` : `<div style="width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:5rem;">${item.emoji}</div>`}
-          ${isBuilding ? `<div class="credit-line">⭐ 图源：${item.credit}</div>` : ""}
-        </div>
-        <div>
-          <div class="age-box highlight"><strong>${age === "age3" ? "👶 3 岁" : age === "age4" ? "🤔 4 岁" : "🔬 5-6 岁"}</strong> ${item[age]}</div>
-          ${otherHtml}
-          <div class="info-grid">
-            <div class="info-tile"><strong>✨ 哇！冷知识</strong><br>${item.fun_fact}</div>
-            <div class="info-tile"><strong>🏠 亲子互动</strong><br>${item.interaction}</div>
-          </div>
-        </div>
+        <div>${heroVisual}</div>
+        <div>${rightPanel}</div>
       </div>
       ${deepHtml}
       ${magHtml}
       ${moreHtml}
       ${qaHtml}
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
-        <button class="primary-btn" id="btn-toggle-mark" type="button">${isBuilding ? (profile.visited_buildings[item.id] ? "✅ 已到过" : "🔖 还没到过，去打卡！") : (profile.favorite_heroes[item.id] ? "💔 取消收藏" : "⭐ 收藏这位英雄")}</button>
+        <button class="primary-btn" id="btn-toggle-mark" type="button">${markLabel}</button>
         <button class="pill-btn" id="btn-play" type="button">🔊 中文口播</button>
       </div>`;
 
@@ -363,19 +382,25 @@
     }
 
     document.getElementById("btn-toggle-mark").addEventListener("click", () => {
-      const key = isBuilding ? "visited_buildings" : "favorite_heroes";
+      const key = isBuilding ? "visited_buildings" : isRecipe ? "recipe_done" : "favorite_heroes";
       if (profile[key][item.id]) delete profile[key][item.id];
       else profile[key][item.id] = 1;
       saveProfile();
       document.getElementById("btn-toggle-mark").textContent =
         isBuilding
           ? (profile[key][item.id] ? "✅ 已到过" : "🔖 还没到过，去打卡！")
+          : isRecipe
+          ? (profile[key][item.id] ? "✅ 已做过这道菜" : "👩‍🍳 打卡：我做过这道菜！")
           : (profile[key][item.id] ? "💔 取消收藏" : "⭐ 收藏这位英雄");
       playChime("ok");
       renderBuildings();
+      renderHeroes();
+      renderRecipes();
     });
     document.getElementById("btn-play").addEventListener("click", () => {
-      const text = `${item.name}。${item[age]}${item.fun_fact}`;
+      const text = isRecipe
+        ? `${item.name}。食材：${(item.ingredients || []).join("、")}。做法：${(item.steps || []).join(" ")}`
+        : `${item.name}。${item[age]}${item.fun_fact}`;
       speakText(text);
       playChime("ok");
     });
@@ -405,7 +430,9 @@
     grid.innerHTML = list
       .map((o) => `
       <button class="entry-card" data-oid="${o.id}" type="button" style="text-align:left;">
-        <div style="aspect-ratio:4/3;background:linear-gradient(135deg, var(--accent-soft), var(--amber-soft));display:flex;align-items:center;justify-content:center;font-size:4.8rem;">${o.emoji}</div>
+        <div style="aspect-ratio:16/9;overflow:hidden;background:var(--surface-soft);display:flex;align-items:center;justify-content:center;">
+          ${o.card_svg ? `<img src="${o.card_svg}" alt="${o.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.6rem;">${o.emoji}</span>`}
+        </div>
         <div class="entry-body">
           <div class="entry-title-row">
             <div class="entry-name">${o.name}</div>
@@ -658,7 +685,9 @@
     grid.innerHTML = list
       .map((r) => `
       <button class="entry-card" data-rid="${r.id}" type="button" style="text-align:left;">
-        <div style="aspect-ratio:4/3;background:linear-gradient(135deg, var(--amber-soft), var(--accent-soft));display:flex;align-items:center;justify-content:center;font-size:3.2rem;">🥕</div>
+        <div style="aspect-ratio:16/9;overflow:hidden;background:var(--surface-soft);display:flex;align-items:center;justify-content:center;">
+          ${r.card_svg ? `<img src="${r.card_svg}" alt="${r.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">🥗</span>`}
+        </div>
         <div class="entry-body">
           <div class="entry-title-row">
             <div class="entry-name">${r.name}</div>
@@ -678,11 +707,7 @@
       card.addEventListener("click", () => {
         const r = RECIPES.find((x) => x.id === card.dataset.rid);
         if (!r) return;
-        if (profile.recipe_done[r.id]) delete profile.recipe_done[r.id];
-        else profile.recipe_done[r.id] = 1;
-        saveProfile();
-        playChime(profile.recipe_done[r.id] ? "win" : "ok");
-        renderRecipes();
+        openDetail({ kind: "recipe", item: r });
       });
     });
     const countEl = document.getElementById("recipe-count");

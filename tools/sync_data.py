@@ -8,6 +8,12 @@ import json
 import sys
 from pathlib import Path
 
+from life_depth import (
+    render_ch01_community,
+    render_ch02_emergency,
+    render_ch08_money,
+    render_ch09_rainbow,
+)
 from life_enrich import template_enrichment
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -276,6 +282,8 @@ def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
     return f"""## {o["code"]} · {o["name"]}（{o["emoji"]}）
 
 <div class="enc-card" markdown="1">
+![{o["name"]}](assets/cards/occ-{o["id"]}.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">{o["category"]}</span>
   <span class="enc-pill enc-pill-warm">📍 {o["building_id"]}</span>
@@ -318,6 +326,8 @@ def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
     return f"""## {r["code"]} · {r["name"]}（{r["age_label"]}）
 
 <div class="enc-card" markdown="1">
+![{r["name"]}](assets/cards/recipe-{r["id"]}.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">{r["season"]}</span>
   <span class="enc-pill enc-pill-warm">🥕 {r["age_label"]}+</span>
@@ -345,20 +355,27 @@ def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
 
 
 def render_quiz_card(q: dict, code: str) -> str:
-    "".join(
-        f"<li>{'✅' if i == q['answer'] else '▫️'} {opt}</li>"
-        for i, opt in enumerate(q["options"])
+    letters = ["A", "B", "C"]
+    ans_idx = int(q["answer"])
+    opts_md = "\n".join(
+        f"- **{letters[i]}.** {opt}" for i, opt in enumerate(q["options"])
     )
     return f"""## {code} · {q["q"]}
 
 <div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🤔 {code}</span>
+  <span class="enc-pill enc-pill-warm">🎭 睡前情景抢答</span>
 </div>
 
-{chr(10).join(f"- {opt}" for opt in q["options"])}
+{opts_md}
 
-✨ 解析：{q["expl"]}
+??? tip "点击揭晓答案与亲子聊一聊"
+    **正确答案**：**{letters[ans_idx]}. {q["options"][ans_idx]}**
+
+    **✨ 讲给想想听**：{q["expl"]}
+
+    **🎬 1 分钟家庭小演练**：把这道题当成过家家情景剧，请想想当小主角演一遍，演完给一个大大的击掌！
 </div>
 """
 
@@ -471,53 +488,11 @@ def render_outputs() -> dict[Path, str]:
 
     outputs: dict[Path, str] = {
         BOOK_DIR / "README.md": render_readme(life),
-        BOOK_DIR / "01-how-to-community.md": render_ch01(),
+        BOOK_DIR / "01-how-to-community.md": render_ch01_community(),
     }
 
     # 02 emergency numbers chapter
-    outputs[
-        BOOK_DIR / "02-emergency-numbers.md"
-    ] = """# LIFE-02｜安全守护｜3 个公共手机号：110 / 119 / 120
-
-![3 个公共手机号](assets/svg/01-three-emergency-numbers.svg)
-
-> 这 3 个电话号码，每个中国孩子从小就要牢记于心。每周练习一次，让想想在关键时刻能冷静说出最重要的话。
-
-## 1. 消防局 119 🚒
-
-遇到火灾、小动物卡在树上、电线杆倒塌时，冷静的打电话给消防局。
-
-- **打消防电话**：119
-- **说 3 句话**：我的名字是 · 我的家是 · 火灾在哪里
-- **在电话中保持聆听**：电话那头的消防员会告诉我们下一步怎么保护家人
-- **要练习小口诀**「一听见火，119，红车闪闪，救我最快！」
-
-## 2. 医院急救 120 🚑
-
-阿姨生病或小动物摔倒时，打电话给医院急救站，医生叔叔会开车赶来。
-
-- **打医院电话**：120
-- **说 3 句话**：我的名字是 · 我的家是 · 需要急救的人在哪里
-- **保持冷静，不慌张**：站在原地不动，等医生叔叔前来
-- **要练习小口诀**「病人打电话，120，救护车，白房到家！」
-
-## 3. 警察 110 👮
-
-走丢、坏人、奇奇怪怪的人追赶你时，打电话给警察叔叔，他们会很快出现。
-
-- **打警察电话**：110
-- **说 3 句话**：我的名字是 · 我的家是 · 需要帮助的人在哪里
-- **不要羞于大声承诺**：打警察电话一点也不害羞
-- **要练习小口诀**「110 警察，找到走丢的我，好孩子回家！」
-
-## 4. 其他重要电话（5–6 岁再学）
-
-- **政务服务便民热线 12345**：停水停电、路灯坏了、社区事务咨询或反馈都可以拨打
-- **消费者维权热线 12315**：买到过期变质食品或遇到消费纠纷可以拨打
-- **全国短信报警平台 12110**：如果不方便出声打电话，可以发送短信到 `12110`（加区号后三位）说明位置与险情
-
-> 「想到远方的他，120；想到近处的火，119；想到走失的小妹妹，110」——帮助孩子把这三个号码配上小诗，一辈子不会忘。
-"""
+    outputs[BOOK_DIR / "02-emergency-numbers.md"] = render_ch02_emergency()
 
     # 03-04 city buildings chapters
     safety_buildings = [b for b in buildings if b["category"] == "安全守护"]
@@ -583,50 +558,7 @@ def render_outputs() -> dict[Path, str]:
     )
 
     # 08 money lesson
-    outputs[
-        BOOK_DIR / "08-money-lesson.md"
-    ] = """# LIFE-08｜财商启蒙｜三颗透明小罐罐：孩子自己的第一堂「金钱课」
-
-![三颗透明小罐罐](assets/svg/05-money-play-game.svg)
-
-> 每周给孩子 5 元零花钱，让孩子动手把它分到【花 · 存 · 分享】3 颗透明小罐罐里，1 年后她就能理解：钱不是用来攀比的，而是温柔规划生活与帮助他人的小工具。
-
-## 1. 🌸 花的小罐（每周 2 元）
-
-这是孩子可以 **自由安排** 的小零花钱。
-
-- 在文具店或小摊位挑选一张贴纸、一支彩色铅笔或一颗水果糖
-- **原则**：孩子在安全范围内自己做决定，家长只陪伴不替她包办
-- **小提醒**：4 岁孩子每周 2 元就能完整体验从「想要」到「选择」的快乐
-
-## 2. 🌟 存的小罐（每周 2 元）
-
-这是孩子 **每周攒下来** 的梦想储蓄罐。
-
-- **目标**：定一个小目标，比如攒满 30 元买一本心仪的绘本或拼图
-- **原则**：每个月月底一起倒出来数一数，画一张进度条贴在罐子上
-- **小提醒**：坚持几个月就能攒满一个小愿望，孩子会亲眼懂得「积少成多」
-
-## 3. 🤝 分享的小罐（每周 1 元）
-
-这是孩子可以 **传递善意** 的爱心分享罐。
-
-- **方法**：每月月底全家商量怎么使用（给爷爷奶奶买一束小花、买几瓶矿泉水送给辛苦的环卫阿姨或捐助社区公益）
-- **原则**：让孩子亲手递出去，并附上一张她自己画的小卡片
-- **小提醒**：3–6 岁的孩子从小体会「我也能帮助别人」，会生出稳稳的自信与善良
-
-## 家庭实施细则（每周 2 分钟）
-
-1. **每周日傍晚**，全家把这周的 5 元零花钱一起分进 3 颗透明小罐罐，顺便数一数总共有多少元。
-2. **温柔复盘两句话**：
-   - ✅ 这周我在「花的小罐」里做出的最满意选择是什么？
-   - ✅ 这周我在社区里有没有发现需要感谢或帮助的好朋友？
-3. **父母只陪伴不说教**：无论孩子怎么选，都给她一个温暖的拥抱。
-
-![睡眠 10 小时好身体](assets/svg/04-life-six-rules.svg)
-
-> 坚持一年，孩子不仅会熟练加减法，更会在心里种下「规划、耐心与分享」这三颗受益一生的种子！
-"""
+    outputs[BOOK_DIR / "08-money-lesson.md"] = render_ch08_money()
 
     # 09 rainbow plate + 10/11 recipes
     spring_recipes = [r for r in recipes if r["season"] == "春"]
@@ -635,24 +567,7 @@ def render_outputs() -> dict[Path, str]:
     winter_recipes = [r for r in recipes if r["season"] == "冬"]
     recipes_by_id = {r["id"]: r for r in recipes}
 
-    outputs[
-        BOOK_DIR / "09-rainbow-plate.md"
-    ] = """# LIFE-09｜食育启蒙｜彩虹餐盘：每一天都有 5 种颜色的小食物
-
-![彩虹餐盘](assets/svg/07-rainbow-plate.svg)
-
-> 每周一盘彩虹餐，不挑剔的孩子自然健康——不说教「你必须吃这个」，而是把彩虹放进她自己的餐盘里。
-
-## 每一天 5 种颜色，孩子的心和胃都会开花
-
-- 🔴 **红**：西红柿、苹果、红椒——富含番茄红素与花青素，守护小小身体活力
-- 🟠 **橙**：胡萝卜、南瓜、柑橘——富含 β-胡萝卜素，守护明亮小眼睛
-- 🟡 **黄**：玉米、香蕉、黄椒——富含膳食纤维与维生素，元气满满
-- 🥬 **绿**：青菜、西蓝花、黄瓜——富含叶绿素与维生素，助力消化与免疫
-- 🔵 **蓝紫**：紫甘蓝、蓝莓、紫葡萄——富含天然花青素，让餐盘变成童话色彩
-
-> 「把颜色当作餐桌上的好朋友」——把每天好好吃饭变成一场期待满满的色彩冒险！
-"""
+    outputs[BOOK_DIR / "09-rainbow-plate.md"] = render_ch09_rainbow()
 
     outputs[BOOK_DIR / "10-recipes-spring-summer.md"] = (
         "# LIFE-10｜亲子食谱｜春夏篇：12 道亲子安全快手餐\n\n"
@@ -689,12 +604,16 @@ def render_outputs() -> dict[Path, str]:
         + "\n".join(quiz_blocks)
     )
 
-    # playground/data.js (embed all 9 depth enrichment fields!)
+    # playground/data.js (embed all 9 depth enrichment fields + card_svg!)
     def _attach(items: list[dict], kind: str) -> list[dict]:
         out = []
         for it in items:
             en = template_enrichment(it, kind)
             merged = dict(it)
+            if kind == "occupation":
+                merged["card_svg"] = f"../assets/cards/occ-{it['id']}.svg"
+            elif kind == "recipe":
+                merged["card_svg"] = f"../assets/cards/recipe-{it['id']}.svg"
             for ek in (
                 "habitat",
                 "era_background",
@@ -712,6 +631,9 @@ def render_outputs() -> dict[Path, str]:
     svg_assets = [
         f"../assets/svg/{p.name}"
         for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
+    ] + [
+        f"../assets/cards/{p.name}"
+        for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.svg"))
     ]
     pg_buildings = []
     for b in _attach(buildings, "building"):
@@ -723,7 +645,7 @@ def render_outputs() -> dict[Path, str]:
         b["source_url"] = m.get("source_url", "")
         pg_buildings.append(b)
     payload = {
-        "version": "2.0",
+        "version": "3.0",
         "buildings": pg_buildings,
         "occupations": _attach(occupations, "occupation"),
         "recipes": _attach(recipes, "recipe"),

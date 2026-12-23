@@ -572,6 +572,9 @@ def main() -> int:
                 stale.append(fname)
         else:
             dest.write_text(svg, encoding="utf-8")
+    from build_card_art import build_all_cards
+
+    stale.extend(build_all_cards(check=args.check))
     if all_errs:
         for e in all_errs:
             print("SVG LINT FAIL:", e, file=sys.stderr)
@@ -579,7 +582,9 @@ def main() -> int:
     if stale:
         print("SVG STALE:", ", ".join(stale), file=sys.stderr)
         return 1
-    print(f"OK: {len(BUILDERS)} city-life storybook SVGs verified with 0 lint issues.")
+    print(
+        f"OK: {len(BUILDERS)} city-life storybook SVGs + 60 card SVGs verified with 0 lint issues."
+    )
     return 0
 
 

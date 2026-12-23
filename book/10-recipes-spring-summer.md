@@ -28,6 +28,8 @@
 ## R01 · 彩虹蔬菜水果沙拉（3+）
 
 <div class="enc-card" markdown="1">
+![彩虹蔬菜水果沙拉](assets/cards/recipe-rainbow-salad.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">春</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -61,6 +63,8 @@
 ## R07 · 蓝色小山营养盘（3+）
 
 <div class="enc-card" markdown="1">
+![蓝色小山营养盘](assets/cards/recipe-blue-cheese.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">春</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -94,6 +98,8 @@
 ## R11 · 超级英雄营养盒（4+）
 
 <div class="enc-card" markdown="1">
+![超级英雄营养盒](assets/cards/recipe-super-box.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">春</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -127,6 +133,8 @@
 ## R15 · 白糖珍珠小牛奶（3+）
 
 <div class="enc-card" markdown="1">
+![白糖珍珠小牛奶](assets/cards/recipe-pearl-milk.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">春</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -160,6 +168,8 @@
 ## R19 · 大理石花纹五香蛋（5+）
 
 <div class="enc-card" markdown="1">
+![大理石花纹五香蛋](assets/cards/recipe-tea-egg.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">春</span>
   <span class="enc-pill enc-pill-warm">🥕 5++</span>
@@ -193,6 +203,8 @@
 ## R23 · 五香萝卜干（5+）
 
 <div class="enc-card" markdown="1">
+![五香萝卜干](assets/cards/recipe-radish-fry.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">春</span>
   <span class="enc-pill enc-pill-warm">🥕 5++</span>
@@ -229,6 +241,8 @@
 ## R02 · 香蕉小船船长（3+）
 
 <div class="enc-card" markdown="1">
+![香蕉小船船长](assets/cards/recipe-banana-smile.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">夏</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -262,6 +276,8 @@
 ## R05 · 酸奶冻冻棒（3+）
 
 <div class="enc-card" markdown="1">
+![酸奶冻冻棒](assets/cards/recipe-yogurt-popsicle.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">夏</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -295,6 +311,8 @@
 ## R08 · 绿色小龙黄瓜卷（4+）
 
 <div class="enc-card" markdown="1">
+![绿色小龙黄瓜卷](assets/cards/recipe-green-dragon.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">夏</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -328,6 +346,8 @@
 ## R12 · 香甜黄油玉米杯（4+）
 
 <div class="enc-card" markdown="1">
+![香甜黄油玉米杯](assets/cards/recipe-cream-corn.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">夏</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -361,6 +381,8 @@
 ## R16 · 胡萝卜笑脸鸡蛋饼（5+）
 
 <div class="enc-card" markdown="1">
+![胡萝卜笑脸鸡蛋饼](assets/cards/recipe-carrot-pen.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">夏</span>
   <span class="enc-pill enc-pill-warm">🥕 5++</span>
@@ -394,6 +416,8 @@
 ## R20 · 胡萝卜月亮小煎饼（5+）
 
 <div class="enc-card" markdown="1">
+![胡萝卜月亮小煎饼](assets/cards/recipe-carrot-pancake.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">夏</span>
   <span class="enc-pill enc-pill-warm">🥕 5++</span>
@@ -427,6 +451,8 @@
 ## R24 · 清爽翡翠蔬菜酸奶杯（4+）
 
 <div class="enc-card" markdown="1">
+![清爽翡翠蔬菜酸奶杯](assets/cards/recipe-ting.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">夏</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>

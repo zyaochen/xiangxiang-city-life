@@ -26,6 +26,8 @@
 ## R03 · 胡萝卜小火箭（3+）
 
 <div class="enc-card" markdown="1">
+![胡萝卜小火箭](assets/cards/recipe-carrot-rocket.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">秋</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -59,6 +61,8 @@
 ## R06 · 黄油蜂蜜香蕉脆（4+）
 
 <div class="enc-card" markdown="1">
+![黄油蜂蜜香蕉脆](assets/cards/recipe-banana-toast.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">秋</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -92,6 +96,8 @@
 ## R09 · 水果彩虹小披萨（3+）
 
 <div class="enc-card" markdown="1">
+![水果彩虹小披萨](assets/cards/recipe-fruit-pizza.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">秋</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -125,6 +131,8 @@
 ## R13 · 不用烤的胡萝卜软糕（5+）
 
 <div class="enc-card" markdown="1">
+![不用烤的胡萝卜软糕](assets/cards/recipe-carrot-cake.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">秋</span>
   <span class="enc-pill enc-pill-warm">🥕 5++</span>
@@ -158,6 +166,8 @@
 ## R17 · 鸡蛋小太阳营养盘（3+）
 
 <div class="enc-card" markdown="1">
+![鸡蛋小太阳营养盘](assets/cards/recipe-egg-star.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">秋</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -191,6 +201,8 @@
 ## R21 · 健康小青龙拌面（4+）
 
 <div class="enc-card" markdown="1">
+![健康小青龙拌面](assets/cards/recipe-dragon-noodle.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">秋</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -227,6 +239,8 @@
 ## R04 · 蔬菜小火车（4+）
 
 <div class="enc-card" markdown="1">
+![蔬菜小火车](assets/cards/recipe-veggie-train.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">冬</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -260,6 +274,8 @@
 ## R10 · 苹果小船酸奶湖（3+）
 
 <div class="enc-card" markdown="1">
+![苹果小船酸奶湖](assets/cards/recipe-apple-boat.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">冬</span>
   <span class="enc-pill enc-pill-warm">🥕 3++</span>
@@ -293,6 +309,8 @@
 ## R14 · 南瓜小米粥（4+）
 
 <div class="enc-card" markdown="1">
+![南瓜小米粥](assets/cards/recipe-pumpkin-dip.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">冬</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -326,6 +344,8 @@
 ## R18 · 白糖腌西红柿（4+）
 
 <div class="enc-card" markdown="1">
+![白糖腌西红柿](assets/cards/recipe-sweet-tomato.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">冬</span>
   <span class="enc-pill enc-pill-warm">🥕 4++</span>
@@ -359,6 +379,8 @@
 ## R22 · 元宝鲜蔬小馄饨（5+）
 
 <div class="enc-card" markdown="1">
+![元宝鲜蔬小馄饨](assets/cards/recipe-wonton.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">冬</span>
   <span class="enc-pill enc-pill-warm">🥕 5++</span>
