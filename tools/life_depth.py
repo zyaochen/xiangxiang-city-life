@@ -4,7 +4,7 @@ from __future__ import annotations
 
 
 def render_ch01_community() -> str:
-    return """# LIFE-01｜指南｜3–6 岁家长使用全攻略：最好的城市启蒙是每天走一次回家路
+    return """# LIFE-01｜指南与安全｜3–6 岁家长使用全攻略：最好的城市启蒙是每天走一次回家路
 
 > 「妈妈，为什么垃圾车天还没亮就出门了？」「因为环卫叔叔阿姨想在我们醒来的时候，送给我们一条干净香香的马路呀！」——最好的社会启蒙不在课本里，而在每天放学回家那短短 10 分钟的慢步观察里。
 
@@ -54,7 +54,7 @@ def render_ch01_community() -> str:
 
 
 def render_ch02_emergency() -> str:
-    return """# LIFE-02｜安全守护｜3 个救命号码与 3 套亲子模拟演练剧本
+    return """# LIFE-02｜指南与安全｜3 个救命号码与 3 套亲子模拟演练剧本
 
 ![3 个公共急救号](assets/svg/01-three-emergency-numbers.svg)
 
@@ -115,7 +115,7 @@ def render_ch02_emergency() -> str:
 
 
 def render_ch08_money() -> str:
-    return """# LIFE-08｜财商启蒙｜三颗透明小罐罐：孩子自己的第一堂「金钱课」
+    return """# LIFE-08｜财商与亲子食谱｜三颗透明小罐罐：孩子自己的第一堂「金钱课」
 
 ![三颗透明小罐罐](assets/svg/05-money-play-game.svg)
 
@@ -166,7 +166,7 @@ def render_ch08_money() -> str:
 
 
 def render_ch09_rainbow() -> str:
-    return """# LIFE-09｜食育启蒙｜彩虹餐盘：把挑食变成每天一场色彩冒险
+    return """# LIFE-09｜财商与亲子食谱｜彩虹餐盘：把挑食变成每天一场色彩冒险
 
 ![彩虹餐盘](assets/svg/07-rainbow-plate.svg)
 

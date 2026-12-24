@@ -25,7 +25,7 @@ CHAPTER_SPEC = [
     (
         "02-emergency-numbers.md",
         "LIFE-02",
-        "安全守护",
+        "指南与安全",
         "3 个公共手机号：110 / 119 / 120",
         "safety",
         "01-three-emergency-numbers.svg",
@@ -73,7 +73,7 @@ CHAPTER_SPEC = [
     (
         "08-money-lesson.md",
         "LIFE-08",
-        "财商启蒙",
+        "财商与亲子食谱",
         "三颗透明小罐罐：孩子自己的第一堂「金钱课」",
         "quiz:财商",
         "05-money-play-game.svg",
@@ -81,7 +81,7 @@ CHAPTER_SPEC = [
     (
         "09-rainbow-plate.md",
         "LIFE-09",
-        "食育启蒙",
+        "财商与亲子食谱",
         "彩虹餐盘：每一天都有 5 种颜色的小食物",
         "recipe:肉+菜",
         "07-rainbow-plate.svg",
@@ -89,7 +89,7 @@ CHAPTER_SPEC = [
     (
         "10-recipes-spring-summer.md",
         "LIFE-10",
-        "亲子食谱",
+        "财商与亲子食谱",
         "春夏篇：12 道 3 步免开火快手餐",
         "recipe:春,夏",
         "09-recipe-calendar.svg",
@@ -97,7 +97,7 @@ CHAPTER_SPEC = [
     (
         "11-recipes-autumn-winter.md",
         "LIFE-11",
-        "亲子食谱",
+        "财商与亲子食谱",
         "秋冬篇：12 道 3 步免开火快手餐",
         "recipe:秋,冬",
         "09-recipe-calendar.svg",
@@ -113,13 +113,25 @@ CHAPTER_SPEC = [
 ]
 
 
+def _clean_sister_link(raw: str, self_repo: str = "xiangxiang-city-life") -> str:
+    """Drop self-referential links back to this pavilion."""
+    if not raw:
+        return ""
+    kept = [
+        part.strip()
+        for part in raw.split("｜")
+        if part.strip() and f"/{self_repo}/" not in part
+    ]
+    return " ｜ ".join(kept)
+
+
 def _qa_block(qa: dict) -> str:
     opts = qa.get("options") or []
     if len(opts) != 3:
         return ""
     ans_idx = qa.get("answer", 0)
     letters = ["A", "B", "C"]
-    lines = [f'\n??? tip "亲子小问答：{qa.get("q", "")}"']
+    lines = [f'\n??? tip "🎯 亲子小问答：{qa.get("q", "")}"']
     options_str = " ｜ ".join(f"{letters[i]}. {o}" for i, o in enumerate(opts))
     lines.append(f"    选项：{options_str}\n")
     correct = opts[ans_idx]
@@ -134,31 +146,31 @@ def _chapter_index_table(items: list[dict], kind: str) -> str:
         return ""
     if kind == "building":
         rows = [
-            f"## 本卷速查表（共 {len(items)} 座）\n",
-            "| 编号 | 名称 | 类别 |",
-            "|---|---|---|",
+            f'??? info "📋 本卷建筑速查表（共 {len(items)} 座，点此展开）"\n',
+            "    | 编号 | 名称 | 类别 |",
+            "    |---|---|---|",
         ]
         for b in items:
-            rows.append(f"| {b['code']} | **{b['name']}** | {b['category']} |")
+            rows.append(f"    | {b['code']} | **{b['name']}** | {b['category']} |")
     elif kind == "occupation":
         rows = [
-            f"## 本卷速查表（共 {len(items)} 位）\n",
-            "| 编号 | 名称 | 类别 | 工作场所 |",
-            "|---|---|---|---|",
+            f'??? info "📋 本卷职业速查表（共 {len(items)} 位，点此展开）"\n',
+            "    | 编号 | 名称 | 类别 | 工作场所 |",
+            "    |---|---|---|---|",
         ]
         for o in items:
             rows.append(
-                f"| {o['code']} | {o['emoji']} **{o['name']}** | {o['category']} | {o['building_id']} |"
+                f"    | {o['code']} | {o['emoji']} **{o['name']}** | {o['category']} | {o['building_id']} |"
             )
     else:
         rows = [
-            f"## 本卷速查表（共 {len(items)} 道）\n",
-            "| 编号 | 名称 | 食材 |",
-            "|---|---|---|",
+            f'??? info "📋 本卷食谱速查表（共 {len(items)} 道，点此展开）"\n',
+            "    | 编号 | 名称 | 食材 |",
+            "    |---|---|---|",
         ]
         for r in items:
             rows.append(
-                f"| {r['code']} | **{r['name']}** | {'、'.join(r['ingredients'][:4])}... |"
+                f"    | {r['code']} | **{r['name']}** | {'、'.join(r['ingredients'][:4])}... |"
             )
     return "\n".join(rows) + "\n\n---\n"
 
@@ -209,9 +221,9 @@ def _chapter_tail(items: list[dict], kind: str) -> str:
     return (
         "---\n\n"
         "## 🌙 章末睡前 3 分钟\n\n"
-        + _qa_block(qa1).replace('??? tip "亲子小问答', '??? tip "章末亲子问答 1')
+        + _qa_block(qa1).replace('??? tip "🎯 亲子小问答', '??? tip "🎯 章末亲子问答 1')
         + "\n\n"
-        + _qa_block(qa2).replace('??? tip "亲子小问答', '??? tip "章末亲子问答 2')
+        + _qa_block(qa2).replace('??? tip "🎯 亲子小问答', '??? tip "🎯 章末亲子问答 2')
         + "\n\n### 安静读 1 分钟\n\n"
         "合上书，爸爸妈妈与孩子各自闭上眼睛 20 秒——回想今天最打动的一张画面，"
         "用 1 句话告诉对方「为什么它被记住了」。"
@@ -224,7 +236,6 @@ def render_building(
     author = m.get("author", "Wikimedia Commons")
     lic = m.get("license", "Open License")
     en = template_enrichment(b, "building")
-    mag_lines = "\n".join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks = en.get("lookalikes") or []
     if looks and buildings_by_id:
         names = [
@@ -237,6 +248,25 @@ def render_building(
         )
     else:
         looks_str = "（本卷内对照待补全）"
+
+    ext_lines = [
+        f"- **🌏 城市氛围**：{en['habitat']}",
+        f"- **📜 时代背景**：{en['era_background']}",
+        f"- **✨ 哇！冷知识**：{b['fun_fact']}",
+        "- **🔍 放大镜 3 个特征**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 古诗古话**：{en['poem_or_song']}",
+        f"- **🎨 亲子手工**：{en['hands_on']}",
+        f"- **🌱 小区里的小提醒**：{b['neighborhood_cue']}",
+        f"- **🛡️ 安全与城市文明**：{en['safety_tip']}",
+        f"- **👀 同类场所对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_lines.append(f"- *图源：{author}（{lic}）*")
+    ext_body = "\n".join(f"    {line}" for line in ext_lines)
+
     return f"""## {b["code"]} · {b["name"]}
 
 <div class="enc-card" markdown="1">
@@ -246,31 +276,21 @@ def render_building(
 
 ![{b["name"]}](assets/photos/{b["id"]}.webp)
 
-> **🌏 城市氛围**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
-
 - **👶 3 岁指着看**：{b["age3"]}
 - **🤔 4 岁为什么**：{b["age4"]}
 - **🔬 5–6 岁小科学家**：{b["age5"]}
-- **✨ 哇！冷知识**：{b["fun_fact"]}
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 古诗古话**：{en["poem_or_song"]}
-- **🎨 亲子手工**：{en["hands_on"]}
-- **👀 同类场所对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
 - **🏠 亲子互动**：{b["interaction"]}
-- **🌱 小区里的小提醒**：{b["neighborhood_cue"]}
-- **🛡️ 安全与城市文明**：{en["safety_tip"]}
-- *图源：{author}（{lic}）*
 </div>
+
+??? note "📖 给妈妈的延伸 · 城市背景、手工与安全"
+
+{ext_body}
 {_qa_block(en.get("parent_qa", {}))}
 """
 
 
 def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
     en = template_enrichment(o, "occupation")
-    mag_lines = "\n".join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks = en.get("lookalikes") or []
     if looks and occ_by_id:
         names = [occ_by_id.get(x, {}).get("name", x) for x in looks if x in occ_by_id]
@@ -279,6 +299,23 @@ def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
         )
     else:
         looks_str = "（本卷内对照待补全）"
+
+    ext_lines = [
+        f"- **🌏 工作现场**：{en['habitat']}",
+        f"- **📜 时代背景**：{en['era_background']}",
+        f"- **✨ 哇！冷知识**：{o['fun_fact']}",
+        "- **🔍 放大镜 3 个特征**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 古诗古话**：{en['poem_or_song']}",
+        f"- **🎨 亲子手工**：{en['hands_on']}",
+        f"- **🛡️ 礼貌与文明**：{en['safety_tip']}",
+        f"- **👀 同业对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_body = "\n".join(f"    {line}" for line in ext_lines)
+
     return f"""## {o["code"]} · {o["name"]}（{o["emoji"]}）
 
 <div class="enc-card" markdown="1">
@@ -289,22 +326,15 @@ def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
   <span class="enc-pill enc-pill-warm">📍 {o["building_id"]}</span>
 </div>
 
-> **🌏 工作现场**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
-
 - **👶 3 岁指着看**：{o["age3"]}
 - **🤔 4 岁为什么**：{o["age4"]}
 - **🔬 5–6 岁小科学家**：{o["age5"]}
-- **✨ 哇！冷知识**：{o["fun_fact"]}
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 古诗古话**：{en["poem_or_song"]}
-- **🎨 亲子手工**：{en["hands_on"]}
-- **👀 同业对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
 - **🌱 亲子互动**：{o["interaction"]}
-- **🛡️ 礼貌与文明**：{en["safety_tip"]}
 </div>
+
+??? note "📖 给妈妈的延伸 · 职业故事、手工与礼貌"
+
+{ext_body}
 {_qa_block(en.get("parent_qa", {}))}
 """
 
@@ -312,7 +342,6 @@ def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
 def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
     en = template_enrichment(r, "recipe")
     ingredients = "、".join(r["ingredients"])
-    mag_lines = "\n".join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks = en.get("lookalikes") or []
     if looks and recipes_by_id:
         names = [
@@ -323,6 +352,22 @@ def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
         )
     else:
         looks_str = "（本卷内对照待补全）"
+
+    ext_lines = [
+        f"- **🌏 餐桌温情**：{en['habitat']}",
+        f"- **📜 食育小史**：{en['era_background']}",
+        "- **🔍 放大镜 3 个特征**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 古诗古话**：{en['poem_or_song']}",
+        f"- **🎨 亲子动作**：{en['hands_on']}",
+        f"- **🛡️ 安全与卫生**：{en['safety_tip']}",
+        f"- **👀 同款食谱对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_body = "\n".join(f"    {line}" for line in ext_lines)
+
     return f"""## {r["code"]} · {r["name"]}（{r["age_label"]}）
 
 <div class="enc-card" markdown="1">
@@ -333,23 +378,16 @@ def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
   <span class="enc-pill enc-pill-warm">🥕 {r["age_label"]}+</span>
 </div>
 
-> **🌏 餐桌温情**：{en["habitat"]}
-> **📜 食育小史**：{en["era_background"]}
-
 **食材**：{ingredients}
 
 1. {r["steps"][0]}
 2. {r["steps"][1]}
 3. {r["steps"][2]}
-
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 古诗古话**：{en["poem_or_song"]}
-- **🎨 亲子动作**：{en["hands_on"]}
-- **👀 同款食谱对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
-- **🛡️ 安全与卫生**：{en["safety_tip"]}
 </div>
+
+??? note "📖 给妈妈的延伸 · 食育、互动与卫生安全"
+
+{ext_body}
 {_qa_block(en.get("parent_qa", {}))}
 """
 
@@ -570,7 +608,7 @@ def render_outputs() -> dict[Path, str]:
     outputs[BOOK_DIR / "09-rainbow-plate.md"] = render_ch09_rainbow()
 
     outputs[BOOK_DIR / "10-recipes-spring-summer.md"] = (
-        "# LIFE-10｜亲子食谱｜春夏篇：12 道亲子安全快手餐\n\n"
+        "# LIFE-10｜财商与亲子食谱｜春夏篇：12 道亲子安全快手餐\n\n"
         f"![24 张月历食谱](assets/svg/09-recipe-calendar.svg)\n\n"
         f"> 本章收录 **{len(spring_recipes) + len(summer_recipes)} 道春夏食谱**，刀与火均由大人完成，3–6 岁孩子只参与安全的洗、撕、拌与摆盘！\n\n"
         + _chapter_index_table(spring_recipes + summer_recipes, "recipe")
@@ -582,7 +620,7 @@ def render_outputs() -> dict[Path, str]:
     )
 
     outputs[BOOK_DIR / "11-recipes-autumn-winter.md"] = (
-        "# LIFE-11｜亲子食谱｜秋冬篇：12 道亲子暖心快手餐\n\n"
+        "# LIFE-11｜财商与亲子食谱｜秋冬篇：12 道亲子暖心快手餐\n\n"
         f"![24 张月历食谱](assets/svg/09-recipe-calendar.svg)\n\n"
         f"> 本章收录 **{len(autumn_recipes) + len(winter_recipes)} 道秋冬食谱**，暖心营养，全程「大人掌勺切配 + 孩子小手摆盘」！\n\n"
         + _chapter_index_table(autumn_recipes + winter_recipes, "recipe")

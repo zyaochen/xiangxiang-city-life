@@ -65,14 +65,11 @@ markdown_extensions:
 extra:
   repo_prefix: "book"
   nav_stages:
-    指南: 零、家长使用全攻略（LIFE-01）
-    安全守护: 一、3 个公共手机号与消防员医生警察（LIFE-02 · 03 · 05）
-    城市建筑馆: 二、12 座社区守护者的家（LIFE-03 · 04）
-    职业人物馆: 三、36 位专职叔叔阿姨（LIFE-05 · 06 · 07）
-    财商启蒙: 四、三颗透明小罐罐的金钱课（LIFE-08）
-    食育启蒙: 五、彩虹餐盘与每天 5 种颜色（LIFE-09）
-    亲子食谱: 六、24 道周末 3 步免开火快手餐（LIFE-10 · 11）
-    城市小为什么: 七、30 张好奇心问答卡（LIFE-12）
+    指南与安全: 零、家长指南与安全守护（LIFE-01 ~ 02）
+    城市建筑馆: 一、12 座社区守护者的家（LIFE-03 ~ 04）
+    职业人物馆: 二、36 位暖心职业叔叔阿姨（LIFE-05 ~ 07）
+    财商与亲子食谱: 三、财商、彩虹餐盘与 24 道食谱（LIFE-08 ~ 11）
+    城市小为什么: 四、30 张好奇心问答卡（LIFE-12）
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/zyaochen/xiangxiang-city-life
