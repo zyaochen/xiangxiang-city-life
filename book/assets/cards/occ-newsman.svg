@@ -4,8 +4,18 @@
       <stop offset="0%" stop-color="#EFF6FF"/>
       <stop offset="100%" stop-color="#BFDBFE"/>
     </linearGradient>
+    <radialGradient id="sunGlow" cx="18%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="medalFine" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7F1E3"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#2563EB" stroke-width="2" stroke-opacity="0.45"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#2563EB" stroke-width="1.8" stroke-opacity="0.48"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#sunGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
   <!-- Soft city skyline silhouette -->
   <path d="M18,178 L18,136 L58,136 L58,118 L94,118 L94,150 L132,150 L132,126 L168,126 L168,178 Z" fill="#2563EB" opacity="0.1"/>
   <path d="M276,178 L276,132 L314,132 L314,114 L352,114 L352,144 L388,144 L388,124 L422,124 L422,178 Z" fill="#2563EB" opacity="0.1"/>
@@ -15,11 +25,13 @@
   <rect x="358" y="16" width="64" height="26" rx="13" fill="#2563EB"/>
   <text x="390" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFDF8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">O25</text>
   <!-- Center hero medallion -->
-  <circle cx="220" cy="108" r="52" fill="#FFFDF8" stroke="#2563EB" stroke-width="3"/>
+  <ellipse cx="220" cy="161" rx="44" ry="8" fill="#2563EB" opacity="0.14"/>
+  <circle cx="220" cy="108" r="52" fill="url(#medalFine)" stroke="#2563EB" stroke-width="2.6"/>
   <circle cx="220" cy="108" r="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="4 3"/>
   <text x="220" y="126" text-anchor="middle" font-size="48" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">📺</text>
   <!-- Bottom plate -->
-  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.94" stroke="#2563EB" stroke-width="1.2" stroke-opacity="0.35"/>
+  <rect x="20" y="180" width="404" height="56" rx="13" fill="#2563EB" opacity="0.1"/>
+  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.96" stroke="#2563EB" stroke-width="1.2" stroke-opacity="0.38"/>
   <text x="220" y="201" text-anchor="middle" font-size="17" font-weight="800" fill="#1F2937" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">城市好朋友 · 电台播报员 / 新闻主播</text>
   <text x="220" y="222" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">每天 6:30 在电视机，把我们带进世界！</text>
 </svg>

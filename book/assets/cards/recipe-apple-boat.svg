@@ -4,21 +4,29 @@
       <stop offset="0%" stop-color="#EFF6FF"/>
       <stop offset="100%" stop-color="#BFDBFE"/>
     </linearGradient>
+    <radialGradient id="sunGlow" cx="18%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#1D4ED8" stroke-width="2" stroke-opacity="0.45"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#1D4ED8" stroke-width="1.8" stroke-opacity="0.48"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#sunGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
   <!-- Top badges -->
   <rect x="18" y="16" width="128" height="26" rx="13" fill="#FFFDF8" stroke="#1D4ED8" stroke-width="1.3"/>
   <text x="82" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">❄️ 冬季暖胃餐</text>
   <rect x="292" y="16" width="130" height="26" rx="13" fill="#1D4ED8"/>
   <text x="357" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFDF8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🛡️ 零明火 · R10 (3+)</text>
   <!-- Warm plate illustration -->
-  <ellipse cx="220" cy="94" rx="92" ry="34" fill="#FFFDF8" stroke="#1D4ED8" stroke-width="2.5"/>
+  <ellipse cx="220" cy="100" rx="94" ry="34" fill="#1D4ED8" opacity="0.12"/>
+  <ellipse cx="220" cy="94" rx="92" ry="34" fill="#FFFDF8" stroke="#1D4ED8" stroke-width="2.4"/>
   <ellipse cx="220" cy="94" rx="70" ry="23" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="4 3"/>
   <text x="220" y="106" text-anchor="middle" font-size="36" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🥗</text>
   <!-- Ingredient pills -->
   <rect x="86.0" y="138" width="84" height="24" rx="12" fill="#FFFDF8" stroke="#EF4444" stroke-width="1.4"/><text x="128.0" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#374151" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">苹果</text><rect x="178.0" y="138" width="84" height="24" rx="12" fill="#FFFDF8" stroke="#F59E0B" stroke-width="1.4"/><text x="220.0" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#374151" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">无糖酸奶</text><rect x="270.0" y="138" width="84" height="24" rx="12" fill="#FFFDF8" stroke="#10B981" stroke-width="1.4"/><text x="312.0" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#374151" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">葡萄干</text>
   <!-- Bottom title -->
-  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.94" stroke="#1D4ED8" stroke-width="1.2" stroke-opacity="0.35"/>
+  <rect x="20" y="180" width="404" height="56" rx="13" fill="#1D4ED8" opacity="0.1"/>
+  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.96" stroke="#1D4ED8" stroke-width="1.2" stroke-opacity="0.38"/>
   <text x="220" y="201" text-anchor="middle" font-size="17" font-weight="800" fill="#1F2937" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">苹果小船酸奶湖</text>
   <text x="220" y="222" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">👨‍👩‍👧 大人切配掌勺 · 想想洗撕拌摆盘</text>
 </svg>

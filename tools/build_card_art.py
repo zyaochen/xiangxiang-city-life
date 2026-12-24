@@ -44,8 +44,18 @@ def render_occupation_svg(o: dict) -> str:
       <stop offset="0%" stop-color="{bg}"/>
       <stop offset="100%" stop-color="{band}"/>
     </linearGradient>
+    <radialGradient id="sunGlow" cx="18%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="medalFine" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7F1E3"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="{accent}" stroke-width="2" stroke-opacity="0.45"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="{accent}" stroke-width="1.8" stroke-opacity="0.48"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#sunGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
   <!-- Soft city skyline silhouette -->
   <path d="M18,178 L18,136 L58,136 L58,118 L94,118 L94,150 L132,150 L132,126 L168,126 L168,178 Z" fill="{accent}" opacity="0.1"/>
   <path d="M276,178 L276,132 L314,132 L314,114 L352,114 L352,144 L388,144 L388,124 L422,124 L422,178 Z" fill="{accent}" opacity="0.1"/>
@@ -55,11 +65,13 @@ def render_occupation_svg(o: dict) -> str:
   <rect x="358" y="16" width="64" height="26" rx="13" fill="{accent}"/>
   <text x="390" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFDF8" font-family={FONT!r}>{code}</text>
   <!-- Center hero medallion -->
-  <circle cx="220" cy="108" r="52" fill="#FFFDF8" stroke="{accent}" stroke-width="3"/>
+  <ellipse cx="220" cy="161" rx="44" ry="8" fill="{accent}" opacity="0.14"/>
+  <circle cx="220" cy="108" r="52" fill="url(#medalFine)" stroke="{accent}" stroke-width="2.6"/>
   <circle cx="220" cy="108" r="44" fill="{bg}" stroke="{accent}" stroke-width="1.2" stroke-dasharray="4 3"/>
   <text x="220" y="126" text-anchor="middle" font-size="48" font-family={FONT!r}>{emoji}</text>
   <!-- Bottom plate -->
-  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.94" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.35"/>
+  <rect x="20" y="180" width="404" height="56" rx="13" fill="{accent}" opacity="0.1"/>
+  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.96" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.38"/>
   <text x="220" y="201" text-anchor="middle" font-size="17" font-weight="800" fill="#1F2937" font-family={FONT!r}>城市好朋友 · {name}</text>
   <text x="220" y="222" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family={FONT!r}>{clue}</text>
 </svg>
@@ -90,21 +102,29 @@ def render_recipe_svg(r: dict) -> str:
       <stop offset="0%" stop-color="{bg}"/>
       <stop offset="100%" stop-color="{band}"/>
     </linearGradient>
+    <radialGradient id="sunGlow" cx="18%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="{accent}" stroke-width="2" stroke-opacity="0.45"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="{accent}" stroke-width="1.8" stroke-opacity="0.48"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#sunGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
   <!-- Top badges -->
   <rect x="18" y="16" width="128" height="26" rx="13" fill="#FFFDF8" stroke="{accent}" stroke-width="1.3"/>
   <text x="82" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="{accent}" font-family={FONT!r}>{season_tag}</text>
   <rect x="292" y="16" width="130" height="26" rx="13" fill="{accent}"/>
   <text x="357" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFDF8" font-family={FONT!r}>🛡️ 零明火 · {code} ({age})</text>
   <!-- Warm plate illustration -->
-  <ellipse cx="220" cy="94" rx="92" ry="34" fill="#FFFDF8" stroke="{accent}" stroke-width="2.5"/>
+  <ellipse cx="220" cy="100" rx="94" ry="34" fill="{accent}" opacity="0.12"/>
+  <ellipse cx="220" cy="94" rx="92" ry="34" fill="#FFFDF8" stroke="{accent}" stroke-width="2.4"/>
   <ellipse cx="220" cy="94" rx="70" ry="23" fill="{bg}" stroke="{accent}" stroke-width="1.2" stroke-dasharray="4 3"/>
   <text x="220" y="106" text-anchor="middle" font-size="36" font-family={FONT!r}>🥗</text>
   <!-- Ingredient pills -->
   {ing_pills}
   <!-- Bottom title -->
-  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.94" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.35"/>
+  <rect x="20" y="180" width="404" height="56" rx="13" fill="{accent}" opacity="0.1"/>
+  <rect x="18" y="178" width="404" height="56" rx="13" fill="#FFFDF8" fill-opacity="0.96" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.38"/>
   <text x="220" y="201" text-anchor="middle" font-size="17" font-weight="800" fill="#1F2937" font-family={FONT!r}>{name}</text>
   <text x="220" y="222" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family={FONT!r}>👨‍👩‍👧 大人切配掌勺 · 想想洗撕拌摆盘</text>
 </svg>
