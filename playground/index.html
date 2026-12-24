@@ -43,8 +43,9 @@
     <nav class="tab-bar" role="tablist" aria-label="城市乐园功能切换">
       <button class="tab-btn active" data-tab="map" type="button">🗺️ 社区地图（12）</button>
       <button class="tab-btn" data-tab="heroes" type="button">👨‍🚒 36 位职业人</button>
+      <button class="tab-btn" data-tab="safety" type="button">🛡️ 好习惯与安全</button>
       <button class="tab-btn" data-tab="quiz" type="button">🤔 城市小为什么（30）</button>
-      <button class="tab-btn" data-tab="shop" type="button">🛒 小小商店找零</button>
+      <button class="tab-btn" data-tab="shop" type="button">🛒 大班商店找零</button>
       <button class="tab-btn" data-tab="rainbow" type="button">🌈 彩虹餐盘</button>
       <button class="tab-btn" data-tab="recipes" type="button">🥕 24 道食谱</button>
       <button class="tab-btn" data-tab="print" type="button">🖨️ A4 打印</button>
@@ -65,10 +66,10 @@
           <summary>🎛️ 更多筛选与想想设置（年龄段 · 安全守护 / 生活便利 / 交通出行 / 文化成长） ▾</summary>
           <div class="kid-bar">
             <div class="kid-bar-group">
-              <strong>讲解年龄：</strong>
-              <button class="age-pill active" data-age="age3" type="button">3 岁 · 指着看</button>
-              <button class="age-pill" data-age="age4" type="button">4 岁 · 为什么</button>
-              <button class="age-pill" data-age="age5" type="button">5–6 岁 · 小科学家</button>
+              <strong>学龄阶段：</strong>
+              <button class="age-pill active" data-age="age3" type="button">🌱 小班（3–4岁）</button>
+              <button class="age-pill" data-age="age4" type="button">🌼 中班（4–5岁）</button>
+              <button class="age-pill" data-age="age5" type="button">🚀 大班（5–6岁）</button>
             </div>
           </div>
         </details>
@@ -99,6 +100,39 @@
       <div id="hero-grid" class="card-grid"></div>
     </section>
 
+    <!-- TAB 2B: DAILY HABITS, SOCIAL PRINCIPLES & SAFETY NORMS -->
+    <section id="panel-safety" class="panel">
+      <div class="game-card" style="max-width:860px;">
+        <h2 style="margin:0 0 0.35rem;font-size:1.22rem;">🛡️ 小班–大班每日好习惯打卡（纯本机保存）</h2>
+        <p style="margin:0 0 0.7rem;font-size:0.85rem;color:var(--muted);">点一点点亮今日自理小星星：自己照顾自己，是最棒的成长魔法！</p>
+        <div id="habit-checklist" class="habit-grid"></div>
+        <div id="habit-summary" style="margin-top:0.55rem;font-size:0.88rem;font-weight:800;color:var(--accent);"></div>
+      </div>
+
+      <div class="game-card" style="max-width:860px;margin-top:1rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+          <h2 style="margin:0;font-size:1.2rem;">🚦 安全规范 &amp; 社交原则情景闯关</h2>
+          <button id="btn-safety-next" class="primary-btn" type="button">下一道情景 →</button>
+        </div>
+        <p id="safety-progress" style="font-size:0.84rem;color:var(--muted);margin:0.4rem 0 0.7rem;"></p>
+        <div id="safety-question" class="age-box highlight"></div>
+        <div id="safety-options" class="game-options"></div>
+        <div id="safety-feedback" style="margin-top:0.8rem;font-size:0.9rem;font-weight:700;"></div>
+      </div>
+
+      <div class="game-card" style="max-width:860px;margin-top:1rem;">
+        <h2 style="margin:0 0 0.35rem;font-size:1.15rem;">📞 大班必备：记住家庭住址 &amp; 爸爸手机号（仅存本机浏览器）</h2>
+        <p style="margin:0 0 0.65rem;font-size:0.84rem;color:var(--muted);">填一次只保存在自家手机本机（绝不上传），点「🙈 遮起来考一考」每天 30 秒游戏背熟！</p>
+        <div class="safety-card-form">
+          <input id="safe-addr-input" class="search-input" type="text" maxlength="60" placeholder="家庭住址口诀（如：阳光小区 3 栋 502）">
+          <input id="safe-phone-input" class="search-input" type="text" maxlength="20" placeholder="爸爸手机号（如：138-XXXX-XXXX）">
+          <button id="btn-safe-save" class="primary-btn" type="button">💾 保存到本机</button>
+          <button id="btn-safe-mask" class="pill-btn" type="button">🙈 遮起来考一考</button>
+        </div>
+        <div id="safe-card-preview" class="age-box" style="margin-top:0.7rem;"></div>
+      </div>
+    </section>
+
     <!-- TAB 3: CITY QUIZ -->
     <section id="panel-quiz" class="panel">
       <div class="game-card">
@@ -107,7 +141,7 @@
           <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
             <select id="quiz-scope" class="pill-btn">
               <option value="all">全部 30 题</option>
-              <option value="safety">只有安全手机</option>
+              <option value="safety">只有安全守护</option>
               <option value="life">只有生活小本领</option>
             </select>
             <button id="btn-quiz-next" class="primary-btn" type="button">下一题 →</button>
@@ -124,10 +158,10 @@
     <section id="panel-shop" class="panel">
       <div class="game-card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
-          <h2 style="margin:0;font-size:1.2rem;">🛒 小小商店 · 帮想想付账</h2>
+          <h2 style="margin:0;font-size:1.2rem;">🛒 大班认钱找零 · 小小商店帮想想付账</h2>
           <button id="btn-shop-next" class="primary-btn" type="button">下一笔生意 →</button>
         </div>
-        <p style="font-size:0.84rem;color:var(--muted);margin:0.4rem 0 0.8rem;">让孩子从小练习人民币面值与找零，是 4-6 岁的最佳数学启蒙！</p>
+        <p style="font-size:0.84rem;color:var(--muted);margin:0.4rem 0 0.8rem;">对应幼儿园 3 年数学规划「🚀 大班：认钱与 20 以内加减找零」，生活中最好玩的数学实战！</p>
         <div id="shop-scene" class="age-box highlight"></div>
         <div id="shop-goods" class="game-options"></div>
         <div id="shop-payment" style="margin-top:0.85rem;font-size:0.9rem;font-weight:800;"></div>

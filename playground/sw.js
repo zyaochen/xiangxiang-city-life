@@ -1,5 +1,5 @@
-/* Offline-first Service Worker v3 for 想想的城市运转与生活社会馆 */
-const CACHE_NAME = "xiangxiang-city-life-v3";
+/* Offline-first Service Worker v4 for 想想的城市运转与生活社会馆 */
+const CACHE_NAME = "xiangxiang-city-life-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",

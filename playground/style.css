@@ -170,6 +170,16 @@ body.night .tab-btn.active { color: #0f172a; }
 .print-sub { font-size: 0.84rem; color: var(--muted); text-align: center; margin-bottom: 0.7rem; }
 .print-footer { text-align: center; font-size: 0.76rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 0.45rem; margin-top: 0.5rem; }
 
+/* K1-K3 Daily Habits & Safety Tab */
+.habit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 0.65rem; }
+.habit-btn { font-family: inherit; border: 2px solid var(--border); border-radius: 14px; padding: 0.7rem 0.75rem; background: var(--card); color: var(--ink); font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 0.25rem; transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease; }
+.habit-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.habit-btn.done { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.habit-btn small { font-weight: 500; font-size: 0.76rem; color: var(--muted); }
+.habit-btn.done small { color: #047857; }
+.safety-card-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.safety-card-form .search-input { flex: 1 1 200px; }
+
 @media print {
   body { background: #fff !important; color: #000 !important; }
   .no-print, .topbar, .kid-bar, .tab-bar, .filter-box, .modal-backdrop { display: none !important; }
