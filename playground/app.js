@@ -850,12 +850,140 @@
     });
   });
 
+  // ---------- TAB 2B: K1-K3 Daily Habits, Social Principles & Safety ----------
+  const HABITS = [
+    { id: "brush", icon: "🪥", title: "早晚洗脸刷牙", sub: "小班起 · 牙齿亮晶晶" },
+    { id: "wipe", icon: "🧻", title: "自己会擦屁屁", sub: "小班起 · 独立上厕所" },
+    { id: "dress", icon: "👕", title: "自己穿脱衣服", sub: "小班起 · 小手真能干" },
+    { id: "tidy", icon: "🧸", title: "收拾整理玩具", sub: "小班起 · 玩完送回家" },
+    { id: "swim", icon: "🏊", title: "运动放电打卡", sub: "游泳2次/周 · 跳绳/轮滑" },
+  ];
+  const SAFETY_SCENARIOS = [
+    { tag: "🔥 安全规范", q: "在公园看到别人留下的打火机，或池塘边水清清的，想想应该怎么做？", opts: ["不玩火、不独自靠近深水，立刻告诉爸爸妈妈", "偷偷按一下打火机看看火苗", "自己蹲到池塘最边上捞小鱼"], ans: 0, tip: "牢记安全红线：不玩水、不玩火，遇到危险物件立刻远离并告诉大人！" },
+    { tag: "🚫 防走失安全", q: "游乐场里一位不认识的叔叔笑着说「阿姨给你买草莓冰淇淋，跟我去门口找妈妈」，怎么回答？", opts: ["「我不跟陌生人走！」大声拒绝并退回人多的地方找穿制服工作人员", "他看起来很亲切，先拿一根冰淇淋", "跟他走到门口看看妈妈在不在"], ans: 0, tip: "真勇敢！任何时候都不跟陌生人走、不吃陌生人给的零食。" },
+    { tag: "📞 安全记忆", q: "万一在超市和妈妈走散了，向穿制服的服务台阿姨求助时，最关键要说出什么？", opts: ["清楚报出家庭住址和爸爸的手机号，留在原地等爸妈", "一边哭一边自己跑出超市满大街找", "什么都不说躲进试衣间里"], ans: 0, tip: "大班前把家庭住址和爸爸手机号编成顺口溜背熟，遇事冷静最安全！" },
+    { tag: "🤝 社交原则", q: "滑梯排队时，有个小朋友故意推了更小的宝宝，想想应该怎么做？", opts: ["尊老爱幼绝不欺负弱小，扶起小宝宝并提醒大家排队，必要时叫老师", "觉得好玩也跟着一起推", "假装没看见，自己抢到最前面"], ans: 0, tip: "尊老爱幼、不欺凌弱小，是闪闪发光的好品格！" },
+    { tag: "💛 自我保护", q: "在幼儿园或外面，如果有人弄疼了想想、或者说了让想想心里非常委屈害怕的话，但威胁「不许告诉爸妈」，怎么办？", opts: ["绝对不替坏秘密保密！第一时间原原本本告诉爸爸妈妈", "因为害怕被说告状，忍在心里不说", "自己偷偷躲被窝里哭"], ans: 0, tip: "记牢家庭约定：无论受到任何委屈或伤害，第一时间告诉爸爸妈妈，爸妈永远站在你这边！" },
+    { tag: "🌷 真诚善良", q: "不小心把好朋友最喜欢的彩笔弄断了，想想怎么做最真诚？", opts: ["真诚说「对不起，我不是故意的」，一起修好或用自己的彩笔分享", "偷偷藏起来假装不知道", "推给旁边的小朋友说是他弄断的"], ans: 0, tip: "犯错敢承认、待人真诚善良，大家都会更喜欢和想想做朋友！" },
+  ];
+
+  const habitTodayKey = new Date().toISOString().slice(0, 10);
+  const HABIT_KEY = "xx_city_habits_v1";
+  const SAFE_CARD_KEY = "xx_city_safe_card_v1";
+  let safetyIdx = 0;
+  let safetySolved = false;
+  let safeMasked = false;
+
+  function loadHabits() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(HABIT_KEY) || "{}");
+      return raw.date === habitTodayKey && Array.isArray(raw.done) ? raw.done : [];
+    } catch { return []; }
+  }
+  function saveHabits(done) {
+    try { localStorage.setItem(HABIT_KEY, JSON.stringify({ date: habitTodayKey, done })); } catch {}
+  }
+  function renderHabits() {
+    const box = document.getElementById("habit-checklist");
+    const sum = document.getElementById("habit-summary");
+    if (!box) return;
+    const done = loadHabits();
+    box.innerHTML = HABITS.map((h) => {
+      const isDone = done.includes(h.id);
+      return `<button type="button" class="habit-btn${isDone ? " done" : ""}" data-hid="${h.id}">
+        <span>${isDone ? "✅" : h.icon} ${h.title}</span>
+        <small>${h.sub}</small>
+      </button>`;
+    }).join("");
+    box.querySelectorAll("[data-hid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = loadHabits();
+        const id = btn.dataset.hid;
+        const idx = cur.indexOf(id);
+        if (idx === -1) cur.push(id); else cur.splice(idx, 1);
+        saveHabits(cur);
+        renderHabits();
+      });
+    });
+    if (sum) {
+      sum.textContent = `⭐ 今日已点亮 ${done.length} / ${HABITS.length} 颗生活自理与运动小星星${done.length === HABITS.length ? " — 今日全满星大满贯！" : ""}`;
+    }
+  }
+
+  function renderSafetyRound() {
+    const qEl = document.getElementById("safety-question");
+    const oEl = document.getElementById("safety-options");
+    const fEl = document.getElementById("safety-feedback");
+    const pEl = document.getElementById("safety-progress");
+    if (!qEl || !oEl) return;
+    safetySolved = false;
+    const item = SAFETY_SCENARIOS[safetyIdx % SAFETY_SCENARIOS.length];
+    if (pEl) pEl.textContent = `第 ${(safetyIdx % SAFETY_SCENARIOS.length) + 1} / ${SAFETY_SCENARIOS.length} 关 · ${item.tag}`;
+    qEl.innerHTML = `<strong>${item.tag}：</strong>${item.q}`;
+    if (fEl) fEl.textContent = "";
+    oEl.innerHTML = "";
+    const order = item.opts.map((t, i) => ({ t, ok: i === item.ans })).sort(() => Math.random() - 0.5);
+    order.forEach((o) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "game-opt";
+      b.textContent = o.t;
+      b.addEventListener("click", () => {
+        if (safetySolved) return;
+        if (o.ok) {
+          safetySolved = true;
+          b.classList.add("correct");
+          if (fEl) fEl.textContent = "🎉 答对啦！" + item.tip;
+        } else {
+          b.classList.add("wrong");
+          if (fEl) fEl.textContent = "💡 再想一想，哪一种做法更能保护自己和小伙伴？";
+        }
+      });
+      oEl.appendChild(b);
+    });
+  }
+
+  function renderSafeCard() {
+    const addrIn = document.getElementById("safe-addr-input");
+    const phoneIn = document.getElementById("safe-phone-input");
+    const prev = document.getElementById("safe-card-preview");
+    if (!prev) return;
+    let saved = { addr: "", phone: "" };
+    try { saved = JSON.parse(localStorage.getItem(SAFE_CARD_KEY) || '{"addr":"","phone":""}'); } catch {}
+    if (addrIn && !addrIn.value && saved.addr) addrIn.value = saved.addr;
+    if (phoneIn && !phoneIn.value && saved.phone) phoneIn.value = saved.phone;
+    const addrShow = saved.addr ? (safeMasked ? "🙈 请想想大声背出家庭住址！" : saved.addr) : "（还没填写，填好后仅存自家本机）";
+    const phoneShow = saved.phone ? (safeMasked ? "🙈 请想想大声背出爸爸手机号！" : saved.phone) : "（还没填写，大班前练熟更安心）";
+    prev.innerHTML = `<div><strong>🏠 家庭住址：</strong>${addrShow}</div><div style="margin-top:0.35rem;"><strong>📱 爸爸手机号：</strong>${phoneShow}</div>`;
+  }
+
+  document.getElementById("btn-safety-next")?.addEventListener("click", () => {
+    safetyIdx += 1;
+    renderSafetyRound();
+  });
+  document.getElementById("btn-safe-save")?.addEventListener("click", () => {
+    const addr = (document.getElementById("safe-addr-input")?.value || "").trim();
+    const phone = (document.getElementById("safe-phone-input")?.value || "").trim();
+    try { localStorage.setItem(SAFE_CARD_KEY, JSON.stringify({ addr, phone })); } catch {}
+    safeMasked = false;
+    renderSafeCard();
+  });
+  document.getElementById("btn-safe-mask")?.addEventListener("click", () => {
+    safeMasked = !safeMasked;
+    const btn = document.getElementById("btn-safe-mask");
+    if (btn) btn.textContent = safeMasked ? "👀 翻开核对答案" : "🙈 遮起来考一考";
+    renderSafeCard();
+  });
+
   // ---------- Boot ----------
   applyTheme();
   renderCategoryChips();
   renderBuildings();
   renderTonightStrip();
   renderHeroes();
+  renderHabits();
+  renderSafetyRound();
+  renderSafeCard();
   newQuizRound();
   newShopRound();
   renderRainbow();
