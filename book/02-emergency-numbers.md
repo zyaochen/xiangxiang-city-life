@@ -1,4 +1,4 @@
-# LIFE-02｜安全守护｜3 个救命号码与 3 套亲子模拟演练剧本
+# LIFE-02｜指南与安全｜3 个救命号码与 3 套亲子模拟演练剧本
 
 ![3 个公共急救号](assets/svg/01-three-emergency-numbers.svg)
 
