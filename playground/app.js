@@ -13,7 +13,8 @@
   const B_BY_ID = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]));
   const O_BY_ID = Object.fromEntries(OCCUPATIONS.map((o) => [o.id, o]));
 
-  const CACHE_NAME = "xiangxiang-city-life-v2";
+  const SHELL_CACHE = "xiangxiang-city-life-shell-v6";
+  const MEDIA_CACHE = "xiangxiang-city-life-media-v1";
   const PROFILE_KEY = "xiangxiang_city_life_profile_v1";
   const IDB_NAME = "xiangxiang_city_life_photos_v1";
   const IDB_STORE = "community_photos";
@@ -165,6 +166,11 @@
   }
 
   function applyTheme() {
+    if (window.XXCore) {
+      const sh = window.XXCore.getShared();
+      profile.theme_mode = sh.theme;
+      profile.font_size = sh.font;
+    }
     document.body.classList.toggle("night", profile.theme_mode === "night");
     document.body.classList.toggle("sepia", profile.theme_mode === "sepia");
     document.body.classList.toggle("font-lg", profile.font_size === "lg");
@@ -175,6 +181,7 @@
     const seq = ["day", "sepia", "night"];
     const idx = seq.indexOf(profile.theme_mode);
     profile.theme_mode = seq[(idx + 1) % seq.length];
+    if (window.XXCore) window.XXCore.setShared({ theme: profile.theme_mode });
     applyTheme();
     const names = { day: "☀️ 无波点暖纸", sepia: "🍑 暖杏护眼", night: "🌙 柔和暗夜" };
     announce(`已切换到 ${names[profile.theme_mode]}`);
@@ -183,6 +190,7 @@
     const seq = ["md", "lg", "xl"];
     const idx = seq.indexOf(profile.font_size);
     profile.font_size = seq[(idx + 1) % seq.length];
+    if (window.XXCore) window.XXCore.setShared({ font: profile.font_size });
     applyTheme();
     const names = { md: "标准", lg: "大字", xl: "特大" };
     announce(`已切换到 ${names[profile.font_size]}字号`);
@@ -208,34 +216,34 @@
   }
   tabBtns.forEach((b) => b.addEventListener("click", () => activateTab(b.dataset.tab)));
 
-  // ---------- Offline pack ----------
+  // ---------- Offline pack (dual-cache: shell + persistent media) ----------
   const offlineBtn = document.getElementById("btn-offline-pack");
   let offlineBusy = false;
   if (offlineBtn) {
     offlineBtn.addEventListener("click", async () => {
       if (offlineBusy) return;
       offlineBusy = true;
-      offlineBtn.textContent = "📥 下载中...";
-      const urls = [
-        "./index.html", "./style.css", "./data.js", "./app.js", "./manifest.json",
+      const shellUrls = [
+        "./", "./index.html", "./style.css", "./xx_core.css", "./xx_core.js",
+        "./data.js", "./app.js", "./manifest.json",
         "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
+      ];
+      const mediaUrls = [
         ...SVG_ASSETS,
         ...BUILDINGS.map((b) => b.photo),
       ];
-      let done = 0;
       try {
-        const cache = await caches.open(CACHE_NAME);
-        for (const u of urls) {
-          try {
-            const r = await fetch(u);
-            if (r.ok) await cache.put(u, r);
-          } catch (_) {}
-          done++;
-          offlineBtn.textContent = `📥 ${done}/${urls.length}..`;
+        if (window.XXCore) {
+          await window.XXCore.downloadOfflinePack({
+            shellCacheName: SHELL_CACHE,
+            mediaCacheName: MEDIA_CACHE,
+            shellUrls,
+            mediaUrls,
+            button: offlineBtn,
+            onDone: (r) => announce(`✅ 离线包已就绪（${r.okCount} 件），现在可以开飞行模式玩耍`),
+          });
         }
-        announce(`✅ 离线包已就绪（${done} 件），现在可以尝试飞行模式玩耍`);
       } finally {
-        offlineBtn.textContent = "📥 离线包（1MB）";
         offlineBusy = false;
       }
     });
@@ -1054,7 +1062,19 @@
   renderRainbow();
   renderRecipes();
   renderPrintSheet();
-  startEyeReminder();
+  if (window.XXCore) {
+    window.XXCore.startEyeTimer({
+      pillContainer: document.querySelector(".topbar-actions"),
+      tip: "抱想想走到窗边远眺 20 秒、喝一杯温水，或去厨房一起做道零明火亲子小食谱吧。",
+    });
+    window.XXCore.initKidMode({ container: document.querySelector(".topbar-actions") });
+    const dl = window.XXCore.parseDeepLink();
+    if (dl.tab && document.querySelector(`.tab-btn[data-tab="${dl.tab}"]`)) {
+      activateTab(dl.tab);
+    }
+  } else {
+    startEyeReminder();
+  }
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
