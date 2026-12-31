@@ -1,6 +1,6 @@
 /* Dual-cache Service Worker for 想想的城市运转与生活社会馆
    SHELL_CACHE refreshes on deploy; MEDIA_CACHE persists downloaded photos/SVGs/audio across updates. */
-const SHELL_CACHE = "xiangxiang-city-life-shell-v6";
+const SHELL_CACHE = "xiangxiang-city-life-shell-v7";
 const MEDIA_CACHE = "xiangxiang-city-life-media-v1";
 
 const CORE_ASSETS = [
@@ -54,6 +54,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.includes("/assets/svg/") ||
     url.pathname.includes("/assets/icons/") ||
     url.pathname.includes("/playground/audio/") ||
+    url.pathname.includes("/audio/") ||
+    url.pathname.includes("/chunks/") ||
     url.pathname.includes("/assets/audio/");
 
   if (isMedia) {

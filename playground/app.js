@@ -13,7 +13,7 @@
   const B_BY_ID = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]));
   const O_BY_ID = Object.fromEntries(OCCUPATIONS.map((o) => [o.id, o]));
 
-  const SHELL_CACHE = "xiangxiang-city-life-shell-v6";
+  const SHELL_CACHE = "xiangxiang-city-life-shell-v7";
   const MEDIA_CACHE = "xiangxiang-city-life-media-v1";
   const PROFILE_KEY = "xiangxiang_city_life_profile_v1";
   const IDB_NAME = "xiangxiang_city_life_photos_v1";
@@ -1068,6 +1068,7 @@
       tip: "抱想想走到窗边远眺 20 秒、喝一杯温水，或去厨房一起做道零明火亲子小食谱吧。",
     });
     window.XXCore.initKidMode({ container: document.querySelector(".topbar-actions") });
+    window.XXCore.initMinimalChrome({ slug: "city-life", primaryTabs: ["map", "shop", "rainbow", "safety"] });
     const dl = window.XXCore.parseDeepLink();
     if (dl.tab && document.querySelector(`.tab-btn[data-tab="${dl.tab}"]`)) {
       activateTab(dl.tab);
