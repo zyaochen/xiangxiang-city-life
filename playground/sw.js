@@ -1,6 +1,6 @@
 /* Dual-cache Service Worker for 想想的城市运转与生活社会馆
    SHELL_CACHE refreshes on deploy; MEDIA_CACHE persists downloaded photos/SVGs/audio across updates. */
-const SHELL_CACHE = "xiangxiang-city-life-shell-v12";
+const SHELL_CACHE = "xiangxiang-city-life-shell-v13";
 const MEDIA_CACHE = "xiangxiang-city-life-media-v2";
 
 const CORE_ASSETS = [
