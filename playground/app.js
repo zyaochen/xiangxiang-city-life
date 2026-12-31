@@ -13,7 +13,7 @@
   const B_BY_ID = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]));
   const O_BY_ID = Object.fromEntries(OCCUPATIONS.map((o) => [o.id, o]));
 
-  const SHELL_CACHE = "xiangxiang-city-life-shell-v10";
+  const SHELL_CACHE = "xiangxiang-city-life-shell-v11";
   const MEDIA_CACHE = "xiangxiang-city-life-media-v2";
   const PROFILE_KEY = "xiangxiang_city_life_profile_v1";
   const IDB_NAME = "xiangxiang_city_life_photos_v1";
