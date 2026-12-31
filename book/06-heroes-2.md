@@ -35,7 +35,7 @@
 ## O05 · 图书管理员（📚）
 
 <div class="enc-card" markdown="1">
-![图书管理员](assets/cards/occ-librarian.svg)
+![图书管理员](assets/cards/occ-librarian.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
@@ -71,7 +71,7 @@
 ## O06 · 老师（👩‍🏫）
 
 <div class="enc-card" markdown="1">
-![老师](assets/cards/occ-teacher.svg)
+![老师](assets/cards/occ-teacher.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
@@ -106,7 +106,7 @@
 ## O09 · 邮递员（📮）
 
 <div class="enc-card" markdown="1">
-![邮递员](assets/cards/occ-postman.svg)
+![邮递员](assets/cards/occ-postman.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -142,7 +142,7 @@
 ## O10 · 厨师（👨‍🍳）
 
 <div class="enc-card" markdown="1">
-![厨师](assets/cards/occ-chef.svg)
+![厨师](assets/cards/occ-chef.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -178,7 +178,7 @@
 ## O11 · 环卫工人（🧹）
 
 <div class="enc-card" markdown="1">
-![环卫工人](assets/cards/occ-sanitation-worker.svg)
+![环卫工人](assets/cards/occ-sanitation-worker.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -214,7 +214,7 @@
 ## O12 · 咖啡师 / 早餐店老板（🍳）
 
 <div class="enc-card" markdown="1">
-![咖啡师 / 早餐店老板](assets/cards/occ-barista.svg)
+![咖啡师 / 早餐店老板](assets/cards/occ-barista.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -250,7 +250,7 @@
 ## O16 · 维修电工（💡）
 
 <div class="enc-card" markdown="1">
-![维修电工](assets/cards/occ-cap-man.svg)
+![维修电工](assets/cards/occ-cap-man.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -286,7 +286,7 @@
 ## O17 · 水管工人（🔧）
 
 <div class="enc-card" markdown="1">
-![水管工人](assets/cards/occ-plumber.svg)
+![水管工人](assets/cards/occ-plumber.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -322,7 +322,7 @@
 ## O18 · 篮球教练 / 体校老师（🏀）
 
 <div class="enc-card" markdown="1">
-![篮球教练 / 体校老师](assets/cards/occ-athlete.svg)
+![篮球教练 / 体校老师](assets/cards/occ-athlete.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
@@ -358,7 +358,7 @@
 ## O19 · 农民 / 菜农（🌾）
 
 <div class="enc-card" markdown="1">
-![农民 / 菜农](assets/cards/occ-farmer.svg)
+![农民 / 菜农](assets/cards/occ-farmer.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -394,7 +394,7 @@
 ## O20 · 建筑工人（👷）
 
 <div class="enc-card" markdown="1">
-![建筑工人](assets/cards/occ-construction-worker.svg)
+![建筑工人](assets/cards/occ-construction-worker.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -430,7 +430,7 @@
 ## O21 · 理发师（💇）
 
 <div class="enc-card" markdown="1">
-![理发师](assets/cards/occ-barber.svg)
+![理发师](assets/cards/occ-barber.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -466,7 +466,7 @@
 ## O22 · 种子小宝贝 / 农科员工（🌱）
 
 <div class="enc-card" markdown="1">
-![种子小宝贝 / 农科员工](assets/cards/occ-seedkeeper.svg)
+![种子小宝贝 / 农科员工](assets/cards/occ-seedkeeper.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -502,7 +502,7 @@
 ## O23 · 儿童绘本作家 / 插画家（🎨）
 
 <div class="enc-card" markdown="1">
-![儿童绘本作家 / 插画家](assets/cards/occ-librarian-2.svg)
+![儿童绘本作家 / 插画家](assets/cards/occ-librarian-2.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
@@ -538,7 +538,7 @@
 ## O24 · 植物科学家 / 自然学者（🔬）
 
 <div class="enc-card" markdown="1">
-![植物科学家 / 自然学者](assets/cards/occ-scientist.svg)
+![植物科学家 / 自然学者](assets/cards/occ-scientist.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
@@ -574,7 +574,7 @@
 ## O25 · 电台播报员 / 新闻主播（📺）
 
 <div class="enc-card" markdown="1">
-![电台播报员 / 新闻主播](assets/cards/occ-newsman.svg)
+![电台播报员 / 新闻主播](assets/cards/occ-newsman.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
@@ -610,7 +610,7 @@
 ## O26 · 外卖 / 快递小哥（🥡）
 
 <div class="enc-card" markdown="1">
-![外卖 / 快递小哥](assets/cards/occ-courier.svg)
+![外卖 / 快递小哥](assets/cards/occ-courier.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -646,7 +646,7 @@
 ## O28 · 面包烘焙师（🥖）
 
 <div class="enc-card" markdown="1">
-![面包烘焙师](assets/cards/occ-baker.svg)
+![面包烘焙师](assets/cards/occ-baker.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -682,7 +682,7 @@
 ## O30 · 保洁员（🧹）
 
 <div class="enc-card" markdown="1">
-![保洁员](assets/cards/occ-cleaner.svg)
+![保洁员](assets/cards/occ-cleaner.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -718,7 +718,7 @@
 ## O31 · 面包小镇服务员（🧁）
 
 <div class="enc-card" markdown="1">
-![面包小镇服务员](assets/cards/occ-chef-2.svg)
+![面包小镇服务员](assets/cards/occ-chef-2.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>
@@ -754,7 +754,7 @@
 ## O33 · 大学教授 / 青年科学家（🔍）
 
 <div class="enc-card" markdown="1">
-![大学教授 / 青年科学家](assets/cards/occ-professor.svg)
+![大学教授 / 青年科学家](assets/cards/occ-professor.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">文化成长</span>
@@ -790,7 +790,7 @@
 ## O34 · 社区园丁（👨‍🌾）
 
 <div class="enc-card" markdown="1">
-![社区园丁](assets/cards/occ-gardener.svg)
+![社区园丁](assets/cards/occ-gardener.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">生活便利</span>

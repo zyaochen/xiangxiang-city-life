@@ -21,6 +21,14 @@ DATA_DIR = ROOT / "data"
 BOOK_DIR = ROOT / "book"
 PG_DIR = ROOT / "playground"
 
+
+def _card_rel(prefix: str, item_id: str) -> str:
+    """Prefer upgraded watercolor WebP when present, else fall back to SVG."""
+    webp = BOOK_DIR / "assets" / "cards" / f"{prefix}-{item_id}.webp"
+    ext = "webp" if webp.is_file() else "svg"
+    return f"assets/cards/{prefix}-{item_id}.{ext}"
+
+
 CHAPTER_SPEC = [
     (
         "02-emergency-numbers.md",
@@ -319,7 +327,7 @@ def render_occupation(o: dict, occ_by_id: dict[str, dict] | None = None) -> str:
     return f"""## {o["code"]} · {o["name"]}（{o["emoji"]}）
 
 <div class="enc-card" markdown="1">
-![{o["name"]}](assets/cards/occ-{o["id"]}.svg)
+![{o["name"]}]({_card_rel("occ", o["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">{o["category"]}</span>
@@ -371,7 +379,7 @@ def render_recipe(r: dict, recipes_by_id: dict[str, dict] | None = None) -> str:
     return f"""## {r["code"]} · {r["name"]}（{r["age_label"]}）
 
 <div class="enc-card" markdown="1">
-![{r["name"]}](assets/cards/recipe-{r["id"]}.svg)
+![{r["name"]}]({_card_rel("recipe", r["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">{r["season"]}</span>
@@ -655,9 +663,9 @@ def render_outputs() -> dict[Path, str]:
             en = template_enrichment(it, kind)
             merged = dict(it)
             if kind == "occupation":
-                merged["card_svg"] = f"../assets/cards/occ-{it['id']}.svg"
+                merged["card_svg"] = f"../{_card_rel('occ', it['id'])}"
             elif kind == "recipe":
-                merged["card_svg"] = f"../assets/cards/recipe-{it['id']}.svg"
+                merged["card_svg"] = f"../{_card_rel('recipe', it['id'])}"
             for ek in (
                 "habitat",
                 "era_background",
@@ -672,13 +680,21 @@ def render_outputs() -> dict[Path, str]:
             out.append(merged)
         return out
 
-    svg_assets = [
-        f"../assets/svg/{p.name}"
-        for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
-    ] + [
-        f"../assets/cards/{p.name}"
-        for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.svg"))
-    ]
+    svg_assets = (
+        [
+            f"../assets/svg/{p.name}"
+            for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
+        ]
+        + [
+            f"../assets/cards/{p.name}"
+            for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.webp"))
+        ]
+        + [
+            f"../assets/cards/{p.name}"
+            for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.svg"))
+            if not (BOOK_DIR / "assets" / "cards" / f"{p.stem}.webp").is_file()
+        ]
+    )
     pg_buildings = []
     for b in _attach(buildings, "building"):
         m = manifest.get(f"building:{b['id']}", {})

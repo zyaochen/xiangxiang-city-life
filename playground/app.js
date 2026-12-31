@@ -13,8 +13,8 @@
   const B_BY_ID = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]));
   const O_BY_ID = Object.fromEntries(OCCUPATIONS.map((o) => [o.id, o]));
 
-  const SHELL_CACHE = "xiangxiang-city-life-shell-v8";
-  const MEDIA_CACHE = "xiangxiang-city-life-media-v1";
+  const SHELL_CACHE = "xiangxiang-city-life-shell-v9";
+  const MEDIA_CACHE = "xiangxiang-city-life-media-v2";
   const PROFILE_KEY = "xiangxiang_city_life_profile_v1";
   const IDB_NAME = "xiangxiang_city_life_photos_v1";
   const IDB_STORE = "community_photos";
@@ -502,7 +502,7 @@
       .map((o) => `
       <button class="entry-card" data-oid="${o.id}" type="button" style="text-align:left;">
         <div style="aspect-ratio:16/9;overflow:hidden;background:var(--surface-soft);display:flex;align-items:center;justify-content:center;">
-          ${o.card_svg ? `<img src="${o.card_svg}" alt="${o.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.6rem;">${o.emoji}</span>`}
+          ${o.card_svg ? `<img src="${o.card_svg}" alt="${o.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;">` : `<span style="font-size:3.6rem;">${o.emoji}</span>`}
         </div>
         <div class="entry-body">
           <div class="entry-title-row">
@@ -757,7 +757,7 @@
       .map((r) => `
       <button class="entry-card" data-rid="${r.id}" type="button" style="text-align:left;">
         <div style="aspect-ratio:16/9;overflow:hidden;background:var(--surface-soft);display:flex;align-items:center;justify-content:center;">
-          ${r.card_svg ? `<img src="${r.card_svg}" alt="${r.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">🥗</span>`}
+          ${r.card_svg ? `<img src="${r.card_svg}" alt="${r.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;">` : `<span style="font-size:3.2rem;">🥗</span>`}
         </div>
         <div class="entry-body">
           <div class="entry-title-row">
