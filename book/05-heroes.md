@@ -25,7 +25,7 @@
 ## O01 · 消防员（🚒）
 
 <div class="enc-card" markdown="1">
-![消防员](assets/cards/occ-firefighter.svg)
+![消防员](assets/cards/occ-firefighter.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -60,7 +60,7 @@
 ## O02 · 医生（🩺）
 
 <div class="enc-card" markdown="1">
-![医生](assets/cards/occ-doctor.svg)
+![医生](assets/cards/occ-doctor.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -96,7 +96,7 @@
 ## O03 · 护士（💉）
 
 <div class="enc-card" markdown="1">
-![护士](assets/cards/occ-nurse.svg)
+![护士](assets/cards/occ-nurse.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -132,7 +132,7 @@
 ## O04 · 警察（👮）
 
 <div class="enc-card" markdown="1">
-![警察](assets/cards/occ-police-officer.svg)
+![警察](assets/cards/occ-police-officer.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -168,7 +168,7 @@
 ## O13 · 牙医（🦷）
 
 <div class="enc-card" markdown="1">
-![牙医](assets/cards/occ-doctor-2.svg)
+![牙医](assets/cards/occ-doctor-2.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -204,7 +204,7 @@
 ## O14 · 药剂师 / 药店员（💊）
 
 <div class="enc-card" markdown="1">
-![药剂师 / 药店员](assets/cards/occ-pharmacist.svg)
+![药剂师 / 药店员](assets/cards/occ-pharmacist.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -240,7 +240,7 @@
 ## O15 · 兽医 / 宠物医生（🐾）
 
 <div class="enc-card" markdown="1">
-![兽医 / 宠物医生](assets/cards/occ-animal-doctor.svg)
+![兽医 / 宠物医生](assets/cards/occ-animal-doctor.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -276,7 +276,7 @@
 ## O27 · 保安 / 门卫（🛡️）
 
 <div class="enc-card" markdown="1">
-![保安 / 门卫](assets/cards/occ-guardian.svg)
+![保安 / 门卫](assets/cards/occ-guardian.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -312,7 +312,7 @@
 ## O29 · 社区民警队长（👮‍♂️）
 
 <div class="enc-card" markdown="1">
-![社区民警队长](assets/cards/occ-police-chief.svg)
+![社区民警队长](assets/cards/occ-police-chief.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -348,7 +348,7 @@
 ## O32 · 助产士 / 小可爱婴儿接生婆（👶）
 
 <div class="enc-card" markdown="1">
-![助产士 / 小可爱婴儿接生婆](assets/cards/occ-midwife.svg)
+![助产士 / 小可爱婴儿接生婆](assets/cards/occ-midwife.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -384,7 +384,7 @@
 ## O35 · 眼镜师 / 验光师（👓）
 
 <div class="enc-card" markdown="1">
-![眼镜师 / 验光师](assets/cards/occ-optician.svg)
+![眼镜师 / 验光师](assets/cards/occ-optician.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
@@ -420,7 +420,7 @@
 ## O36 · 幼儿园保健医生（💊）
 
 <div class="enc-card" markdown="1">
-![幼儿园保健医生](assets/cards/occ-nurses-2.svg)
+![幼儿园保健医生](assets/cards/occ-nurses-2.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">安全守护</span>
